@@ -242,3 +242,12 @@ The full 84-ID target mapping is documented in:
 - `schemas/zombie-invasion-java-bedrock-feasibility.v1.json`
 
 Both targets are mapped, but mapping is not proof of implementation. The design uses shared gameplay contracts and separate target adapters. Eight prototype gates remain unrun, especially Bedrock backpack storage/UI, firearm input/recoil, HUD/POI UI, zombie AI and save migration. Experimental Bedrock APIs remain prohibited. Do not authorize source generation until these blockers, scope approval and dependency closure are resolved.
+
+
+## 17. Shared contract and adapter design gate
+
+The shared contract document and JSON Schema are:
+- `docs/ZOMBIE_INVASION_SHARED_GAMEPLAY_CONTRACTS_AND_PLATFORM_ADAPTER_INTERFACE_V1.md`
+- `schemas/zombie-invasion-shared-gameplay-contracts.v1.schema.json`
+
+Before code entry, these contracts require review and approval, then a formal schema-validation test. They must remain platform-neutral; Java/Fabric and Bedrock adapters must independently implement the ports. No schema validator, build or game test has yet run.
