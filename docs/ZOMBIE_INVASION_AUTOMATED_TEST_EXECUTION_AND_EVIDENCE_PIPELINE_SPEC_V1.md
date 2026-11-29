@@ -325,3 +325,10 @@ Before the Java runner can be implemented, its toolchain resolver must consume a
 ## 13. Feature-level platform decision input
 
 Before a runner schedules a case, it must read `docs/ZOMBIE_INVASION_FEATURE_LEVEL_JAVA_BEDROCK_COMPATIBILITY_DECISIONS_V1.md` and `schemas/zombie-invasion-feature-platform-decisions.v1.json`. A feature marked `blocked_unverified` or `alternative_required` requires an explicit approved prototype path for that target. A `supported_candidate` label is not permission to skip the corresponding test. Tier B entries are not scheduled in the first-playable suite unless the scope revision is approved.
+
+
+## 14. Persistence fault-injection and recovery evidence
+
+The platform-neutral persistence proposal is defined in `docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md` with machine-readable companion `schemas/zombie-invasion-persistence-design.v1.json`. The test runners must eventually support isolated failure injection at transaction prepare/apply/commit, snapshot write, journal compaction and migration staging/commit boundaries. They must verify all-or-nothing item/loot/POI mutations, duplicate replay rejection, preservation of the previous valid checkpoint, quarantine of the smallest safe corrupt record, and recovery without unrelated data loss.
+
+These are refinements of existing P-03/P-05 cases, not additional executed cases. The current 62-case count and all `not_run` statuses remain unchanged. Java and Bedrock storage behavior and fault-injection capabilities remain technical proof obligations under DEC-016; unavailable injection/runtime must be reported as `blocked` or `not_run`, never `passed`.
