@@ -192,3 +192,10 @@ Define before coding:
 - Implementation: not started.
 
 A documented API capability is not proof that the complete game feature works. Prototype gates and target-specific evidence are mandatory before marking any feature supported or equivalent.
+
+
+## 12. Shared gameplay contract boundary
+
+The target feasibility assessment is now paired with `docs/ZOMBIE_INVASION_SHARED_GAMEPLAY_CONTRACTS_AND_PLATFORM_ADAPTER_INTERFACE_V1.md` and `schemas/zombie-invasion-shared-gameplay-contracts.v1.schema.json`.
+
+These define edition-neutral zombie, weapon, item, player-state, world-state, POI, gameplay-event and evidence records. The adapter rule remains: one shared contract/rules source, two independent Minecraft runtime implementations, and scenario-based parity evidence. These artifacts are proposals and have not been applied to runtime code.
