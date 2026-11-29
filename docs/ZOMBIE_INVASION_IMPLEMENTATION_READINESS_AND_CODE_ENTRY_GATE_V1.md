@@ -215,3 +215,16 @@ The draft has 18 project requirements, 9 proposed components, 8 unresolved compo
 The proposed first-slice scope is decomposed in `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md`: Tier A contains 72 IDs for the minimum playable loop; Tier B contains 12 IDs for the expanded first release.
 
 A new blocking item is recorded: 25 proposed dependency edges enter the 84-ID candidate set from feature IDs outside it. Resolve each by explicit scope promotion or a bounded sub-capability with ownership, acceptance criteria, tests, and evidence. Do not freeze/approve the manifest until this closure is complete. No source implementation, build, or game test is claimed.
+
+
+## 14. External dependency disposition review
+
+The two-tier scope specification now proposes a project-specific disposition for all 25 incoming dependency edges from outside the 84 candidate IDs. Each is classified as a bounded sub-capability or non-applicable for this single-player town slice.
+
+Status remains blocked:
+- 25 proposed dispositions documented;
+- 0 user-approved;
+- 0 manifest edge overrides recorded;
+- 0 Java/Bedrock acceptance evidence.
+
+Convert approved dispositions into revision-bound manifest records, or promote the corresponding feature IDs. Until then, do not declare dependency closure complete or enter code generation.
