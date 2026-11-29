@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZI-PERSISTENCE-CATALOG-001",
+  "version": "1.0",
+  "date": "2026-11-29",
+  "status": "proposal_not_approved",
+  "parent_design": "docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md",
+  "record_families": [
+    {
+      "family": "world_header",
+      "stable_key": "world_id",
+      "consistency_group": "world_metadata",
+      "recovery_scope": "world_metadata"
+    },
+    {
+      "family": "map_definition_reference",
+      "stable_key": "map_id+revision",
+      "consistency_group": "map_metadata",
+      "recovery_scope": "map_metadata"
+    },
+    {
+      "family": "region_state",
+      "stable_key": "region_id",
+      "consistency_group": "region_mutation",
+      "recovery_scope": "region_or_transaction"
+    },
+    {
+      "family": "player_profile",
+      "stable_key": "player_id",
+      "consistency_group": "player_state",
+      "recovery_scope": "player"
+    },
+    {
+      "family": "player_inventory",
+      "stable_key": "player_id+inventory_id",
+      "consistency_group": "inventory_transfer_craft_combat",
+      "recovery_scope": "affected_transaction"
+    },
+    {
+      "family": "backpack_container",
+      "stable_key": "container_id",
+      "consistency_group": "inventory_transfer",
+      "recovery_scope": "container_and_counterpart_inventory"
+    },
+    {
+      "family": "poi_state",
+      "stable_key": "poi_id",
+      "consistency_group": "poi_discovery_interaction",
+      "recovery_scope": "poi_transaction"
+    },
+    {
+      "family": "loot_source",
+      "stable_key": "loot_source_id",
+      "consistency_group": "loot_claim",
+      "recovery_scope": "loot_source_and_reward_destination"
+    },
+    {
+      "family": "npc_profile",
+      "stable_key": "npc_id",
+      "consistency_group": "npc_state",
+      "recovery_scope": "npc"
+    },
+    {
+      "family": "faction_state",
+      "stable_key": "faction_id",
+      "consistency_group": "faction_mutation",
+      "recovery_scope": "faction_and_membership"
+    },
+    {
+      "family": "structure",
+      "stable_key": "structure_id",
+      "consistency_group": "structure_placement_damage",
+      "recovery_scope": "structure_and_region_index"
+    },
+    {
+      "family": "claim",
+      "stable_key": "claim_id",
+      "consistency_group": "claim_mutation",
+      "recovery_scope": "claim_and_ownership_indexes"
+    },
+    {
+      "family": "utility_network",
+      "stable_key": "network_id",
+      "consistency_group": "infrastructure_topology_resource_transfer",
+      "recovery_scope": "affected_network_transaction"
+    },
+    {
+      "family": "vehicle",
+      "stable_key": "vehicle_id",
+      "consistency_group": "vehicle_cargo_mutation",
+      "recovery_scope": "vehicle_and_cargo"
+    },
+    {
+      "family": "scenario_clock",
+      "stable_key": "world_id+clock_id",
+      "consistency_group": "scenario_time",
+      "recovery_scope": "clock"
+    },
+    {
+      "family": "encounter_director",
+      "stable_key": "world_id+region_id",
+      "consistency_group": "encounter_checkpoint",
+      "recovery_scope": "region_encounter"
+    },
+    {
+      "family": "progression_campaign",
+      "stable_key": "campaign_id",
+      "consistency_group": "campaign_mutation",
+      "recovery_scope": "campaign"
+    },
+    {
+      "family": "transaction_journal",
+      "stable_key": "transaction_id",
+      "consistency_group": "transaction_lifecycle",
+      "recovery_scope": "transaction"
+    },
+    {
+      "family": "checkpoint_manifest",
+      "stable_key": "checkpoint_id",
+      "consistency_group": "checkpoint_commit",
+      "recovery_scope": "checkpoint_candidate"
+    },
+    {
+      "family": "migration_manifest",
+      "stable_key": "migration_id",
+      "consistency_group": "migration_lifecycle",
+      "recovery_scope": "migration_staging_set"
+    },
+    {
+      "family": "quarantine_record",
+      "stable_key": "quarantine_id",
+      "consistency_group": "recovery_operation",
+      "recovery_scope": "smallest_safe_corrupt_unit"
+    }
+  ],
+  "consistency_groups": [
+    {
+      "operation": "backpack_transfer",
+      "records": [
+        "source_inventory",
+        "backpack_container",
+        "destination_inventory"
+      ],
+      "invariant": "canonical_item_quantity_conserved"
+    },
+    {
+      "operation": "crafting",
+      "records": [
+        "player_inventory",
+        "output_inventory_or_container",
+        "consumable_station_state_if_any"
+      ],
+      "invariant": "ingredients_and_output_commit_exactly_once"
+    },
+    {
+      "operation": "loot_claim",
+      "records": [
+        "loot_source",
+        "reward_destination",
+        "one_time_reward_ledger"
+      ],
+      "invariant": "depleted_and_reward_exactly_once"
+    },
+    {
+      "operation": "poi_discovery",
+      "records": [
+        "poi_state",
+        "player_discovery_or_reward_state"
+      ],
+      "invariant": "discovery_and_reward_cannot_diverge"
+    },
+    {
+      "operation": "weapon_shot",
+      "records": [
+        "weapon_ammo_durability",
+        "target_health_entity_state",
+        "normalized_event_identity"
+      ],
+      "invariant": "one_accepted_shot_one_mutation"
+    },
+    {
+      "operation": "reload",
+      "records": [
+        "magazine_equipment",
+        "reserve_inventory",
+        "reload_transaction"
+      ],
+      "invariant": "ammo_conserved"
+    },
+    {
+      "operation": "structure_placement",
+      "records": [
+        "structure_record",
+        "region_mutation_index",
+        "inventory_cost"
+      ],
+      "invariant": "cost_and_structure_commit_together"
+    },
+    {
+      "operation": "vehicle_cargo_transfer",
+      "records": [
+        "vehicle_cargo",
+        "player_inventory_or_container"
+      ],
+      "invariant": "cargo_conserved"
+    },
+    {
+      "operation": "utility_resource_transfer",
+      "records": [
+        "source_buffer",
+        "destination_buffer",
+        "transfer_sequence"
+      ],
+      "invariant": "resource_not_created_by_interruption"
+    },
+    {
+      "operation": "migration",
+      "records": [
+        "staged_record_set",
+        "migration_manifest",
+        "world_header_version"
+      ],
+      "invariant": "header_advances_after_validated_migration"
+    }
+  ],
+  "fault_injection_points": [
+    "before_prepare",
+    "after_prepare",
+    "between_multi_record_mutations",
+    "after_mutations_before_commit",
+    "after_commit_before_event_publish",
+    "during_snapshot_write",
+    "during_snapshot_commit",
+    "during_journal_compaction",
+    "during_migration_staging",
+    "after_migration_commit",
+    "isolated_record_corruption",
+    "transaction_metadata_corruption",
+    "duplicate_transaction_replay",
+    "missing_reference",
+    "unknown_future_schema",
+    "measured_storage_boundary"
+  ],
+  "existing_test_plan": {
+    "case_count": 62,
+    "case_ids_added": 0,
+    "primary_gates": [
+      "P-03",
+      "P-05"
+    ],
+    "all_status": "not_run"
+  },
+  "first_playable_candidate_records": [
+    "world_header",
+    "map_definition_reference",
+    "player_profile",
+    "player_inventory",
+    "backpack_container",
+    "poi_state",
+    "loot_source",
+    "transaction_journal",
+    "checkpoint_manifest",
+    "migration_manifest",
+    "quarantine_record"
+  ],
+  "unresolved": [
+    "approved_first_slice_record_families",
+    "java_physical_storage_layout",
+    "bedrock_physical_storage_layout",
+    "measured_storage_limits",
+    "write_frequency_and_checkpoint_cadence",
+    "backup_retention",
+    "future_multiplayer_conflict_policy"
+  ],
+  "decision": {
+    "id": "DEC-016",
+    "status": "design_resolution_required",
+    "user_approved": false
+  },
+  "no_claims": [
+    "no_serializer_implemented",
+    "no_adapter_implemented",
+    "no_storage_limit_measured",
+    "no_fault_injection_run",
+    "no_save_corruption_or_recovery_test_run"
+  ]
+}
