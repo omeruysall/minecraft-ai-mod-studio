@@ -326,3 +326,19 @@ This is a static design audit against matrix v1.3.0, not runtime evidence. No fe
 A project-specific disposition proposal for all 25 incoming edges is recorded in `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md` section 11. It distinguishes bounded sub-capabilities from explicitly non-applicable long-term dependencies.
 
 The proposal does not alter the global 232-feature catalog or its proposed edges. No edge is marked approved, no manifest override exists, and no target evidence exists. The dependency closure remains open until user-approved project-level dispositions are recorded and verified.
+
+
+## 27. Target API and parity risk audit
+
+The Java/Bedrock feasibility assessment is recorded in `docs/ZOMBIE_INVASION_JAVA_BEDROCK_TECHNICAL_FEASIBILITY_MATRIX_V1.md`. It maps all 84 candidate IDs to Fabric 26.3 and Bedrock stable Script API 2.11.0 strategies.
+
+Key cross-system risks:
+1. Bedrock stable forms are not a drop-in replacement for Java custom HUD/container grids.
+2. Bedrock backpack item storage and save-safe slot transfer require a prototype; do not assume ItemStack metadata alone provides a native inventory UI.
+3. Firearm aiming, recoil, first-person feedback and server-validated hit resolution require stable-API proof.
+4. Zombie navigation should rely on native behavior/pathfinding; script encounter director should schedule bounded spawning and pressure rather than per-tick pathfinding.
+5. Java persistent attachments and Bedrock dynamic properties have different serialization/migration limits.
+6. POI discovery can be shared as state, but map presentation may differ by edition.
+7. Both builds require independent package/import tests and separate evidence records.
+
+No parity is established by this audit. Eight prototype gates remain unrun; experimental APIs are excluded.
