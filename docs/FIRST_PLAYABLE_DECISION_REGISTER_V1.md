@@ -562,3 +562,10 @@ The new specification is `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GA
 The two-tier scope document now contains a proposed disposition for all 25 incoming dependency edges from outside the 84 candidate IDs. Recommendations distinguish bounded first-slice support (single-player integrated runtime, pinned dependencies, limited materials, one Overworld, one authored town, minimal workstation interfaces) from non-applicable long-term systems (custom block families where vanilla blocks suffice, skill trees, NPC dialogue/reputation, vehicles).
 
 This is analysis only: 25/25 edges have a proposed treatment, but 0 dispositions are user-approved, 0 project-scoped manifest overrides exist, and 0 target-specific evidence records exist. Dependency closure is not yet complete. The user must approve the treatments or promote the corresponding feature IDs before scope freeze.
+
+
+## 55. Machine-readable scope map (2026-11-29)
+
+Created `schemas/zombie-invasion-first-slice-scope-map.v1.json` as a separate, machine-readable review artifact. It records all 84 candidate IDs, the 72/12 Tier A/Tier B partition, all 25 incoming dependency edges from 13 external feature IDs, and proposed dispositions for those external prerequisites.
+
+It references manifest revision 1 and its current digest without changing the manifest or global feature matrix. All dispositions remain `proposed_not_approved`; there are zero approvals and zero target evidence records.
