@@ -405,3 +405,10 @@ The document proposes W0–W7 for the first playable and W8–W9 for long-term e
 The draft manifest is `schemas/zombie-invasion.project-manifest.v2.draft.json`; its review and structural validation record is `docs/ZOMBIE_INVASION_PROJECT_MANIFEST_V2_DRAFT_REVIEW_V1.md`.
 
 The draft has 18 project requirements, 9 proposed components, 8 unresolved component dependency edges, 14 target-specific validation plans and 8 planned deliverable definitions. It contains 84 candidate first-slice feature IDs, all present in the 232-feature catalog. The candidate list is explicitly `proposed_not_approved`; the manifest has no approval records or test evidence. Production remains blocked until the user approves the exact feature-ID scope and remaining implementation prerequisites.
+
+
+## 25. Two-tier scope sequencing and dependency closure
+
+The proposed first-slice feature IDs are partitioned in `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md`: Tier A contains 72 IDs for the minimum playable loop; Tier B contains 12 IDs for the expanded first release.
+
+The partition preserves the 84-ID candidate set without adding or dropping IDs. The matrix audit also identifies 25 incoming dependency edges from outside the candidate set. Those edges must be resolved by promotion or by explicitly bounded sub-capabilities before scope approval. The manifest remains revision 1 and `not_approved`; the partition is not an implementation authorization.
