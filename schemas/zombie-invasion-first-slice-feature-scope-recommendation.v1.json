@@ -1,0 +1,4017 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "zombie-invasion-first-slice-feature-scope-recommendation-v1",
+  "status": "proposal_not_approved",
+  "created_at": "2026-11-29",
+  "source_manifest": {
+    "path": "schemas/zombie-invasion.project-manifest.v2.draft.json",
+    "revision": 1,
+    "digest": "99d8165b07479f502c770d863a6bca89bd667544e5088fc199475a03f11fedf6",
+    "approval_state": "not_approved"
+  },
+  "source_candidate_map": {
+    "path": "schemas/zombie-invasion-feature-platform-decisions.v1.json",
+    "feature_count": 84,
+    "tier_a": 72,
+    "tier_b": 12
+  },
+  "source_dependency_review": {
+    "path": "schemas/zombie-invasion-external-dependency-closure.v1.json",
+    "edge_count": 25,
+    "approved_edges": 0
+  },
+  "source_test_plan": {
+    "path": "schemas/zombie-invasion-prototype-test-plan.v1.json",
+    "gate_count": 8,
+    "test_case_count": 62,
+    "executed": 0
+  },
+  "summary": {
+    "feature_count": 84,
+    "disposition_counts": {
+      "retain_tier_a_candidate": 72,
+      "defer_tier_b": 12
+    },
+    "features_with_external_incoming_dependencies": 22,
+    "java_runtime_evidence": 0,
+    "bedrock_runtime_evidence": 0,
+    "parity_verified": 0,
+    "approval_status": "all_recommendations_unapproved"
+  },
+  "decision_rules": [
+    "Preserve all 84 candidate IDs and the 232-feature source catalog; this recommendation does not edit either.",
+    "Tier A means candidate retention, not automatic approval or implementation readiness.",
+    "Tier B means defer from the first playable slice, not delete from the long-term project.",
+    "Every incoming external dependency remains a proposal; include only the bounded sub-capability after explicit approval.",
+    "Any Java/Bedrock blocked_unverified or alternative_required state remains a hard proof gate.",
+    "A prototype test mapping is traceability only; all 62 cases remain not_run.",
+    "No feature becomes implemented, built, tested, or parity-verified through this document."
+  ],
+  "features": [
+    {
+      "feature_id": "BASE-001",
+      "name": "Edition selection: Java / Bedrock",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-BASE-001",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-BASE-001"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-BASE-001-01",
+        "AC-BASE-001-02",
+        "AC-BASE-001-03",
+        "AC-BASE-001-04",
+        "AC-BASE-001-05"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-BASE-001-01",
+        "TC-BASE-001-02",
+        "TC-BASE-001-03",
+        "TC-BASE-001-04"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-002",
+      "name": "Minecraft version and supported version range",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-BASE-002",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-BASE-002"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-BASE-002-01",
+        "AC-BASE-002-02",
+        "AC-BASE-002-03",
+        "AC-BASE-002-04",
+        "AC-BASE-002-05"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-BASE-002-01",
+        "TC-BASE-002-02",
+        "TC-BASE-002-03",
+        "TC-BASE-002-04",
+        "TC-BASE-002-05"
+      ],
+      "prototype_cases": [
+        "P-07:P07-01",
+        "P-07:P07-07"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-004",
+      "name": "Loader/platform selection: NeoForge, Forge, Fabric, Paper, Spigot, Bukkit, Bedrock Add-on, datapack-only, or vanilla",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-BASE-004",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-BASE-004"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-BASE-004-01",
+        "AC-BASE-004-02",
+        "AC-BASE-004-03",
+        "AC-BASE-004-04"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-BASE-004-01",
+        "TC-BASE-004-02",
+        "TC-BASE-004-03",
+        "TC-BASE-004-04"
+      ],
+      "prototype_cases": [
+        "P-07:P07-01"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-007",
+      "name": "Project namespace, identifiers, naming rules",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-BASE-007",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-BASE-007"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-BASE-007-01",
+        "AC-BASE-007-02",
+        "AC-BASE-007-03",
+        "AC-BASE-007-04"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-BASE-007-01",
+        "TC-BASE-007-02",
+        "TC-BASE-007-03",
+        "TC-BASE-007-04"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-008",
+      "name": "Configuration format, defaults, validation, migration",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-BASE-008",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-BASE-008"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-BASE-008-01",
+        "AC-BASE-008-02",
+        "AC-BASE-008-03",
+        "AC-BASE-008-04",
+        "AC-BASE-008-05"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-BASE-008-01",
+        "TC-BASE-008-02",
+        "TC-BASE-008-03",
+        "TC-BASE-008-04",
+        "TC-BASE-008-05"
+      ],
+      "prototype_cases": [
+        "P-05:P05-06",
+        "P-07:P07-02"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-009",
+      "name": "Save compatibility, upgrades, downgrade policy",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-BASE-009",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-BASE-009"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-BASE-009-01",
+        "AC-BASE-009-02",
+        "AC-BASE-009-03",
+        "AC-BASE-009-04",
+        "AC-BASE-009-05"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-BASE-009-01",
+        "TC-BASE-009-02",
+        "TC-BASE-009-03",
+        "TC-BASE-009-04",
+        "TC-BASE-009-05"
+      ],
+      "prototype_cases": [
+        "P-03:P03-08",
+        "P-05:P05-05",
+        "P-05:P05-06",
+        "P-05:P05-07",
+        "P-08:P08-05"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-011",
+      "name": "Environment detection and unsupported-platform warnings",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-BASE-011",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-BASE-003-011",
+          "prerequisite_feature_id": "BASE-003",
+          "prerequisite_name": "Runtime platform: client, dedicated server, integrated server, Realm, or hosted server",
+          "proposed_disposition": "bounded_sub_capability",
+          "bounded_scope": "Runtime compatibility limited to selected Java integrated/single-player runtime and Bedrock local world; no dedicated server, Realm or hosted-server claim.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-BASE-011"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-BASE-011-01",
+        "AC-BASE-011-02",
+        "AC-BASE-011-03",
+        "AC-BASE-011-04"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-BASE-011-01",
+        "TC-BASE-011-02",
+        "TC-BASE-011-03",
+        "TC-BASE-011-04"
+      ],
+      "prototype_cases": [
+        "P-07:P07-02",
+        "P-07:P07-07"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-012",
+      "name": "Licensing, attribution, third-party asset register",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-BASE-012",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-BASE-005-012",
+          "prerequisite_feature_id": "BASE-005",
+          "prerequisite_name": "Required and optional dependencies",
+          "proposed_disposition": "bounded_sub_capability",
+          "bounded_scope": "Resolve and pin only required dependencies for the two selected target profiles; optional integrations remain absent unless approved.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-BASE-012"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-BASE-012-01",
+        "AC-BASE-012-02",
+        "AC-BASE-012-03",
+        "AC-BASE-012-04",
+        "AC-BASE-012-05"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-BASE-012-01",
+        "TC-BASE-012-02",
+        "TC-BASE-012-03",
+        "TC-BASE-012-04"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "PLY-001",
+      "name": "Player attributes and attribute modifiers",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-PLY-001",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-PLY-001"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-PLY-001-01",
+        "AC-PLY-001-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-PLY-001-01",
+        "TC-PLY-001-02"
+      ],
+      "prototype_cases": [
+        "P-05:P05-01",
+        "P-06:P06-01",
+        "P-06:P06-04"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Custom stamina and player-owned persistence may differ in lifecycle and synchronization."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "PLY-002",
+      "name": "Health, absorption, regeneration, damage resistance",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-PLY-002",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-PLY-002"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-PLY-002-01",
+        "AC-PLY-002-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-PLY-002-01",
+        "TC-PLY-002-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Custom stamina and player-owned persistence may differ in lifecycle and synchronization."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "PLY-003",
+      "name": "Stamina/energy and recovery",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-PLY-003",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-PLY-003"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-PLY-003-01",
+        "AC-PLY-003-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-PLY-003-01",
+        "TC-PLY-003-02"
+      ],
+      "prototype_cases": [
+        "P-05:P05-01",
+        "P-06:P06-01"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Custom stamina and player-owned persistence may differ in lifecycle and synchronization."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ITEM-001",
+      "name": "Item registry, identifiers, rarity, stack limits",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ITEM-001",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ITEM-001"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ITEM-001-01",
+        "AC-ITEM-001-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ITEM-001-01",
+        "TC-ITEM-001-02"
+      ],
+      "prototype_cases": [
+        "P-03:P03-02",
+        "P-04:P04-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Per-stack metadata, backpack storage, container UI and item transfer atomicity."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ITEM-003",
+      "name": "Food, drinks, consumables, medicine",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ITEM-003",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ITEM-003"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ITEM-003-01",
+        "AC-ITEM-003-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ITEM-003-01",
+        "TC-ITEM-003-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Per-stack metadata, backpack storage, container UI and item transfer atomicity."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ITEM-005",
+      "name": "Weapons and ammunition",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ITEM-005",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ITEM-005"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ITEM-005-01",
+        "AC-ITEM-005-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ITEM-005-01",
+        "TC-ITEM-005-02"
+      ],
+      "prototype_cases": [
+        "P-02:P02-02",
+        "P-02:P02-03"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Per-stack metadata, backpack storage, container UI and item transfer atomicity."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ITEM-007",
+      "name": "Backpacks, containers, storage items",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ITEM-007",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ITEM-007"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ITEM-007-01",
+        "AC-ITEM-007-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ITEM-007-01",
+        "TC-ITEM-007-02"
+      ],
+      "prototype_cases": [
+        "P-03:P03-01",
+        "P-03:P03-02",
+        "P-03:P03-03",
+        "P-03:P03-04",
+        "P-03:P03-05",
+        "P-03:P03-06",
+        "P-03:P03-07",
+        "P-03:P03-09"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Per-stack metadata, backpack storage, container UI and item transfer atomicity."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ITEM-009",
+      "name": "Durability, repair, degradation, quality",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ITEM-009",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ITEM-009"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ITEM-009-01",
+        "AC-ITEM-009-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ITEM-009-01",
+        "TC-ITEM-009-02"
+      ],
+      "prototype_cases": [
+        "P-02:P02-08"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Per-stack metadata, backpack storage, container UI and item transfer atomicity."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ITEM-016",
+      "name": "Item/block model, texture, sound, localization references",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ITEM-016",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ITEM-016"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ITEM-016-01",
+        "AC-ITEM-016-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ITEM-016-01",
+        "TC-ITEM-016-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Per-stack metadata, backpack storage, container UI and item transfer atomicity."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "CRAFT-001",
+      "name": "Crafting recipes and recipe categories",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-CRAFT-001",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-ITEM-002-TO-CRAFT-001",
+          "prerequisite_feature_id": "ITEM-002",
+          "prerequisite_name": "Raw materials, ores, drops, processed materials",
+          "proposed_disposition": "bounded_sub_capability",
+          "bounded_scope": "Include only raw/processed materials actually consumed by the approved first-slice recipes; do not pull in full ore/refining progression.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-CRAFT-001"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-CRAFT-001-01",
+        "AC-CRAFT-001-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-CRAFT-001-01",
+        "TC-CRAFT-001-02"
+      ],
+      "prototype_cases": [
+        "P-04:P04-01",
+        "P-04:P04-02",
+        "P-04:P04-03",
+        "P-04:P04-07"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Recipe category, station UI and interaction parity; avoid beta-only APIs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "CRAFT-010",
+      "name": "Loot tables, drops, rewards, weighted outcomes",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-CRAFT-010",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-ITEM-002-TO-CRAFT-010",
+          "prerequisite_feature_id": "ITEM-002",
+          "prerequisite_name": "Raw materials, ores, drops, processed materials",
+          "proposed_disposition": "bounded_sub_capability",
+          "bounded_scope": "Loot tables may award only catalogued first-slice materials/items; exclude the complete long-term material economy.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-CRAFT-010"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-CRAFT-010-01",
+        "AC-CRAFT-010-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-CRAFT-010-01",
+        "TC-CRAFT-010-02"
+      ],
+      "prototype_cases": [
+        "P-04:P04-04",
+        "P-04:P04-05",
+        "P-04:P04-06",
+        "P-04:P04-07"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Recipe category, station UI and interaction parity; avoid beta-only APIs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-001",
+      "name": "Custom entity registration and attributes",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ENT-001",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ENT-001"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ENT-001-01",
+        "AC-ENT-001-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ENT-001-01",
+        "TC-ENT-001-02"
+      ],
+      "prototype_cases": [
+        "P-01:P01-01"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-003",
+      "name": "Hostile mobs and enemy archetypes",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ENT-003",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ENT-003"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ENT-003-01",
+        "AC-ENT-003-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ENT-003-01",
+        "TC-ENT-003-02"
+      ],
+      "prototype_cases": [
+        "P-01:P01-01"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-006",
+      "name": "Entity health, armor, damage, resistances",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ENT-006",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ENT-006"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ENT-006-01",
+        "AC-ENT-006-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ENT-006-01",
+        "TC-ENT-006-02"
+      ],
+      "prototype_cases": [
+        "P-01:P01-06"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-007",
+      "name": "Navigation, pathfinding, obstacle handling",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ENT-007",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-BASE-003-TO-ENT-007",
+          "prerequisite_feature_id": "BASE-003",
+          "prerequisite_name": "Runtime platform: client, dedicated server, integrated server, Realm, or hosted server",
+          "proposed_disposition": "bounded_sub_capability",
+          "bounded_scope": "Navigation is validated only in the selected local single-player world and authored town fixture.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ENT-007"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ENT-007-01",
+        "AC-ENT-007-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ENT-007-01",
+        "TC-ENT-007-02"
+      ],
+      "prototype_cases": [
+        "P-01:P01-04"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-008",
+      "name": "Target selection, threat, aggro, retreat",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ENT-008",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ENT-008"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ENT-008-01",
+        "AC-ENT-008-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ENT-008-01",
+        "TC-ENT-008-02"
+      ],
+      "prototype_cases": [
+        "P-01:P01-05",
+        "P-02:P02-07"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-012",
+      "name": "Spawning rules, caps, density, despawning",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ENT-012",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ENT-012"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ENT-012-01",
+        "AC-ENT-012-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ENT-012-01",
+        "TC-ENT-012-02"
+      ],
+      "prototype_cases": [
+        "P-01:P01-07"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-016",
+      "name": "Entity animation, sounds, particles, hitboxes",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ENT-016",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ENT-016"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ENT-016-01",
+        "AC-ENT-016-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ENT-016-01",
+        "TC-ENT-016-02"
+      ],
+      "prototype_cases": [
+        "P-01:P01-02",
+        "P-01:P01-03"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-017",
+      "name": "Persistence, chunk unload/reload, entity data",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ENT-017",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ENT-017"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ENT-017-01",
+        "AC-ENT-017-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ENT-017-01",
+        "TC-ENT-017-02"
+      ],
+      "prototype_cases": [
+        "P-01:P01-08",
+        "P-03:P03-05",
+        "P-03:P03-06",
+        "P-05:P05-05"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-001",
+      "name": "Damage types and damage calculation",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-COM-001",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked. Java target feasibility is unproven and blocks implementation until prototype evidence exists.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-COM-001"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-COM-001-01",
+        "AC-COM-001-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-COM-001-01",
+        "TC-COM-001-02"
+      ],
+      "prototype_cases": [
+        "P-02:P02-01",
+        "P-02:P02-05",
+        "P-02:P02-06",
+        "P-02:P02-09"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-002",
+      "name": "Melee weapons, reach, attack speed, combos",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-COM-002",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked. Java target feasibility is unproven and blocks implementation until prototype evidence exists.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-COM-002"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-COM-002-01",
+        "AC-COM-002-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-COM-002-01",
+        "TC-COM-002-02"
+      ],
+      "prototype_cases": [
+        "P-02:P02-01",
+        "P-02:P02-10"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-003",
+      "name": "Ranged weapons, projectiles, trajectory",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-COM-003",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked. Java target feasibility is unproven and blocks implementation until prototype evidence exists.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-COM-003"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-COM-003-01",
+        "AC-COM-003-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-COM-003-01",
+        "TC-COM-003-02"
+      ],
+      "prototype_cases": [
+        "P-02:P02-02",
+        "P-02:P02-06"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-004",
+      "name": "Firearms, ammunition, reload, recoil (if in scope)",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-COM-004",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked. Java target feasibility is unproven and blocks implementation until prototype evidence exists.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-COM-004"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-COM-004-01",
+        "AC-COM-004-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-COM-004-01",
+        "TC-COM-004-02"
+      ],
+      "prototype_cases": [
+        "P-02:P02-02",
+        "P-02:P02-03",
+        "P-02:P02-04",
+        "P-02:P02-05",
+        "P-02:P02-10"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-010",
+      "name": "Combat feedback, indicators, logs",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-COM-010",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked. Java target feasibility is unproven and blocks implementation until prototype evidence exists.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-COM-010"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-COM-010-01",
+        "AC-COM-010-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-COM-010-01",
+        "TC-COM-010-02"
+      ],
+      "prototype_cases": [
+        "P-02:P02-07"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "WORLD-012",
+      "name": "World border, safe zones, protected areas",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-WORLD-012",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-WORLD-001-TO-WORLD-012",
+          "prerequisite_feature_id": "WORLD-001",
+          "prerequisite_name": "World type and dimension plan",
+          "proposed_disposition": "bounded_sub_capability",
+          "bounded_scope": "World bounds, safehouse and protected POIs are defined only for the compact authored Overworld map; no dimension framework.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Load authored map, validate boundaries/safe zones/spawn, advance/pause clock and reset/reopen."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Load authored map, validate boundaries/safe zones/spawn, advance/pause clock and reset/reopen."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-WORLD-012"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-WORLD-012-01",
+        "AC-WORLD-012-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-WORLD-012-01",
+        "TC-WORLD-012-02"
+      ],
+      "prototype_cases": [
+        "P-08:P08-01"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Clock ownership, spawn safety and reset semantics must survive save/reload on both editions."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "WORLD-013",
+      "name": "Prepared map integration and spawn placement",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-WORLD-013",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-WORLD-001-TO-WORLD-013",
+          "prerequisite_feature_id": "WORLD-001",
+          "prerequisite_name": "World type and dimension plan",
+          "proposed_disposition": "bounded_sub_capability",
+          "bounded_scope": "Prepared-map integration is limited to the authored abandoned town fixture and its stable POI IDs.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Load authored map, validate boundaries/safe zones/spawn, advance/pause clock and reset/reopen."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Load authored map, validate boundaries/safe zones/spawn, advance/pause clock and reset/reopen."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-WORLD-013"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-WORLD-013-01",
+        "AC-WORLD-013-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-WORLD-013-01",
+        "TC-WORLD-013-02"
+      ],
+      "prototype_cases": [
+        "P-05:P05-04",
+        "P-08:P08-01",
+        "P-08:P08-07"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Clock ownership, spawn safety and reset semantics must survive save/reload on both editions."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "STRUCT-001",
+      "name": "Structure templates and placement rules",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-STRUCT-001",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-WORLD-001-TO-STRUCT-001",
+          "prerequisite_feature_id": "WORLD-001",
+          "prerequisite_name": "World type and dimension plan",
+          "proposed_disposition": "bounded_sub_capability",
+          "bounded_scope": "Structure placement is limited to authored templates for the Market, Hospital, Police Station and necessary safehouse; no general city-generation framework.",
+          "edge_status": "proposal_not_approved"
+        },
+        {
+          "edge_id": "DEP-ITEM-011-TO-STRUCT-001",
+          "prerequisite_feature_id": "ITEM-011",
+          "prerequisite_name": "Custom block families and block states",
+          "proposed_disposition": "non_applicable_unless_required",
+          "bounded_scope": "Use vanilla blocks for authored structure templates unless a specific first-slice interaction requires a custom block; custom block families are not a blanket prerequisite.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-STRUCT-001"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-STRUCT-001-01",
+        "AC-STRUCT-001-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-STRUCT-001-01",
+        "TC-STRUCT-001-02"
+      ],
+      "prototype_cases": [
+        "P-08:P08-05",
+        "P-08:P08-06",
+        "P-08:P08-07"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Custom map/HUD presentation and POI persistence; three buildings must be genuinely functional."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "STRUCT-003",
+      "name": "Houses, shops, workshops, public buildings",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-STRUCT-003",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-ITEM-011-TO-STRUCT-003",
+          "prerequisite_feature_id": "ITEM-011",
+          "prerequisite_name": "Custom block families and block states",
+          "proposed_disposition": "non_applicable_unless_required",
+          "bounded_scope": "Required shops and public buildings can use vanilla block geometry plus explicit interaction entities/logic; do not pull all custom block states into scope.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-STRUCT-003"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-STRUCT-003-01",
+        "AC-STRUCT-003-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-STRUCT-003-01",
+        "TC-STRUCT-003-02"
+      ],
+      "prototype_cases": [
+        "P-08:P08-02",
+        "P-08:P08-03",
+        "P-08:P08-04",
+        "P-08:P08-06",
+        "P-08:P08-07"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Custom map/HUD presentation and POI persistence; three buildings must be genuinely functional."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "STRUCT-008",
+      "name": "Loot, spawners, traps, secrets",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-STRUCT-008",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-STRUCT-008"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-STRUCT-008-01",
+        "AC-STRUCT-008-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-STRUCT-008-01",
+        "TC-STRUCT-008-02"
+      ],
+      "prototype_cases": [
+        "P-04:P04-06",
+        "P-08:P08-02",
+        "P-08:P08-03",
+        "P-08:P08-04",
+        "P-08:P08-08"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Custom map/HUD presentation and POI persistence; three buildings must be genuinely functional."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "STRUCT-010",
+      "name": "POI discovery, map markers, exploration rewards",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-STRUCT-010",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-STRUCT-002-TO-STRUCT-010",
+          "prerequisite_feature_id": "STRUCT-002",
+          "prerequisite_name": "Villages, settlements, towns, cities",
+          "proposed_disposition": "bounded_sub_capability",
+          "bounded_scope": "POI discovery is limited to three named locations inside one authored abandoned town; no settlement/city procedural generation.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-STRUCT-010"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-STRUCT-010-01",
+        "AC-STRUCT-010-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-STRUCT-010-01",
+        "TC-STRUCT-010-02"
+      ],
+      "prototype_cases": [
+        "P-05:P05-02",
+        "P-05:P05-03",
+        "P-05:P05-04",
+        "P-06:P06-02",
+        "P-08:P08-02",
+        "P-08:P08-03",
+        "P-08:P08-04",
+        "P-08:P08-05",
+        "P-08:P08-08"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Custom map/HUD presentation and POI persistence; three buildings must be genuinely functional."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-001",
+      "name": "HUD layout and information hierarchy",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-UI-001",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "bedrock": {
+        "decision_status": "alternative_required",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-UI-001"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-UI-001-01",
+        "AC-UI-001-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-UI-001-01",
+        "TC-UI-001-02"
+      ],
+      "prototype_cases": [
+        "P-06:P06-01",
+        "P-06:P06-03",
+        "P-06:P06-04",
+        "P-06:P06-05"
+      ],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-002",
+      "name": "Menus, screens, tabs, navigation",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-UI-002",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "bedrock": {
+        "decision_status": "alternative_required",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-UI-002"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-UI-002-01",
+        "AC-UI-002-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-UI-002-01",
+        "TC-UI-002-02"
+      ],
+      "prototype_cases": [
+        "P-03:P03-09",
+        "P-06:P06-03"
+      ],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-003",
+      "name": "Inventory and container interfaces",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-UI-003",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-ITEM-013-TO-UI-003",
+          "prerequisite_feature_id": "ITEM-013",
+          "prerequisite_name": "Functional blocks with inventories or interfaces",
+          "proposed_disposition": "split_bounded_sub_capability",
+          "bounded_scope": "Inventory UI scope is limited to player inventory, approved backpack storage and the required container interactions; specialist machine/vehicle interfaces excluded.",
+          "edge_status": "proposal_not_approved"
+        },
+        {
+          "edge_id": "DEP-BASE-010-TO-UI-003",
+          "prerequisite_feature_id": "BASE-010",
+          "prerequisite_name": "Client/server feature split and distribution",
+          "proposed_disposition": "bounded_sub_capability",
+          "bounded_scope": "UI distribution is limited to target-native inventory/container surfaces with the same authoritative item semantics; visual parity is not required.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "bedrock": {
+        "decision_status": "alternative_required",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-UI-003"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-UI-003-01",
+        "AC-UI-003-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-UI-003-01",
+        "TC-UI-003-02"
+      ],
+      "prototype_cases": [
+        "P-03:P03-01",
+        "P-03:P03-02",
+        "P-03:P03-03",
+        "P-03:P03-09"
+      ],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-008",
+      "name": "Tooltips, prompts, contextual help",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-UI-008",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved. Bedrock stable-API feasibility is a gate; prove an approved alternative or keep feature blocked.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-ENT-014-TO-UI-008",
+          "prerequisite_feature_id": "ENT-014",
+          "prerequisite_name": "NPC dialogue, schedules, relationships, reputation",
+          "proposed_disposition": "non_applicable_for_first_slice",
+          "bounded_scope": "NPC dialogue/contextual-help UI is excluded unless survivor NPC interaction is promoted into the first slice; static control help may be documented separately.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "bedrock": {
+        "decision_status": "alternative_required",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-UI-008"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-UI-008-01",
+        "AC-UI-008-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-UI-008-01",
+        "TC-UI-008-02"
+      ],
+      "prototype_cases": [
+        "P-06:P06-02"
+      ],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-001",
+      "name": "Art direction and visual style guide",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ASSET-001",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ASSET-001"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ASSET-001-01",
+        "AC-ASSET-001-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ASSET-001-01",
+        "TC-ASSET-001-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-002",
+      "name": "Item and block textures/models",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ASSET-002",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-ITEM-011-TO-ASSET-002",
+          "prerequisite_feature_id": "ITEM-011",
+          "prerequisite_name": "Custom block families and block states",
+          "proposed_disposition": "bounded_sub_capability",
+          "bounded_scope": "Create textures/models only for custom blocks that survive the approved first-slice feature list; use vanilla assets elsewhere.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ASSET-002"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ASSET-002-01",
+        "AC-ASSET-002-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ASSET-002-01",
+        "TC-ASSET-002-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-003",
+      "name": "Entity models, rigs, animations",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ASSET-003",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ASSET-003"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ASSET-003-01",
+        "AC-ASSET-003-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ASSET-003-01",
+        "TC-ASSET-003-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-005",
+      "name": "GUI textures, icons, fonts",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ASSET-005",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ASSET-005"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ASSET-005-01",
+        "AC-ASSET-005-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ASSET-005-01",
+        "TC-ASSET-005-02"
+      ],
+      "prototype_cases": [
+        "P-06:P06-05"
+      ],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-008",
+      "name": "Item, block, entity, weapon, vehicle sounds",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ASSET-008",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-VEH-001-TO-ASSET-008",
+          "prerequisite_feature_id": "VEH-001",
+          "prerequisite_name": "Vehicle base framework and ownership",
+          "proposed_disposition": "non_applicable_for_first_slice",
+          "bounded_scope": "Vehicle sounds are excluded with vehicle base framework from the first playable slice; weapon/zombie/interaction sounds remain in their own scoped assets.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ASSET-008"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ASSET-008-01",
+        "AC-ASSET-008-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ASSET-008-01",
+        "TC-ASSET-008-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-011",
+      "name": "Asset attribution, formats, optimization",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ASSET-011",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ASSET-011"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ASSET-011-01",
+        "AC-ASSET-011-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ASSET-011-01",
+        "TC-ASSET-011-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-012",
+      "name": "Resource-pack compatibility and fallback",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ASSET-012",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ASSET-012"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ASSET-012-01",
+        "AC-ASSET-012-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ASSET-012-01",
+        "TC-ASSET-012-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-001",
+      "name": "Schema and manifest validation",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-001",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-001"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-001-01",
+        "AC-QA-001-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-001-01",
+        "TC-QA-001-02"
+      ],
+      "prototype_cases": [
+        "P-07:P07-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-002",
+      "name": "Identifier, registry, and reference validation",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-002",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-002"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-002-01",
+        "AC-QA-002-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-002-01",
+        "TC-QA-002-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-003",
+      "name": "Dependency graph and cycle detection",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-003",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-BASE-005-TO-QA-003",
+          "prerequisite_feature_id": "BASE-005",
+          "prerequisite_name": "Required and optional dependencies",
+          "proposed_disposition": "studio_pipeline_requirement",
+          "bounded_scope": "Keep dependency graph and cycle detection as Minecraft AI Mod Studio generation-pipeline validation, not a player-facing mod feature.",
+          "edge_status": "proposal_not_approved"
+        },
+        {
+          "edge_id": "DEP-BASE-006-TO-QA-003",
+          "prerequisite_feature_id": "BASE-006",
+          "prerequisite_name": "Dependency version resolution and conflict detection",
+          "proposed_disposition": "studio_pipeline_requirement",
+          "bounded_scope": "Keep dependency version resolution and cycle checks in the Studio project analyzer; do not include a generic runtime dependency manager in the mod.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-003"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-003-01",
+        "AC-QA-003-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-003-01",
+        "TC-QA-003-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-004",
+      "name": "Version and loader compatibility checks",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-004",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-BASE-006-TO-QA-004",
+          "prerequisite_feature_id": "BASE-006",
+          "prerequisite_name": "Dependency version resolution and conflict detection",
+          "proposed_disposition": "studio_pipeline_requirement",
+          "bounded_scope": "Limit compatibility validation to the two exact approved targets and pinned APIs; no broad loader matrix in this mod slice.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-004"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-004-01",
+        "AC-QA-004-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-004-01",
+        "TC-QA-004-02"
+      ],
+      "prototype_cases": [
+        "P-07:P07-02",
+        "P-07:P07-07"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-005",
+      "name": "Static analysis and code quality",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-005",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-BASE-010-TO-QA-005",
+          "prerequisite_feature_id": "BASE-010",
+          "prerequisite_name": "Client/server feature split and distribution",
+          "proposed_disposition": "studio_pipeline_requirement",
+          "bounded_scope": "Keep static analysis and code-quality checks in the Studio generation/build pipeline, not as an in-game mod subsystem.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-005"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-005-01",
+        "AC-QA-005-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-005-01",
+        "TC-QA-005-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-006",
+      "name": "Unit tests for isolated logic",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-006",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-006"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-006-01",
+        "AC-QA-006-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-006-01",
+        "TC-QA-006-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-007",
+      "name": "Integration tests across components",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-007",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-007"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-007-01",
+        "AC-QA-007-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-007-01",
+        "TC-QA-007-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-008",
+      "name": "Build tests for each deliverable",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-008",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-008"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-008-01",
+        "AC-QA-008-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-008-01",
+        "TC-QA-008-02"
+      ],
+      "prototype_cases": [
+        "P-07:P07-06"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-010",
+      "name": "World creation/load test",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-010",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-010"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-010-01",
+        "AC-QA-010-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-010-01",
+        "TC-QA-010-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-011",
+      "name": "In-game feature acceptance tests",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-011",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-011"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-011-01",
+        "AC-QA-011-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-011-01",
+        "TC-QA-011-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-013",
+      "name": "Save/reload and migration tests",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-013",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-013"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-013-01",
+        "AC-QA-013-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-013-01",
+        "TC-QA-013-02"
+      ],
+      "prototype_cases": [
+        "P-03:P03-06",
+        "P-03:P03-08",
+        "P-05:P05-06",
+        "P-05:P05-07",
+        "P-08:P08-08"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-017",
+      "name": "Test evidence, logs, reproducibility",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-017",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-017"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-017-01",
+        "AC-QA-017-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-017-01",
+        "TC-QA-017-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-018",
+      "name": "Known limitations and untested areas register",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-018",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-018"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-018-01",
+        "AC-QA-018-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-018-01",
+        "TC-QA-018-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-001",
+      "name": "Source project folder structure",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-SHIP-001",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-SHIP-001"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-SHIP-001-01",
+        "AC-SHIP-001-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-SHIP-001-01",
+        "TC-SHIP-001-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-002",
+      "name": "Reproducible build configuration",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-SHIP-002",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-SHIP-002"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-SHIP-002-01",
+        "AC-SHIP-002-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-SHIP-002-01",
+        "TC-SHIP-002-02"
+      ],
+      "prototype_cases": [
+        "P-07:P07-01",
+        "P-07:P07-06"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-003",
+      "name": "Mod JAR / plugin JAR / add-on package",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-SHIP-003",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-SHIP-003"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-SHIP-003-01",
+        "AC-SHIP-003-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-SHIP-003-01",
+        "TC-SHIP-003-02"
+      ],
+      "prototype_cases": [
+        "P-07:P07-01",
+        "P-07:P07-02",
+        "P-07:P07-03",
+        "P-07:P07-04"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-004",
+      "name": "Datapack and resource-pack exports",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-SHIP-004",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-SHIP-004"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-SHIP-004-01",
+        "AC-SHIP-004-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-SHIP-004-01",
+        "TC-SHIP-004-02"
+      ],
+      "prototype_cases": [
+        "P-07:P07-04"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-005",
+      "name": "World/map export and required metadata",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-SHIP-005",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-SHIP-005"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-SHIP-005-01",
+        "AC-SHIP-005-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-SHIP-005-01",
+        "TC-SHIP-005-02"
+      ],
+      "prototype_cases": [
+        "P-07:P07-04"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-006",
+      "name": "Dependency and installation instructions",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-SHIP-006",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-BASE-005-TO-SHIP-006",
+          "prerequisite_feature_id": "BASE-005",
+          "prerequisite_name": "Required and optional dependencies",
+          "proposed_disposition": "bounded_sub_capability",
+          "bounded_scope": "Provide install and dependency instructions only for Java 26.3 + Fabric and Bedrock 26.60 stable packs.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-SHIP-006"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-SHIP-006-01",
+        "AC-SHIP-006-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-SHIP-006-01",
+        "TC-SHIP-006-02"
+      ],
+      "prototype_cases": [
+        "P-07:P07-03",
+        "P-07:P07-08"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-008",
+      "name": "ZIP bundle with editable sources",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-SHIP-008",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-SHIP-008"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-SHIP-008-01",
+        "AC-SHIP-008-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-SHIP-008-01",
+        "TC-SHIP-008-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-010",
+      "name": "Checksums and artifact manifest",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-SHIP-010",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-SHIP-010"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-SHIP-010-01",
+        "AC-SHIP-010-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-SHIP-010-01",
+        "TC-SHIP-010-02"
+      ],
+      "prototype_cases": [
+        "P-07:P07-05"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-011",
+      "name": "Clean-install verification",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-SHIP-011",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-SHIP-011"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-SHIP-011-01",
+        "AC-SHIP-011-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-SHIP-011-01",
+        "TC-SHIP-011-02"
+      ],
+      "prototype_cases": [
+        "P-07:P07-03",
+        "P-07:P07-04"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-012",
+      "name": "Final playable acceptance checklist",
+      "current_tier": "A_MINIMUM_PLAYABLE",
+      "recommended_disposition": "retain_tier_a_candidate",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-SHIP-012",
+      "rationale": "84-ID candidate map assigns Tier A; retain only within compact single-player vertical slice.",
+      "compact_slice_role": "candidate_core_or_required_delivery_support",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "parity": {
+        "status": "not_tested",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-SHIP-012"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-SHIP-012-01",
+        "AC-SHIP-012-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-SHIP-012-01",
+        "TC-SHIP-012-02"
+      ],
+      "prototype_cases": [
+        "P-07:P07-08"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "PLY-004",
+      "name": "Hunger, thirst, temperature, fatigue, hygiene (optional survival modules)",
+      "current_tier": "B_EXPANDED_FIRST_RELEASE",
+      "recommended_disposition": "defer_tier_b",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-PLY-004",
+      "rationale": "84-ID candidate map assigns Tier B; defer from first playable while retaining in long-term catalog.",
+      "compact_slice_role": "long_term_or_secondary_capability",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state."
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state."
+      },
+      "parity": {
+        "status": "deferred",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-PLY-004"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-PLY-004-01",
+        "AC-PLY-004-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-PLY-004-01",
+        "TC-PLY-004-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Custom stamina and player-owned persistence may differ in lifecycle and synchronization."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "CRAFT-004",
+      "name": "Custom workstations and interfaces",
+      "current_tier": "B_EXPANDED_FIRST_RELEASE",
+      "recommended_disposition": "defer_tier_b",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-CRAFT-004",
+      "rationale": "84-ID candidate map assigns Tier B; defer from first playable while retaining in long-term catalog. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "long_term_or_secondary_capability",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-ITEM-013-TO-CRAFT-004",
+          "prerequisite_feature_id": "ITEM-013",
+          "prerequisite_name": "Functional blocks with inventories or interfaces",
+          "proposed_disposition": "split_bounded_sub_capability",
+          "bounded_scope": "Tier A uses vanilla Crafting Table plus only the minimum functional block interaction required by the slice. Specialist custom workstations remain Tier B/deferred unless explicitly promoted.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation."
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation."
+      },
+      "parity": {
+        "status": "deferred",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-CRAFT-004"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-CRAFT-004-01",
+        "AC-CRAFT-004-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-CRAFT-004-01",
+        "TC-CRAFT-004-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Recipe category, station UI and interaction parity; avoid beta-only APIs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-011",
+      "name": "Day/night, weather, biome, and event reactions",
+      "current_tier": "B_EXPANDED_FIRST_RELEASE",
+      "recommended_disposition": "defer_tier_b",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-ENT-011",
+      "rationale": "84-ID candidate map assigns Tier B; defer from first playable while retaining in long-term catalog.",
+      "compact_slice_role": "long_term_or_secondary_capability",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures."
+      },
+      "parity": {
+        "status": "deferred",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-ENT-011"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-ENT-011-01",
+        "AC-ENT-011-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-ENT-011-01",
+        "TC-ENT-011-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-011",
+      "name": "Loot, death drops, durability and repair rules",
+      "current_tier": "B_EXPANDED_FIRST_RELEASE",
+      "recommended_disposition": "defer_tier_b",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-COM-011",
+      "rationale": "84-ID candidate map assigns Tier B; defer from first playable while retaining in long-term catalog.",
+      "compact_slice_role": "long_term_or_secondary_capability",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "parity": {
+        "status": "deferred",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-COM-011"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-COM-011-01",
+        "AC-COM-011-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-COM-011-01",
+        "TC-COM-011-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-012",
+      "name": "Balance configuration and difficulty scaling",
+      "current_tier": "B_EXPANDED_FIRST_RELEASE",
+      "recommended_disposition": "defer_tier_b",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-COM-012",
+      "rationale": "84-ID candidate map assigns Tier B; defer from first playable while retaining in long-term catalog. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "long_term_or_secondary_capability",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-PLY-008-TO-COM-012",
+          "prerequisite_feature_id": "PLY-008",
+          "prerequisite_name": "Skills, levels, experience, skill trees",
+          "proposed_disposition": "non_applicable_unless_skill_scaling_selected",
+          "bounded_scope": "Do not include skill-based combat/difficulty scaling in Tier A unless player skill progression is explicitly promoted; use a fixed approved baseline difficulty.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload."
+      },
+      "parity": {
+        "status": "deferred",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-COM-012"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-COM-012-01",
+        "AC-COM-012-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-COM-012-01",
+        "TC-COM-012-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "WORLD-010",
+      "name": "Day/night cycle and time rules",
+      "current_tier": "B_EXPANDED_FIRST_RELEASE",
+      "recommended_disposition": "defer_tier_b",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-WORLD-010",
+      "rationale": "84-ID candidate map assigns Tier B; defer from first playable while retaining in long-term catalog. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "long_term_or_secondary_capability",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-WORLD-001-TO-WORLD-010",
+          "prerequisite_feature_id": "WORLD-001",
+          "prerequisite_name": "World type and dimension plan",
+          "proposed_disposition": "split_bounded_sub_capability",
+          "bounded_scope": "The first-slice world uses one Overworld. If day/night is Tier B, its clock/time rules are separately bounded and must not require multi-dimension support.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Load authored map, validate boundaries/safe zones/spawn, advance/pause clock and reset/reopen."
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Load authored map, validate boundaries/safe zones/spawn, advance/pause clock and reset/reopen."
+      },
+      "parity": {
+        "status": "deferred",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-WORLD-010"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-WORLD-010-01",
+        "AC-WORLD-010-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-WORLD-010-01",
+        "TC-WORLD-010-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+      "unresolved_decisions": [
+        "Clock ownership, spawn safety and reset semantics must survive save/reload on both editions."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-004",
+      "name": "Crafting, machine, vehicle interfaces",
+      "current_tier": "B_EXPANDED_FIRST_RELEASE",
+      "recommended_disposition": "defer_tier_b",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-UI-004",
+      "rationale": "84-ID candidate map assigns Tier B; defer from first playable while retaining in long-term catalog. Has external prerequisite edge(s); only the explicitly bounded subset may be considered, and each disposition remains unapproved.",
+      "compact_slice_role": "long_term_or_secondary_capability",
+      "incoming_external_dependencies": [
+        {
+          "edge_id": "DEP-VEH-006-TO-UI-004",
+          "prerequisite_feature_id": "VEH-006",
+          "prerequisite_name": "Seats, passengers, driver controls",
+          "proposed_disposition": "non_applicable_for_first_slice",
+          "bounded_scope": "Vehicle seat/passenger UI is excluded while vehicles are outside the proposed first playable scope.",
+          "edge_status": "proposal_not_approved"
+        }
+      ],
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "parity": {
+        "status": "deferred",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-UI-004"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-UI-004-01",
+        "AC-UI-004-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-UI-004-01",
+        "TC-UI-004-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-006",
+      "name": "Settings and configuration screens",
+      "current_tier": "B_EXPANDED_FIRST_RELEASE",
+      "recommended_disposition": "defer_tier_b",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-UI-006",
+      "rationale": "84-ID candidate map assigns Tier B; defer from first playable while retaining in long-term catalog.",
+      "compact_slice_role": "long_term_or_secondary_capability",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "parity": {
+        "status": "deferred",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-UI-006"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-UI-006-01",
+        "AC-UI-006-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-UI-006-01",
+        "TC-UI-006-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-012",
+      "name": "Localization and language fallback",
+      "current_tier": "B_EXPANDED_FIRST_RELEASE",
+      "recommended_disposition": "defer_tier_b",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-UI-012",
+      "rationale": "84-ID candidate map assigns Tier B; defer from first playable while retaining in long-term catalog.",
+      "compact_slice_role": "long_term_or_secondary_capability",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices."
+      },
+      "parity": {
+        "status": "deferred",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-UI-012"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-UI-012-01",
+        "AC-UI-012-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-UI-012-01",
+        "TC-UI-012-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-014",
+      "name": "Performance profiling and memory tests",
+      "current_tier": "B_EXPANDED_FIRST_RELEASE",
+      "recommended_disposition": "defer_tier_b",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-014",
+      "rationale": "84-ID candidate map assigns Tier B; defer from first playable while retaining in long-term catalog.",
+      "compact_slice_role": "long_term_or_secondary_capability",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "deferred",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-014"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-014-01",
+        "AC-QA-014-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-014-01",
+        "TC-QA-014-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-015",
+      "name": "Crash, exploit, duplication, and abuse tests",
+      "current_tier": "B_EXPANDED_FIRST_RELEASE",
+      "recommended_disposition": "defer_tier_b",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-QA-015",
+      "rationale": "84-ID candidate map assigns Tier B; defer from first playable while retaining in long-term catalog.",
+      "compact_slice_role": "long_term_or_secondary_capability",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state."
+      },
+      "parity": {
+        "status": "deferred",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-QA-015"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-QA-015-01",
+        "AC-QA-015-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-QA-015-01",
+        "TC-QA-015-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-009",
+      "name": "Versioning, changelog, release notes",
+      "current_tier": "B_EXPANDED_FIRST_RELEASE",
+      "recommended_disposition": "defer_tier_b",
+      "approval_status": "proposal_not_approved",
+      "requirement_id": "REQ-SHIP-009",
+      "rationale": "84-ID candidate map assigns Tier B; defer from first playable while retaining in long-term catalog.",
+      "compact_slice_role": "long_term_or_secondary_capability",
+      "incoming_external_dependencies": [],
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "evidence_status": "not_proven",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair."
+      },
+      "parity": {
+        "status": "deferred",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "requirement_ids": [
+        "REQ-SHIP-009"
+      ],
+      "acceptance_criteria_ids": [
+        "AC-SHIP-009-01",
+        "AC-SHIP-009-02"
+      ],
+      "source_catalog_test_case_ids": [
+        "TC-SHIP-009-01",
+        "TC-SHIP-009-02"
+      ],
+      "prototype_cases": [],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    }
+  ]
+}
