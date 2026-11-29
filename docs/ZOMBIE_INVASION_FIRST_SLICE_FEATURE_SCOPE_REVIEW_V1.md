@@ -195,3 +195,13 @@ Do not change feature status to approved, do not set component status to approve
 - `docs/ZOMBIE_INVASION_PROJECT_MANIFEST_V2_DRAFT_REVIEW_V1.md`
 - `docs/ZOMBIE_INVASION_IMPLEMENTATION_READINESS_AND_CODE_ENTRY_GATE_V1.md`
 - `docs/ZOMBIE_INVASION_TARGET_TOOLCHAIN_COMPATIBILITY_RESEARCH_2026-11.md`
+
+
+## 7. Two-tier delivery decomposition
+
+The 84 proposed IDs are now sequenced in `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md`:
+
+- Tier A — Minimum playable vertical slice: 72 IDs.
+- Tier B — Expanded first release: 12 IDs.
+
+This is a proposed partition, not a scope approval. Food/thirst and day/night remain project-confirmed requirements; their full gameplay modules are placed in Tier B pending explicit first-slice approval. The new review also identifies 25 proposed incoming dependency edges from feature IDs outside the 84-candidate set. Those dependency-closure gaps must be resolved before scope freeze.
