@@ -32,21 +32,27 @@
       "title": "Exact first-slice feature scope (84 IDs; Tier A 72 / Tier B 12)",
       "status": "user_decision_required",
       "gate": "manifest_scope",
-      "required_action": "User must approve, remove or promote exact feature IDs; preserve 232-feature catalog status.",
+      "required_action": "Review the complete 84-feature recommendation (72 Tier A retention candidates; 12 Tier B deferrals), then explicitly approve/remove/promote exact IDs. The recommendation is not approval; preserve the 232-feature catalog.",
       "closure_evidence": "Manifest revision 2 contains only the explicitly approved feature IDs and rationale; all IDs trace to requirements and tests.",
-      "blocks": "Production generation and implementation"
+      "blocks": "Production generation and implementation",
+      "related_artifacts": [
+        "docs/ZOMBIE_INVASION_FIRST_SLICE_FEATURE_BY_FEATURE_SCOPE_RECOMMENDATION_V1.md",
+        "schemas/zombie-invasion-first-slice-feature-scope-recommendation.v1.json"
+      ]
     },
     {
       "decision_id": "DEC-002",
       "title": "25 incoming dependencies outside candidate scope",
       "status": "design_resolution_required",
       "gate": "scope_dependency_closure",
-      "required_action": "Review all 25 proposed edge dispositions against the exact first-slice scope; then approve, revise or reject each edge and update the scope map. Recommendations are not approvals.",
+      "required_action": "Review the 25 proposed edge dispositions against the feature-by-feature recommendation and explicitly approve, revise or reject each edge; no disposition is approved by the recommendation.",
       "closure_evidence": "All 25 edges have an explicit user-approved disposition in a revised scope map; no unresolved external incoming edge remains.",
       "blocks": "Manifest approval",
       "related_artifacts": [
         "docs/ZOMBIE_INVASION_EXTERNAL_DEPENDENCY_CLOSURE_REVIEW_V1.md",
-        "schemas/zombie-invasion-external-dependency-closure.v1.json"
+        "schemas/zombie-invasion-external-dependency-closure.v1.json",
+        "docs/ZOMBIE_INVASION_FIRST_SLICE_FEATURE_BY_FEATURE_SCOPE_RECOMMENDATION_V1.md",
+        "schemas/zombie-invasion-first-slice-feature-scope-recommendation.v1.json"
       ]
     },
     {
