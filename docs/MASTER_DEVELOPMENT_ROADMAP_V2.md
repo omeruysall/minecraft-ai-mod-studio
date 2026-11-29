@@ -485,3 +485,12 @@ Added a target-specific technical feasibility assessment for all 84 proposed fir
 - Machine-readable: `schemas/zombie-invasion-java-bedrock-feasibility.v1.json`
 
 Both target adapters are mapped, but runtime support remains unverified. The roadmap now requires shared gameplay contracts, separate edition implementations and scenario-based semantic parity evidence. Eight prototype gates are proposed and not run. Bedrock backpack UI/storage, firearm input/recoil, rich HUD/POI UI, AI behavior and persistence migration are explicit technical risks.
+
+
+## 36. Shared gameplay contract and platform adapter interface (2026-11-29)
+
+The next architecture layer is defined in `docs/ZOMBIE_INVASION_SHARED_GAMEPLAY_CONTRACTS_AND_PLATFORM_ADAPTER_INTERFACE_V1.md`, with machine-readable definitions in `schemas/zombie-invasion-shared-gameplay-contracts.v1.schema.json`.
+
+This establishes canonical records and state transitions for zombie archetypes, weapons, items, player/world state, POIs, gameplay events and test evidence. It also defines server-authoritative mutation, idempotency, schema migration and semantic parity fixtures.
+
+These are design artifacts only. The schema has not yet been run through a formal validator; no runtime code or build is claimed.
