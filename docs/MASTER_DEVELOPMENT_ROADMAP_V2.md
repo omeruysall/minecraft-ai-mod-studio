@@ -530,3 +530,12 @@ Per-attempt evidence must include fixture/seed, exact versions, source and artif
 Added `schemas/zombie-invasion-test-execution-evidence.v1.schema.json` for immutable per-attempt Java/Bedrock evidence. It records test identity, target/runtime, fixture/seed, assertions, normalized states, artifact hashes, failure details and retry linkage.
 
 JSON parsing succeeded; formal JSON Schema validation and real execution-record validation remain pending. No test runner or evidence service has been implemented.
+
+
+## 41. Feature-level Java/Bedrock compatibility decision register
+
+Added `docs/ZOMBIE_INVASION_FEATURE_LEVEL_JAVA_BEDROCK_COMPATIBILITY_DECISIONS_V1.md` and `schemas/zombie-invasion-feature-platform-decisions.v1.json` to map all 84 candidate feature IDs to per-edition mechanisms, risk, required proof and unresolved decisions.
+
+Current design disposition: Java 67 supported candidates / 5 blocked-unverified / 12 Tier B deferred; Bedrock 55 supported candidates / 4 alternative-required / 13 blocked-unverified / 12 Tier B deferred. Every record has `evidence_status: not_proven`; there are zero verified parity features. These counts are classifications, not implementation or runtime success.
+
+Roadmap impact: P-01 through P-08 prototype gates must close before scope freeze and implementation. Bedrock storage, combat input and UI fallback are critical blockers. The original 232-feature catalog target coverage remains `not_assessed`; this more granular register is a supplemental decision layer, not a replacement or status upgrade. Manifest approval and code-entry authorization remain outstanding.
