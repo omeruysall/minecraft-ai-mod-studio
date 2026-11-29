@@ -1,0 +1,3133 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZOMBIE-INVASION-PROTOTYPE-FIXTURES",
+  "status": "fixture_design_not_approved_not_executed",
+  "created_at": "2026-11-29",
+  "source_test_plan": "schemas/zombie-invasion-prototype-test-plan.v1.json",
+  "source_test_plan_blob_sha": "f2685c04d7bcdff3e9b1197b8640e8a01460ba50",
+  "targets": [
+    {
+      "id": "java_26_3_fabric",
+      "minecraft": "26.3",
+      "loader": "Fabric",
+      "status": "not_built"
+    },
+    {
+      "id": "bedrock_26_60_stable_api_2_11_0",
+      "minecraft": "26.60",
+      "script_api": "@minecraft/server 2.11.0 stable",
+      "experimental_apis": false,
+      "status": "not_imported"
+    }
+  ],
+  "rules": [
+    "Each test case is executed separately on Java and Bedrock; no cross-target substitution.",
+    "Fixture seeds are test harness inputs, not gameplay balance decisions.",
+    "Fixture cleanup restores an isolated test snapshot and never touches a production/player save.",
+    "All mutations remain world/server-authoritative; test adapters cannot directly forge a passing final state.",
+    "Every execution captures exact target/runtime, source revision, manifest revision/digest, fixture ID/seed, logs, artifact SHA-256, initial/final normalized state and immutable attempt identity.",
+    "Unresolved numeric or map parameters remain explicitly unresolved; the test is blocked from execution if its expected outcome depends on an undefined value.",
+    "An unapproved scope item or unsupported stable API is blocked, not silently skipped or treated as passed."
+  ],
+  "summary": {
+    "gates": 8,
+    "test_cases": 62,
+    "target_executions_nominal": 124,
+    "all_source_cases_linked": true,
+    "executed": 0,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 0,
+    "parity_verified": 0
+  },
+  "gate_profiles": [
+    {
+      "gate_id": "P-01",
+      "id": "fixture.zombie.walker.baseline.v1",
+      "world": "isolated flat test world; one controlled test lane; no unrelated mobs",
+      "actor": "one player test actor; one Walker unless case says otherwise",
+      "authority": "world/server authority only",
+      "cleanup": "remove spawned test entities; retain immutable logs",
+      "open": [
+        "Walker numeric health/damage/speed values are not approved",
+        "Model/hitbox tolerance and navigation watchdog thresholds require named test profile"
+      ]
+    },
+    {
+      "gate_id": "P-02",
+      "id": "fixture.combat.baseline.v1",
+      "world": "isolated combat arena with known target position and clear/blocked line-of-sight variants",
+      "actor": "one player; one target zombie; one weapon instance with unique action IDs",
+      "authority": "world/server authority only",
+      "cleanup": "restore target/player/inventory snapshot between cases",
+      "open": [
+        "Canonical weapon damage, reach, cooldown, trajectory, noise radius and durability costs remain unresolved",
+        "P02-02 baseline magazine 5 and reserve 20; after one accepted shot magazine 4 and reserve 20",
+        "P02-04 is a separate reload fixture: initial values must be set so completion yields magazine 5 and reserve 4; do not infer this initial state from P02-02"
+      ]
+    },
+    {
+      "gate_id": "P-03",
+      "id": "fixture.inventory.backpack.baseline.v1",
+      "world": "isolated inventory test world; two distinct backpack instances and player inventory",
+      "actor": "one player; source and destination containers have stable test identities",
+      "authority": "atomic world/server inventory transaction",
+      "cleanup": "restore exact item and container snapshot after each case",
+      "open": [
+        "C is the approved backpack capacity parameter; exact slot count is not approved",
+        "Nested backpack policy: reject backpacks inside backpack storage",
+        "P03-02 fixed conservation example: source stack 64; transfer 54; source remainder 10; destination 54",
+        "Death/drop policy and corrupt-record recovery implementation remain unresolved"
+      ]
+    },
+    {
+      "gate_id": "P-04",
+      "id": "fixture.crafting.loot.baseline.v1",
+      "world": "isolated recipe and loot test world with vanilla Crafting Table plus one mod recipe and stable loot container ID",
+      "actor": "one player; deterministic test seed; empty starting output slots",
+      "authority": "server/world recipe and loot authority",
+      "cleanup": "reset recipe inputs and loot depletion state from fixture snapshot",
+      "open": [
+        "Mod recipe ingredients/output and loot table weights are not approved",
+        "A fixed seed is required, but canonical seed and final loot table must be locked before expected exact item results are authored"
+      ]
+    },
+    {
+      "gate_id": "P-05",
+      "id": "fixture.persistence.poi.baseline.v1",
+      "world": "world containing stable Market, Hospital and Police Station POI records",
+      "actor": "one player with versioned player/world records",
+      "authority": "world persistence service",
+      "cleanup": "clone test save before each case; never mutate a production save",
+      "open": [
+        "Canonical POI coordinates are not frozen",
+        "Player custom-state numeric bounds and migration source versions require contract lock"
+      ]
+    },
+    {
+      "gate_id": "P-06",
+      "id": "fixture.ui.authority.baseline.v1",
+      "world": "safehouse plus one interactable POI and controlled UI state source",
+      "actor": "one player; touch/gamepad input profile included for Bedrock",
+      "authority": "authoritative game state; UI is read-only presentation",
+      "cleanup": "restore player state and UI settings",
+      "open": [
+        "Final HUD fields, stale-value tolerance, typography and accessibility thresholds need approval",
+        "Bedrock interaction surface is native forms/actionbar/title/chat/scoreboard unless a stable alternative is proven"
+      ]
+    },
+    {
+      "gate_id": "P-07",
+      "id": "fixture.packaging.clean-install.v1",
+      "world": "isolated clean target profile with no previous mod/add-on installation",
+      "actor": "test runner with exact pinned runtime and dependencies",
+      "authority": "build and package pipeline",
+      "cleanup": "discard temporary profile after preserving logs and artifact hashes",
+      "open": [
+        "Exact Gradle wrapper/Loom/JDK patch remains unresolved",
+        "Bedrock pack format/minimum engine version and clean-import automation profile remain unresolved"
+      ]
+    },
+    {
+      "gate_id": "P-08",
+      "id": "fixture.map.landmarks.baseline.v1",
+      "world": "compact abandoned-town map with safehouse, residential route, Market, Hospital and Police Station",
+      "actor": "one player spawned at the authored safehouse",
+      "authority": "world POI registry, loot and map state",
+      "cleanup": "restore authored map and resettable loot state from clean fixture copy",
+      "open": [
+        "Final coordinates, map bounds, route dimensions and attack-lane geometry are not frozen",
+        "Landmark loot contents and medical interaction outputs require final approved balance"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "test_case_id": "P01-01",
+      "fixture_id": "fixture.zombie.walker.baseline.v1.p01-01",
+      "gate_id": "P-01",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112901,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Boş test dünyası; hedef sürüm tam eşleşmiş",
+      "action_sequence": "Walker spawn komutu/fixture ile bir varlık üret",
+      "expected_outcome": "Varlık tek kez oluşur; doğru namespace/type ID ile kaydedilir; yükleme hatası yoktur",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ENT-001",
+          "ENT-003"
+        ],
+        "requirement_ids": [
+          "REQ-ENT-001",
+          "REQ-ENT-003"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ENT-001-01",
+          "AC-ENT-001-02",
+          "AC-ENT-003-01",
+          "AC-ENT-003-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ENT-001-01",
+          "TC-ENT-001-02",
+          "TC-ENT-003-01",
+          "TC-ENT-003-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.zombie.walker.baseline.v1",
+      "unresolved_parameters": [
+        "Walker numeric health/damage/speed values are not approved",
+        "Model/hitbox tolerance and navigation watchdog thresholds require named test profile"
+      ]
+    },
+    {
+      "test_case_id": "P01-02",
+      "fixture_id": "fixture.zombie.walker.baseline.v1.p01-02",
+      "gate_id": "P-01",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112902,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Walker görünür, sabit test konumunda",
+      "action_sequence": "Ön, yan, arka görünüş; ayak zemini; yakın/uzak mesafe kontrolü",
+      "expected_outcome": "Model görünür; hitbox modelle kabul edilen tolerans içinde; zemine gömülme/uçma yok",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "ENT-016"
+        ],
+        "requirement_ids": [
+          "REQ-ENT-016"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ENT-016-01",
+          "AC-ENT-016-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ENT-016-01",
+          "TC-ENT-016-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.zombie.walker.baseline.v1",
+      "unresolved_parameters": [
+        "Walker numeric health/damage/speed values are not approved",
+        "Model/hitbox tolerance and navigation watchdog thresholds require named test profile"
+      ]
+    },
+    {
+      "test_case_id": "P01-03",
+      "fixture_id": "fixture.zombie.walker.baseline.v1.p01-03",
+      "gate_id": "P-01",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112903,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Walker idle, move, attack, hurt ve death durumlarına girebilir",
+      "action_sequence": "Durumları kontrollü sırayla tetikle",
+      "expected_outcome": "Her durum doğru animasyon/ses/partikül ile oynar; aynı anda çakışan ana animasyon yok",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "ENT-016"
+        ],
+        "requirement_ids": [
+          "REQ-ENT-016"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ENT-016-01",
+          "AC-ENT-016-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ENT-016-01",
+          "TC-ENT-016-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.zombie.walker.baseline.v1",
+      "unresolved_parameters": [
+        "Walker numeric health/damage/speed values are not approved",
+        "Model/hitbox tolerance and navigation watchdog thresholds require named test profile"
+      ]
+    },
+    {
+      "test_case_id": "P01-04",
+      "fixture_id": "fixture.zombie.walker.baseline.v1.p01-04",
+      "gate_id": "P-01",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112904,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Walker ile oyuncu arasında duvar, kapı, köşe ve 1 blok engel testleri",
+      "action_sequence": "Oyuncu sabit ve hareketli hedef olarak sırayla kullanılır",
+      "expected_outcome": "Walker ulaşılabilir hedefe native pathfinding ile yönelir; duvar içinden geçmez; takılma watchdog sınırını aşmaz",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ENT-007"
+        ],
+        "requirement_ids": [
+          "REQ-ENT-007"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ENT-007-01",
+          "AC-ENT-007-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ENT-007-01",
+          "TC-ENT-007-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.zombie.walker.baseline.v1",
+      "unresolved_parameters": [
+        "Walker numeric health/damage/speed values are not approved",
+        "Model/hitbox tolerance and navigation watchdog thresholds require named test profile"
+      ]
+    },
+    {
+      "test_case_id": "P01-05",
+      "fixture_id": "fixture.zombie.walker.baseline.v1.p01-05",
+      "gate_id": "P-01",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112905,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Oyuncu görünürlük ve ses menzili sınırlarında",
+      "action_sequence": "Görüşe gir/çık; ses olayı üret; menzil dışına çık",
+      "expected_outcome": "Hedef edinme/bırakma kuralları deterministik sınırlar içinde; geçersiz hedef seçilmez",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "ENT-008"
+        ],
+        "requirement_ids": [
+          "REQ-ENT-008"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ENT-008-01",
+          "AC-ENT-008-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ENT-008-01",
+          "TC-ENT-008-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.zombie.walker.baseline.v1",
+      "unresolved_parameters": [
+        "Walker numeric health/damage/speed values are not approved",
+        "Model/hitbox tolerance and navigation watchdog thresholds require named test profile"
+      ]
+    },
+    {
+      "test_case_id": "P01-06",
+      "fixture_id": "fixture.zombie.walker.baseline.v1.p01-06",
+      "gate_id": "P-01",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112906,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Bilinen sağlık/hasar fixture değerleri",
+      "action_sequence": "Bir kontrollü saldırı, ölüm eşiği altı/üstü vuruş",
+      "expected_outcome": "Hasar bir kez uygulanır; sağlık negatif olmaz; ölüm/loot olayı tek kez",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ENT-006"
+        ],
+        "requirement_ids": [
+          "REQ-ENT-006"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ENT-006-01",
+          "AC-ENT-006-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ENT-006-01",
+          "TC-ENT-006-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.zombie.walker.baseline.v1",
+      "unresolved_parameters": [
+        "Walker numeric health/damage/speed values are not approved",
+        "Model/hitbox tolerance and navigation watchdog thresholds require named test profile"
+      ]
+    },
+    {
+      "test_case_id": "P01-07",
+      "fixture_id": "fixture.zombie.walker.baseline.v1.p01-07",
+      "gate_id": "P-01",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112907,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Bölge spawn cap ve despawn parametreleri tanımlı",
+      "action_sequence": "Cap'e kadar üret; cap üstü talep et; oyuncu bölgeden uzaklaşsın",
+      "expected_outcome": "Cap aşılmaz; uzak simülasyon sınırlı; oyuncu yakınında aktif varlık kaybolmaz",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "ENT-012"
+        ],
+        "requirement_ids": [
+          "REQ-ENT-012"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ENT-012-01",
+          "AC-ENT-012-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ENT-012-01",
+          "TC-ENT-012-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.zombie.walker.baseline.v1",
+      "unresolved_parameters": [
+        "Walker numeric health/damage/speed values are not approved",
+        "Model/hitbox tolerance and navigation watchdog thresholds require named test profile"
+      ]
+    },
+    {
+      "test_case_id": "P01-08",
+      "fixture_id": "fixture.zombie.walker.baseline.v1.p01-08",
+      "gate_id": "P-01",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112908,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Walker kaydedilebilir konumda",
+      "action_sequence": "Chunk unload/reload ve dünya kapat/aç",
+      "expected_outcome": "Desteklenen persistence politikasıyla konum/sağlık/kimlik korunur; kopya varlık oluşmaz",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ENT-017"
+        ],
+        "requirement_ids": [
+          "REQ-ENT-017"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ENT-017-01",
+          "AC-ENT-017-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ENT-017-01",
+          "TC-ENT-017-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.zombie.walker.baseline.v1",
+      "unresolved_parameters": [
+        "Walker numeric health/damage/speed values are not approved",
+        "Model/hitbox tolerance and navigation watchdog thresholds require named test profile"
+      ]
+    },
+    {
+      "test_case_id": "P02-01",
+      "fixture_id": "fixture.combat.baseline.v1.p02-01",
+      "gate_id": "P-02",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112909,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Sabit hedef ve bilinen silah reach değeri",
+      "action_sequence": "Menzil içinde ve dışında saldır",
+      "expected_outcome": "İçeride kabul edilen tek hasar; dışarıda sıfır hasar ve sıfır dayanıklılık tüketimi",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "COM-001",
+          "COM-002"
+        ],
+        "requirement_ids": [
+          "REQ-COM-001",
+          "REQ-COM-002"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-COM-001-01",
+          "AC-COM-001-02",
+          "AC-COM-002-01",
+          "AC-COM-002-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-COM-001-01",
+          "TC-COM-001-02",
+          "TC-COM-002-01",
+          "TC-COM-002-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.combat.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical weapon damage, reach, cooldown, trajectory, noise radius and durability costs remain unresolved",
+        "P02-02 baseline magazine 5 and reserve 20; after one accepted shot magazine 4 and reserve 20",
+        "P02-04 is a separate reload fixture: initial values must be set so completion yields magazine 5 and reserve 4; do not infer this initial state from P02-02"
+      ]
+    },
+    {
+      "test_case_id": "P02-02",
+      "fixture_id": "fixture.combat.baseline.v1.p02-02",
+      "gate_id": "P-02",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112910,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Şarjör 5, yedek 20, hedef sabit",
+      "action_sequence": "Bir geçerli atış yap",
+      "expected_outcome": "Şarjör 4; yedek 20; hedefte tanımlı hasar; tek weapon_fired ve noise_emitted olayı",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ITEM-005",
+          "COM-003",
+          "COM-004"
+        ],
+        "requirement_ids": [
+          "REQ-ITEM-005",
+          "REQ-COM-003",
+          "REQ-COM-004"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ITEM-005-01",
+          "AC-ITEM-005-02",
+          "AC-COM-003-01",
+          "AC-COM-003-02",
+          "AC-COM-004-01",
+          "AC-COM-004-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ITEM-005-01",
+          "TC-ITEM-005-02",
+          "TC-COM-003-01",
+          "TC-COM-003-02",
+          "TC-COM-004-01",
+          "TC-COM-004-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+          "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.combat.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical weapon damage, reach, cooldown, trajectory, noise radius and durability costs remain unresolved",
+        "P02-02 baseline magazine 5 and reserve 20; after one accepted shot magazine 4 and reserve 20",
+        "P02-04 is a separate reload fixture: initial values must be set so completion yields magazine 5 and reserve 4; do not infer this initial state from P02-02"
+      ]
+    },
+    {
+      "test_case_id": "P02-03",
+      "fixture_id": "fixture.combat.baseline.v1.p02-03",
+      "gate_id": "P-02",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112911,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Şarjör 0, yedek 0",
+      "action_sequence": "Ateş et",
+      "expected_outcome": "Atış reddedilir; hasar/mermi/ses/cephane yan etkisi oluşmaz; kullanıcıya anlaşılır geri bildirim",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ITEM-005",
+          "COM-004"
+        ],
+        "requirement_ids": [
+          "REQ-ITEM-005",
+          "REQ-COM-004"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ITEM-005-01",
+          "AC-ITEM-005-02",
+          "AC-COM-004-01",
+          "AC-COM-004-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ITEM-005-01",
+          "TC-ITEM-005-02",
+          "TC-COM-004-01",
+          "TC-COM-004-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+          "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.combat.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical weapon damage, reach, cooldown, trajectory, noise radius and durability costs remain unresolved",
+        "P02-02 baseline magazine 5 and reserve 20; after one accepted shot magazine 4 and reserve 20",
+        "P02-04 is a separate reload fixture: initial values must be set so completion yields magazine 5 and reserve 4; do not infer this initial state from P02-02"
+      ]
+    },
+    {
+      "test_case_id": "P02-04",
+      "fixture_id": "fixture.combat.baseline.v1.p02-04",
+      "gate_id": "P-02",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112912,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Şarjör 2/5, yedek 7",
+      "action_sequence": "Doldurma başlat; bitmeden eylemi iptal et; tekrar doldur",
+      "expected_outcome": "İptalde kural tanımlı; tamamlandığında şarjör 5, yedek 4; toplam mermi korunur",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "COM-004"
+        ],
+        "requirement_ids": [
+          "REQ-COM-004"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-COM-004-01",
+          "AC-COM-004-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-COM-004-01",
+          "TC-COM-004-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.combat.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical weapon damage, reach, cooldown, trajectory, noise radius and durability costs remain unresolved",
+        "P02-02 baseline magazine 5 and reserve 20; after one accepted shot magazine 4 and reserve 20",
+        "P02-04 is a separate reload fixture: initial values must be set so completion yields magazine 5 and reserve 4; do not infer this initial state from P02-02"
+      ]
+    },
+    {
+      "test_case_id": "P02-05",
+      "fixture_id": "fixture.combat.baseline.v1.p02-05",
+      "gate_id": "P-02",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112913,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Tek atış için sabit action/event ID",
+      "action_sequence": "Aynı atış isteğini iki kez gönder",
+      "expected_outcome": "İkinci istek reddedilir/idempotent; ikinci hasar ve ammo tüketimi yok",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "COM-001",
+          "COM-004"
+        ],
+        "requirement_ids": [
+          "REQ-COM-001",
+          "REQ-COM-004"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-COM-001-01",
+          "AC-COM-001-02",
+          "AC-COM-004-01",
+          "AC-COM-004-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-COM-001-01",
+          "TC-COM-001-02",
+          "TC-COM-004-01",
+          "TC-COM-004-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.combat.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical weapon damage, reach, cooldown, trajectory, noise radius and durability costs remain unresolved",
+        "P02-02 baseline magazine 5 and reserve 20; after one accepted shot magazine 4 and reserve 20",
+        "P02-04 is a separate reload fixture: initial values must be set so completion yields magazine 5 and reserve 4; do not infer this initial state from P02-02"
+      ]
+    },
+    {
+      "test_case_id": "P02-06",
+      "fixture_id": "fixture.combat.baseline.v1.p02-06",
+      "gate_id": "P-02",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112914,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Hedef menzil dışında veya görüş hattı kapalı",
+      "action_sequence": "İstemci vuruş talebi gönder",
+      "expected_outcome": "Sunucu isabeti reddeder; hedef sağlığı değişmez; ammo tüketimi tanımlı başarısız-atış politikasına uyar",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "COM-001",
+          "COM-003"
+        ],
+        "requirement_ids": [
+          "REQ-COM-001",
+          "REQ-COM-003"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-COM-001-01",
+          "AC-COM-001-02",
+          "AC-COM-003-01",
+          "AC-COM-003-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-COM-001-01",
+          "TC-COM-001-02",
+          "TC-COM-003-01",
+          "TC-COM-003-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.combat.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical weapon damage, reach, cooldown, trajectory, noise radius and durability costs remain unresolved",
+        "P02-02 baseline magazine 5 and reserve 20; after one accepted shot magazine 4 and reserve 20",
+        "P02-04 is a separate reload fixture: initial values must be set so completion yields magazine 5 and reserve 4; do not infer this initial state from P02-02"
+      ]
+    },
+    {
+      "test_case_id": "P02-07",
+      "fixture_id": "fixture.combat.baseline.v1.p02-07",
+      "gate_id": "P-02",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112915,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "İki zombi: biri ses menzilinde, biri dışında",
+      "action_sequence": "Silahı ateşle; olay izini ve AI hedefini gözle",
+      "expected_outcome": "Tek ses olayı; yakın zombi tehdit kuralına göre yönelir; dışarıdaki zombi eşik dışındaysa tepki vermez",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "ENT-008",
+          "COM-010"
+        ],
+        "requirement_ids": [
+          "REQ-ENT-008",
+          "REQ-COM-010"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ENT-008-01",
+          "AC-ENT-008-02",
+          "AC-COM-010-01",
+          "AC-COM-010-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ENT-008-01",
+          "TC-ENT-008-02",
+          "TC-COM-010-01",
+          "TC-COM-010-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+          "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.combat.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical weapon damage, reach, cooldown, trajectory, noise radius and durability costs remain unresolved",
+        "P02-02 baseline magazine 5 and reserve 20; after one accepted shot magazine 4 and reserve 20",
+        "P02-04 is a separate reload fixture: initial values must be set so completion yields magazine 5 and reserve 4; do not infer this initial state from P02-02"
+      ]
+    },
+    {
+      "test_case_id": "P02-08",
+      "fixture_id": "fixture.combat.baseline.v1.p02-08",
+      "gate_id": "P-02",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112916,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Silah/alet dayanıklılığı düşük ve yüksek durumlarda",
+      "action_sequence": "Saldırıları tekrarla; sıfır dayanıklılık sınırını aş",
+      "expected_outcome": "Dayanıklılık tek kez ve doğru miktarda azalır; sıfır altına inmez; kırık eşya kurala göre kullanılamaz",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "ITEM-009"
+        ],
+        "requirement_ids": [
+          "REQ-ITEM-009"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ITEM-009-01",
+          "AC-ITEM-009-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ITEM-009-01",
+          "TC-ITEM-009-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.combat.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical weapon damage, reach, cooldown, trajectory, noise radius and durability costs remain unresolved",
+        "P02-02 baseline magazine 5 and reserve 20; after one accepted shot magazine 4 and reserve 20",
+        "P02-04 is a separate reload fixture: initial values must be set so completion yields magazine 5 and reserve 4; do not infer this initial state from P02-02"
+      ]
+    },
+    {
+      "test_case_id": "P02-09",
+      "fixture_id": "fixture.combat.baseline.v1.p02-09",
+      "gate_id": "P-02",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112917,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Walker hedefi ve test hasar türleri",
+      "action_sequence": "Aynı saldırıyı farklı direnç profillerine uygula",
+      "expected_outcome": "Ortak hasar sözleşmesindeki hesaplama iki hedefte aynı normalize sonucu verir",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "COM-001"
+        ],
+        "requirement_ids": [
+          "REQ-COM-001"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-COM-001-01",
+          "AC-COM-001-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-COM-001-01",
+          "TC-COM-001-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.combat.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical weapon damage, reach, cooldown, trajectory, noise radius and durability costs remain unresolved",
+        "P02-02 baseline magazine 5 and reserve 20; after one accepted shot magazine 4 and reserve 20",
+        "P02-04 is a separate reload fixture: initial values must be set so completion yields magazine 5 and reserve 4; do not infer this initial state from P02-02"
+      ]
+    },
+    {
+      "test_case_id": "P02-10",
+      "fixture_id": "fixture.combat.baseline.v1.p02-10",
+      "gate_id": "P-02",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112918,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Cooldown tanımlı",
+      "action_sequence": "Cooldown boyunca tekrarlı ateş/atak talebi gönder",
+      "expected_outcome": "Sunucu cooldown uygular; fazladan mermi/hasar üretilmez; çökme olmaz",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "COM-002",
+          "COM-004"
+        ],
+        "requirement_ids": [
+          "REQ-COM-002",
+          "REQ-COM-004"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-COM-002-01",
+          "AC-COM-002-02",
+          "AC-COM-004-01",
+          "AC-COM-004-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-COM-002-01",
+          "TC-COM-002-02",
+          "TC-COM-004-01",
+          "TC-COM-004-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.combat.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical weapon damage, reach, cooldown, trajectory, noise radius and durability costs remain unresolved",
+        "P02-02 baseline magazine 5 and reserve 20; after one accepted shot magazine 4 and reserve 20",
+        "P02-04 is a separate reload fixture: initial values must be set so completion yields magazine 5 and reserve 4; do not infer this initial state from P02-02"
+      ]
+    },
+    {
+      "test_case_id": "P03-01",
+      "fixture_id": "fixture.inventory.backpack.baseline.v1.p03-01",
+      "gate_id": "P-03",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112919,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Bir test çantası, boş envanter, bilinen kapasite C",
+      "action_sequence": "C slot doldur; C+1. öğeyi eklemeyi dene",
+      "expected_outcome": "C kapasite kabul edilir; C+1 reddedilir/oyuncu envanterinde kalır; eşya kaybı yok",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ITEM-007",
+          "UI-003"
+        ],
+        "requirement_ids": [
+          "REQ-ITEM-007",
+          "REQ-UI-003"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ITEM-007-01",
+          "AC-ITEM-007-02",
+          "AC-UI-003-01",
+          "AC-UI-003-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ITEM-007-01",
+          "TC-ITEM-007-02",
+          "TC-UI-003-01",
+          "TC-UI-003-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+          "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md"
+        ]
+      },
+      "gate_profile_id": "fixture.inventory.backpack.baseline.v1",
+      "unresolved_parameters": [
+        "C is the approved backpack capacity parameter; exact slot count is not approved",
+        "Nested backpack policy: reject backpacks inside backpack storage",
+        "P03-02 fixed conservation example: source stack 64; transfer 54; source remainder 10; destination 54",
+        "Death/drop policy and corrupt-record recovery implementation remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P03-02",
+      "fixture_id": "fixture.inventory.backpack.baseline.v1.p03-02",
+      "gate_id": "P-03",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112920,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Oyuncuda 64 stack, çantada 10 boşluk",
+      "action_sequence": "54 adet aktar",
+      "expected_outcome": "Tam 54 taşınır; kaynak 10 kalır; hedef 54 olur; toplam 64 korunur",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ITEM-001",
+          "ITEM-007",
+          "UI-003"
+        ],
+        "requirement_ids": [
+          "REQ-ITEM-001",
+          "REQ-ITEM-007",
+          "REQ-UI-003"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ITEM-001-01",
+          "AC-ITEM-001-02",
+          "AC-ITEM-007-01",
+          "AC-ITEM-007-02",
+          "AC-UI-003-01",
+          "AC-UI-003-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ITEM-001-01",
+          "TC-ITEM-001-02",
+          "TC-ITEM-007-01",
+          "TC-ITEM-007-02",
+          "TC-UI-003-01",
+          "TC-UI-003-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+          "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md"
+        ]
+      },
+      "gate_profile_id": "fixture.inventory.backpack.baseline.v1",
+      "unresolved_parameters": [
+        "C is the approved backpack capacity parameter; exact slot count is not approved",
+        "Nested backpack policy: reject backpacks inside backpack storage",
+        "P03-02 fixed conservation example: source stack 64; transfer 54; source remainder 10; destination 54",
+        "Death/drop policy and corrupt-record recovery implementation remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P03-03",
+      "fixture_id": "fixture.inventory.backpack.baseline.v1.p03-03",
+      "gate_id": "P-03",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112921,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Çanta dolu, oyuncuda ek eşya",
+      "action_sequence": "Aktarım yap",
+      "expected_outcome": "Aktarım reddedilir; iki envanter de değişmeden kalır",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ITEM-007",
+          "UI-003"
+        ],
+        "requirement_ids": [
+          "REQ-ITEM-007",
+          "REQ-UI-003"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ITEM-007-01",
+          "AC-ITEM-007-02",
+          "AC-UI-003-01",
+          "AC-UI-003-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ITEM-007-01",
+          "TC-ITEM-007-02",
+          "TC-UI-003-01",
+          "TC-UI-003-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+          "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md"
+        ]
+      },
+      "gate_profile_id": "fixture.inventory.backpack.baseline.v1",
+      "unresolved_parameters": [
+        "C is the approved backpack capacity parameter; exact slot count is not approved",
+        "Nested backpack policy: reject backpacks inside backpack storage",
+        "P03-02 fixed conservation example: source stack 64; transfer 54; source remainder 10; destination 54",
+        "Death/drop policy and corrupt-record recovery implementation remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P03-04",
+      "fixture_id": "fixture.inventory.backpack.baseline.v1.p03-04",
+      "gate_id": "P-03",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112922,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Bir çanta içinde ikinci çanta talebi",
+      "action_sequence": "Nested backpack aktarımını dene",
+      "expected_outcome": "İşlem reddedilir; döngüsel/sonsuz kapasite oluşmaz",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ITEM-007"
+        ],
+        "requirement_ids": [
+          "REQ-ITEM-007"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ITEM-007-01",
+          "AC-ITEM-007-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ITEM-007-01",
+          "TC-ITEM-007-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.inventory.backpack.baseline.v1",
+      "unresolved_parameters": [
+        "C is the approved backpack capacity parameter; exact slot count is not approved",
+        "Nested backpack policy: reject backpacks inside backpack storage",
+        "P03-02 fixed conservation example: source stack 64; transfer 54; source remainder 10; destination 54",
+        "Death/drop policy and corrupt-record recovery implementation remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P03-05",
+      "fixture_id": "fixture.inventory.backpack.baseline.v1.p03-05",
+      "gate_id": "P-03",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112923,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Aynı slot/stack için iki hızlı transfer isteği",
+      "action_sequence": "İki isteği aynı tick/işlem penceresinde tetikle",
+      "expected_outcome": "Sonuç atomik ve tutarlı; negatif stack, kopya veya kayıp yok",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ITEM-007",
+          "ENT-017"
+        ],
+        "requirement_ids": [
+          "REQ-ITEM-007",
+          "REQ-ENT-017"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ITEM-007-01",
+          "AC-ITEM-007-02",
+          "AC-ENT-017-01",
+          "AC-ENT-017-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ITEM-007-01",
+          "TC-ITEM-007-02",
+          "TC-ENT-017-01",
+          "TC-ENT-017-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+          "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.inventory.backpack.baseline.v1",
+      "unresolved_parameters": [
+        "C is the approved backpack capacity parameter; exact slot count is not approved",
+        "Nested backpack policy: reject backpacks inside backpack storage",
+        "P03-02 fixed conservation example: source stack 64; transfer 54; source remainder 10; destination 54",
+        "Death/drop policy and corrupt-record recovery implementation remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P03-06",
+      "fixture_id": "fixture.inventory.backpack.baseline.v1.p03-06",
+      "gate_id": "P-03",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112924,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Çantada farklı stack ve hasarlı item verisi",
+      "action_sequence": "Dünyayı kaydet, kapat, tekrar aç",
+      "expected_outcome": "Slot sırası, miktar, item ID ve desteklenen metadata korunur",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ITEM-007",
+          "ENT-017",
+          "QA-013"
+        ],
+        "requirement_ids": [
+          "REQ-ITEM-007",
+          "REQ-ENT-017",
+          "REQ-QA-013"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ITEM-007-01",
+          "AC-ITEM-007-02",
+          "AC-ENT-017-01",
+          "AC-ENT-017-02",
+          "AC-QA-013-01",
+          "AC-QA-013-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ITEM-007-01",
+          "TC-ITEM-007-02",
+          "TC-ENT-017-01",
+          "TC-ENT-017-02",
+          "TC-QA-013-01",
+          "TC-QA-013-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+          "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+          "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.inventory.backpack.baseline.v1",
+      "unresolved_parameters": [
+        "C is the approved backpack capacity parameter; exact slot count is not approved",
+        "Nested backpack policy: reject backpacks inside backpack storage",
+        "P03-02 fixed conservation example: source stack 64; transfer 54; source remainder 10; destination 54",
+        "Death/drop policy and corrupt-record recovery implementation remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P03-07",
+      "fixture_id": "fixture.inventory.backpack.baseline.v1.p03-07",
+      "gate_id": "P-03",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112925,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Çanta dolu ve oyuncu ölüm durumunda",
+      "action_sequence": "Ölüm politikasını tetikle",
+      "expected_outcome": "Onaylanan politika uygulanır; çanta ve içeriği çift kopyalanmaz/kaybolmaz",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ITEM-007"
+        ],
+        "requirement_ids": [
+          "REQ-ITEM-007"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ITEM-007-01",
+          "AC-ITEM-007-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ITEM-007-01",
+          "TC-ITEM-007-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.inventory.backpack.baseline.v1",
+      "unresolved_parameters": [
+        "C is the approved backpack capacity parameter; exact slot count is not approved",
+        "Nested backpack policy: reject backpacks inside backpack storage",
+        "P03-02 fixed conservation example: source stack 64; transfer 54; source remainder 10; destination 54",
+        "Death/drop policy and corrupt-record recovery implementation remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P03-08",
+      "fixture_id": "fixture.inventory.backpack.baseline.v1.p03-08",
+      "gate_id": "P-03",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112926,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Test dünyasının kopyasında hatalı/eksik çanta kaydı",
+      "action_sequence": "Dünyayı yükle",
+      "expected_outcome": "Tüm dünya sıfırlanmaz; kayıt karantinaya alınır/diagnostic üretilir; kurtarılabilir veri korunur",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "BASE-009",
+          "QA-013"
+        ],
+        "requirement_ids": [
+          "REQ-BASE-009",
+          "REQ-QA-013"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-BASE-009-01",
+          "AC-BASE-009-02",
+          "AC-BASE-009-03",
+          "AC-BASE-009-04",
+          "AC-BASE-009-05",
+          "AC-QA-013-01",
+          "AC-QA-013-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-BASE-009-01",
+          "TC-BASE-009-02",
+          "TC-BASE-009-03",
+          "TC-BASE-009-04",
+          "TC-BASE-009-05",
+          "TC-QA-013-01",
+          "TC-QA-013-02"
+        ],
+        "primary_specifications": [
+          "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+          "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.inventory.backpack.baseline.v1",
+      "unresolved_parameters": [
+        "C is the approved backpack capacity parameter; exact slot count is not approved",
+        "Nested backpack policy: reject backpacks inside backpack storage",
+        "P03-02 fixed conservation example: source stack 64; transfer 54; source remainder 10; destination 54",
+        "Death/drop policy and corrupt-record recovery implementation remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P03-09",
+      "fixture_id": "fixture.inventory.backpack.baseline.v1.p03-09",
+      "gate_id": "P-03",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112927,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Bedrock stabil API hedefi, çanta örneği",
+      "action_sequence": "Çantayı aç, taşı, kapat, yeniden aç; touch ve gamepad girişleri dene",
+      "expected_outcome": "Çanta içeriği güvenilir şekilde yönetilir; kabul edilen UX sözleşmesini karşılar; beta API gerekmez",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "ITEM-007",
+          "UI-003",
+          "UI-002"
+        ],
+        "requirement_ids": [
+          "REQ-ITEM-007",
+          "REQ-UI-003",
+          "REQ-UI-002"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-ITEM-007-01",
+          "AC-ITEM-007-02",
+          "AC-UI-003-01",
+          "AC-UI-003-02",
+          "AC-UI-002-01",
+          "AC-UI-002-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-ITEM-007-01",
+          "TC-ITEM-007-02",
+          "TC-UI-003-01",
+          "TC-UI-003-02",
+          "TC-UI-002-01",
+          "TC-UI-002-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+          "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md"
+        ]
+      },
+      "gate_profile_id": "fixture.inventory.backpack.baseline.v1",
+      "unresolved_parameters": [
+        "C is the approved backpack capacity parameter; exact slot count is not approved",
+        "Nested backpack policy: reject backpacks inside backpack storage",
+        "P03-02 fixed conservation example: source stack 64; transfer 54; source remainder 10; destination 54",
+        "Death/drop policy and corrupt-record recovery implementation remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P04-01",
+      "fixture_id": "fixture.crafting.loot.baseline.v1.p04-01",
+      "gate_id": "P-04",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112928,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Temiz dünya ve vanilla tarifler",
+      "action_sequence": "Vanilla tariflerini aç ve craft et",
+      "expected_outcome": "Vanilla Crafting Table ve tarifleri çalışmaya devam eder; mod bunları bozmaz",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "CRAFT-001"
+        ],
+        "requirement_ids": [
+          "REQ-CRAFT-001"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-CRAFT-001-01",
+          "AC-CRAFT-001-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-CRAFT-001-01",
+          "TC-CRAFT-001-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.crafting.loot.baseline.v1",
+      "unresolved_parameters": [
+        "Mod recipe ingredients/output and loot table weights are not approved",
+        "A fixed seed is required, but canonical seed and final loot table must be locked before expected exact item results are authored"
+      ]
+    },
+    {
+      "test_case_id": "P04-02",
+      "fixture_id": "fixture.crafting.loot.baseline.v1.p04-02",
+      "gate_id": "P-04",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112929,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Bir temel mod eşyası tarifi ve yeterli malzeme",
+      "action_sequence": "Tarifi craft et",
+      "expected_outcome": "Doğru çıktı miktarı; doğru malzeme tüketimi; çift çıktı yok",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "CRAFT-001",
+          "ITEM-001"
+        ],
+        "requirement_ids": [
+          "REQ-CRAFT-001",
+          "REQ-ITEM-001"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-CRAFT-001-01",
+          "AC-CRAFT-001-02",
+          "AC-ITEM-001-01",
+          "AC-ITEM-001-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-CRAFT-001-01",
+          "TC-CRAFT-001-02",
+          "TC-ITEM-001-01",
+          "TC-ITEM-001-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+          "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.crafting.loot.baseline.v1",
+      "unresolved_parameters": [
+        "Mod recipe ingredients/output and loot table weights are not approved",
+        "A fixed seed is required, but canonical seed and final loot table must be locked before expected exact item results are authored"
+      ]
+    },
+    {
+      "test_case_id": "P04-03",
+      "fixture_id": "fixture.crafting.loot.baseline.v1.p04-03",
+      "gate_id": "P-04",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112930,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Tarif için bir malzeme eksik",
+      "action_sequence": "Craft girişimini yap",
+      "expected_outcome": "İşlem reddedilir; malzeme/çıktı değişmez",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "CRAFT-001"
+        ],
+        "requirement_ids": [
+          "REQ-CRAFT-001"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-CRAFT-001-01",
+          "AC-CRAFT-001-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-CRAFT-001-01",
+          "TC-CRAFT-001-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.crafting.loot.baseline.v1",
+      "unresolved_parameters": [
+        "Mod recipe ingredients/output and loot table weights are not approved",
+        "A fixed seed is required, but canonical seed and final loot table must be locked before expected exact item results are authored"
+      ]
+    },
+    {
+      "test_case_id": "P04-04",
+      "fixture_id": "fixture.crafting.loot.baseline.v1.p04-04",
+      "gate_id": "P-04",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112931,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Sabit seed ve tanımlı loot tablosu",
+      "action_sequence": "Aynı fixture'ı iki kez çalıştır",
+      "expected_outcome": "Aynı seed ve bağlamda aynı normalize sonuç; ağırlık toplamı geçerli",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "CRAFT-010"
+        ],
+        "requirement_ids": [
+          "REQ-CRAFT-010"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-CRAFT-010-01",
+          "AC-CRAFT-010-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-CRAFT-010-01",
+          "TC-CRAFT-010-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.crafting.loot.baseline.v1",
+      "unresolved_parameters": [
+        "Mod recipe ingredients/output and loot table weights are not approved",
+        "A fixed seed is required, but canonical seed and final loot table must be locked before expected exact item results are authored"
+      ]
+    },
+    {
+      "test_case_id": "P04-05",
+      "fixture_id": "fixture.crafting.loot.baseline.v1.p04-05",
+      "gate_id": "P-04",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112932,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Minimum/maksimum drop sayısı",
+      "action_sequence": "Çoklu simülasyon ve sınır seed'leri",
+      "expected_outcome": "Drop sayısı sınırlar içinde; geçersiz item ID yok; negatif miktar yok",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "CRAFT-010"
+        ],
+        "requirement_ids": [
+          "REQ-CRAFT-010"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-CRAFT-010-01",
+          "AC-CRAFT-010-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-CRAFT-010-01",
+          "TC-CRAFT-010-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.crafting.loot.baseline.v1",
+      "unresolved_parameters": [
+        "Mod recipe ingredients/output and loot table weights are not approved",
+        "A fixed seed is required, but canonical seed and final loot table must be locked before expected exact item results are authored"
+      ]
+    },
+    {
+      "test_case_id": "P04-06",
+      "fixture_id": "fixture.crafting.loot.baseline.v1.p04-06",
+      "gate_id": "P-04",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112933,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Bir container/POI loot ID",
+      "action_sequence": "Aç, kaydet/yükle, tekrar aç",
+      "expected_outcome": "Loot yeniden verilemez; depleted state korunur",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "CRAFT-010",
+          "STRUCT-008"
+        ],
+        "requirement_ids": [
+          "REQ-CRAFT-010",
+          "REQ-STRUCT-008"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-CRAFT-010-01",
+          "AC-CRAFT-010-02",
+          "AC-STRUCT-008-01",
+          "AC-STRUCT-008-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-CRAFT-010-01",
+          "TC-CRAFT-010-02",
+          "TC-STRUCT-008-01",
+          "TC-STRUCT-008-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+          "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.crafting.loot.baseline.v1",
+      "unresolved_parameters": [
+        "Mod recipe ingredients/output and loot table weights are not approved",
+        "A fixed seed is required, but canonical seed and final loot table must be locked before expected exact item results are authored"
+      ]
+    },
+    {
+      "test_case_id": "P04-07",
+      "fixture_id": "fixture.crafting.loot.baseline.v1.p04-07",
+      "gate_id": "P-04",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112934,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Aynı tarif ve seed fixture'ı",
+      "action_sequence": "Java ve Bedrock'ta ayrı ayrı çalıştır",
+      "expected_outcome": "Çıktı item ID/miktar ve loot sonucu ortak sözleşmeyle eşleşir",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "CRAFT-001",
+          "CRAFT-010"
+        ],
+        "requirement_ids": [
+          "REQ-CRAFT-001",
+          "REQ-CRAFT-010"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-CRAFT-001-01",
+          "AC-CRAFT-001-02",
+          "AC-CRAFT-010-01",
+          "AC-CRAFT-010-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-CRAFT-001-01",
+          "TC-CRAFT-001-02",
+          "TC-CRAFT-010-01",
+          "TC-CRAFT-010-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.crafting.loot.baseline.v1",
+      "unresolved_parameters": [
+        "Mod recipe ingredients/output and loot table weights are not approved",
+        "A fixed seed is required, but canonical seed and final loot table must be locked before expected exact item results are authored"
+      ]
+    },
+    {
+      "test_case_id": "P05-01",
+      "fixture_id": "fixture.persistence.poi.baseline.v1.p05-01",
+      "gate_id": "P-05",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112935,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Stamina/attribute başlangıç değeri tanımlı",
+      "action_sequence": "Bir stamina tüketimi ve toparlanma senaryosu çalıştır",
+      "expected_outcome": "Değerler sınırlandırılır; ortak state transition ile eşleşir",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "PLY-001",
+          "PLY-003"
+        ],
+        "requirement_ids": [
+          "REQ-PLY-001",
+          "REQ-PLY-003"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-PLY-001-01",
+          "AC-PLY-001-02",
+          "AC-PLY-003-01",
+          "AC-PLY-003-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-PLY-001-01",
+          "TC-PLY-001-02",
+          "TC-PLY-003-01",
+          "TC-PLY-003-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.persistence.poi.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical POI coordinates are not frozen",
+        "Player custom-state numeric bounds and migration source versions require contract lock"
+      ]
+    },
+    {
+      "test_case_id": "P05-02",
+      "fixture_id": "fixture.persistence.poi.baseline.v1.p05-02",
+      "gate_id": "P-05",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112936,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Market undiscovered",
+      "action_sequence": "Keşif alanına gir",
+      "expected_outcome": "Market discovered olur; tek event ve tek ödül",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "STRUCT-010"
+        ],
+        "requirement_ids": [
+          "REQ-STRUCT-010"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-STRUCT-010-01",
+          "AC-STRUCT-010-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-STRUCT-010-01",
+          "TC-STRUCT-010-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.persistence.poi.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical POI coordinates are not frozen",
+        "Player custom-state numeric bounds and migration source versions require contract lock"
+      ]
+    },
+    {
+      "test_case_id": "P05-03",
+      "fixture_id": "fixture.persistence.poi.baseline.v1.p05-03",
+      "gate_id": "P-05",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112937,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Market already discovered",
+      "action_sequence": "Alan dışına çıkıp tekrar gir",
+      "expected_outcome": "İkinci ödül/event yok; durum değişmez",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "STRUCT-010"
+        ],
+        "requirement_ids": [
+          "REQ-STRUCT-010"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-STRUCT-010-01",
+          "AC-STRUCT-010-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-STRUCT-010-01",
+          "TC-STRUCT-010-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.persistence.poi.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical POI coordinates are not frozen",
+        "Player custom-state numeric bounds and migration source versions require contract lock"
+      ]
+    },
+    {
+      "test_case_id": "P05-04",
+      "fixture_id": "fixture.persistence.poi.baseline.v1.p05-04",
+      "gate_id": "P-05",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112938,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Market, Hospital, Police Station kayıtları",
+      "action_sequence": "Her birini keşfet; kaydet/yükle",
+      "expected_outcome": "Üç ID, konum ve discovery state korunur",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "WORLD-013",
+          "STRUCT-010"
+        ],
+        "requirement_ids": [
+          "REQ-WORLD-013",
+          "REQ-STRUCT-010"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-WORLD-013-01",
+          "AC-WORLD-013-02",
+          "AC-STRUCT-010-01",
+          "AC-STRUCT-010-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-WORLD-013-01",
+          "TC-WORLD-013-02",
+          "TC-STRUCT-010-01",
+          "TC-STRUCT-010-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+          "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.persistence.poi.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical POI coordinates are not frozen",
+        "Player custom-state numeric bounds and migration source versions require contract lock"
+      ]
+    },
+    {
+      "test_case_id": "P05-05",
+      "fixture_id": "fixture.persistence.poi.baseline.v1.p05-05",
+      "gate_id": "P-05",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112939,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Oyuncu state ve POI state kayıtlı",
+      "action_sequence": "Dünyayı kapat/aç",
+      "expected_outcome": "Kayıtlı alanlar korunur; varsayılanlara sessiz reset yok",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "BASE-009",
+          "ENT-017"
+        ],
+        "requirement_ids": [
+          "REQ-BASE-009",
+          "REQ-ENT-017"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-BASE-009-01",
+          "AC-BASE-009-02",
+          "AC-BASE-009-03",
+          "AC-BASE-009-04",
+          "AC-BASE-009-05",
+          "AC-ENT-017-01",
+          "AC-ENT-017-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-BASE-009-01",
+          "TC-BASE-009-02",
+          "TC-BASE-009-03",
+          "TC-BASE-009-04",
+          "TC-BASE-009-05",
+          "TC-ENT-017-01",
+          "TC-ENT-017-02"
+        ],
+        "primary_specifications": [
+          "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+          "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.persistence.poi.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical POI coordinates are not frozen",
+        "Player custom-state numeric bounds and migration source versions require contract lock"
+      ]
+    },
+    {
+      "test_case_id": "P05-06",
+      "fixture_id": "fixture.persistence.poi.baseline.v1.p05-06",
+      "gate_id": "P-05",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112940,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Önceki desteklenen schema fixture'ı",
+      "action_sequence": "Yeni sürümle yükle",
+      "expected_outcome": "Deterministik migration; alan kaybı yok; migration version ilerler",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "BASE-008",
+          "BASE-009",
+          "QA-013"
+        ],
+        "requirement_ids": [
+          "REQ-BASE-008",
+          "REQ-BASE-009",
+          "REQ-QA-013"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-BASE-008-01",
+          "AC-BASE-008-02",
+          "AC-BASE-008-03",
+          "AC-BASE-008-04",
+          "AC-BASE-008-05",
+          "AC-BASE-009-01",
+          "AC-BASE-009-02",
+          "AC-BASE-009-03",
+          "AC-BASE-009-04",
+          "AC-BASE-009-05",
+          "AC-QA-013-01",
+          "AC-QA-013-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-BASE-008-01",
+          "TC-BASE-008-02",
+          "TC-BASE-008-03",
+          "TC-BASE-008-04",
+          "TC-BASE-008-05",
+          "TC-BASE-009-01",
+          "TC-BASE-009-02",
+          "TC-BASE-009-03",
+          "TC-BASE-009-04",
+          "TC-BASE-009-05",
+          "TC-QA-013-01",
+          "TC-QA-013-02"
+        ],
+        "primary_specifications": [
+          "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+          "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.persistence.poi.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical POI coordinates are not frozen",
+        "Player custom-state numeric bounds and migration source versions require contract lock"
+      ]
+    },
+    {
+      "test_case_id": "P05-07",
+      "fixture_id": "fixture.persistence.poi.baseline.v1.p05-07",
+      "gate_id": "P-05",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112941,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Bozuk oyuncu veya POI kaydı",
+      "action_sequence": "Test kopyasında yükleme",
+      "expected_outcome": "Hata teşhisi; world load güvenli; diğer kayıtlar korunur",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "BASE-009",
+          "QA-013"
+        ],
+        "requirement_ids": [
+          "REQ-BASE-009",
+          "REQ-QA-013"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-BASE-009-01",
+          "AC-BASE-009-02",
+          "AC-BASE-009-03",
+          "AC-BASE-009-04",
+          "AC-BASE-009-05",
+          "AC-QA-013-01",
+          "AC-QA-013-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-BASE-009-01",
+          "TC-BASE-009-02",
+          "TC-BASE-009-03",
+          "TC-BASE-009-04",
+          "TC-BASE-009-05",
+          "TC-QA-013-01",
+          "TC-QA-013-02"
+        ],
+        "primary_specifications": [
+          "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+          "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.persistence.poi.baseline.v1",
+      "unresolved_parameters": [
+        "Canonical POI coordinates are not frozen",
+        "Player custom-state numeric bounds and migration source versions require contract lock"
+      ]
+    },
+    {
+      "test_case_id": "P06-01",
+      "fixture_id": "fixture.ui.authority.baseline.v1.p06-01",
+      "gate_id": "P-06",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112942,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Can, stamina ve etkileşim bağlamı hazır",
+      "action_sequence": "HUD'ı aç; değerleri değiştir",
+      "expected_outcome": "Gösterilen değerler authoritative state ile eşleşir; stale value sınırı belirlenir",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "UI-001",
+          "PLY-001",
+          "PLY-003"
+        ],
+        "requirement_ids": [
+          "REQ-UI-001",
+          "REQ-PLY-001",
+          "REQ-PLY-003"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-UI-001-01",
+          "AC-UI-001-02",
+          "AC-PLY-001-01",
+          "AC-PLY-001-02",
+          "AC-PLY-003-01",
+          "AC-PLY-003-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-UI-001-01",
+          "TC-UI-001-02",
+          "TC-PLY-001-01",
+          "TC-PLY-001-02",
+          "TC-PLY-003-01",
+          "TC-PLY-003-02"
+        ],
+        "primary_specifications": [
+          "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+          "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.ui.authority.baseline.v1",
+      "unresolved_parameters": [
+        "Final HUD fields, stale-value tolerance, typography and accessibility thresholds need approval",
+        "Bedrock interaction surface is native forms/actionbar/title/chat/scoreboard unless a stable alternative is proven"
+      ]
+    },
+    {
+      "test_case_id": "P06-02",
+      "fixture_id": "fixture.ui.authority.baseline.v1.p06-02",
+      "gate_id": "P-06",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112943,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Market/Hospital/Police Station etkileşim noktası",
+      "action_sequence": "Yaklaş, uzaklaş, etkileşim tuşu/formu kullan",
+      "expected_outcome": "Yalnızca menzil içinde doğru prompt; menzil dışı prompt kapanır",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "UI-008",
+          "STRUCT-010"
+        ],
+        "requirement_ids": [
+          "REQ-UI-008",
+          "REQ-STRUCT-010"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-UI-008-01",
+          "AC-UI-008-02",
+          "AC-STRUCT-010-01",
+          "AC-STRUCT-010-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-UI-008-01",
+          "TC-UI-008-02",
+          "TC-STRUCT-010-01",
+          "TC-STRUCT-010-02"
+        ],
+        "primary_specifications": [
+          "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+          "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.ui.authority.baseline.v1",
+      "unresolved_parameters": [
+        "Final HUD fields, stale-value tolerance, typography and accessibility thresholds need approval",
+        "Bedrock interaction surface is native forms/actionbar/title/chat/scoreboard unless a stable alternative is proven"
+      ]
+    },
+    {
+      "test_case_id": "P06-03",
+      "fixture_id": "fixture.ui.authority.baseline.v1.p06-03",
+      "gate_id": "P-06",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112944,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Bedrock hedef cihaz girişi",
+      "action_sequence": "HUD/form navigasyonunu touch ve gamepad ile dene",
+      "expected_outcome": "Kritik eylemler klavye/mouse gerektirmeden erişilebilir veya sınırlama açıkça belgeli",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "UI-001",
+          "UI-002"
+        ],
+        "requirement_ids": [
+          "REQ-UI-001",
+          "REQ-UI-002"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-UI-001-01",
+          "AC-UI-001-02",
+          "AC-UI-002-01",
+          "AC-UI-002-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-UI-001-01",
+          "TC-UI-001-02",
+          "TC-UI-002-01",
+          "TC-UI-002-02"
+        ],
+        "primary_specifications": [
+          "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md"
+        ]
+      },
+      "gate_profile_id": "fixture.ui.authority.baseline.v1",
+      "unresolved_parameters": [
+        "Final HUD fields, stale-value tolerance, typography and accessibility thresholds need approval",
+        "Bedrock interaction surface is native forms/actionbar/title/chat/scoreboard unless a stable alternative is proven"
+      ]
+    },
+    {
+      "test_case_id": "P06-04",
+      "fixture_id": "fixture.ui.authority.baseline.v1.p06-04",
+      "gate_id": "P-06",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112945,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "İstemci tarafında sahte değer/istek denemesi",
+      "action_sequence": "Client state'i değiştirerek sunucuya istek gönder",
+      "expected_outcome": "Sunucu authoritative state'i korur; sahte can/stamina kabul edilmez",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "UI-001",
+          "PLY-001"
+        ],
+        "requirement_ids": [
+          "REQ-UI-001",
+          "REQ-PLY-001"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-UI-001-01",
+          "AC-UI-001-02",
+          "AC-PLY-001-01",
+          "AC-PLY-001-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-UI-001-01",
+          "TC-UI-001-02",
+          "TC-PLY-001-01",
+          "TC-PLY-001-02"
+        ],
+        "primary_specifications": [
+          "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+          "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.ui.authority.baseline.v1",
+      "unresolved_parameters": [
+        "Final HUD fields, stale-value tolerance, typography and accessibility thresholds need approval",
+        "Bedrock interaction surface is native forms/actionbar/title/chat/scoreboard unless a stable alternative is proven"
+      ]
+    },
+    {
+      "test_case_id": "P06-05",
+      "fixture_id": "fixture.ui.authority.baseline.v1.p06-05",
+      "gate_id": "P-06",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112946,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Farklı çözünürlük ve GUI scale",
+      "action_sequence": "HUD'ı farklı ekranlarda kontrol et",
+      "expected_outcome": "Kritik metin kesilmez; kontrast/ölçek kabul edilen okunabilirlik eşiğini karşılar",
+      "severity": "minor",
+      "traceability": {
+        "feature_ids": [
+          "UI-001",
+          "ASSET-005"
+        ],
+        "requirement_ids": [
+          "REQ-UI-001",
+          "REQ-ASSET-005"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-UI-001-01",
+          "AC-UI-001-02",
+          "AC-ASSET-005-01",
+          "AC-ASSET-005-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-UI-001-01",
+          "TC-UI-001-02",
+          "TC-ASSET-005-01",
+          "TC-ASSET-005-02"
+        ],
+        "primary_specifications": [
+          "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+          "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md"
+        ]
+      },
+      "gate_profile_id": "fixture.ui.authority.baseline.v1",
+      "unresolved_parameters": [
+        "Final HUD fields, stale-value tolerance, typography and accessibility thresholds need approval",
+        "Bedrock interaction surface is native forms/actionbar/title/chat/scoreboard unless a stable alternative is proven"
+      ]
+    },
+    {
+      "test_case_id": "P07-01",
+      "fixture_id": "fixture.packaging.clean-install.v1.p07-01",
+      "gate_id": "P-07",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112947,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Temiz checkout; Java 26.3, seçilen JDK/Gradle/Fabric sürümleri",
+      "action_sequence": "Build pipeline çalıştır",
+      "expected_outcome": "JAR üretildi; exit code 0; bağımlılık sürümleri kilitli; checksum oluşturuldu",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "BASE-002",
+          "BASE-004",
+          "SHIP-002",
+          "SHIP-003"
+        ],
+        "requirement_ids": [
+          "REQ-BASE-002",
+          "REQ-BASE-004",
+          "REQ-SHIP-002",
+          "REQ-SHIP-003"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-BASE-002-01",
+          "AC-BASE-002-02",
+          "AC-BASE-002-03",
+          "AC-BASE-002-04",
+          "AC-BASE-002-05",
+          "AC-BASE-004-01",
+          "AC-BASE-004-02",
+          "AC-BASE-004-03",
+          "AC-BASE-004-04",
+          "AC-SHIP-002-01",
+          "AC-SHIP-002-02",
+          "AC-SHIP-003-01",
+          "AC-SHIP-003-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-BASE-002-01",
+          "TC-BASE-002-02",
+          "TC-BASE-002-03",
+          "TC-BASE-002-04",
+          "TC-BASE-002-05",
+          "TC-BASE-004-01",
+          "TC-BASE-004-02",
+          "TC-BASE-004-03",
+          "TC-BASE-004-04",
+          "TC-SHIP-002-01",
+          "TC-SHIP-002-02",
+          "TC-SHIP-003-01",
+          "TC-SHIP-003-02"
+        ],
+        "primary_specifications": [
+          "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+          "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md"
+        ]
+      },
+      "gate_profile_id": "fixture.packaging.clean-install.v1",
+      "unresolved_parameters": [
+        "Exact Gradle wrapper/Loom/JDK patch remains unresolved",
+        "Bedrock pack format/minimum engine version and clean-import automation profile remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P07-02",
+      "fixture_id": "fixture.packaging.clean-install.v1.p07-02",
+      "gate_id": "P-07",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112948,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "BP/RP kaynakları ve sabit 2.11.0 stable API",
+      "action_sequence": "JSON, manifest ve dependency validator çalıştır",
+      "expected_outcome": "Şema/UUID/dependency hatası yok; beta/experimental dependency yok",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "BASE-008",
+          "BASE-011",
+          "SHIP-003",
+          "QA-001",
+          "QA-004"
+        ],
+        "requirement_ids": [
+          "REQ-BASE-008",
+          "REQ-BASE-011",
+          "REQ-SHIP-003",
+          "REQ-QA-001",
+          "REQ-QA-004"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-BASE-008-01",
+          "AC-BASE-008-02",
+          "AC-BASE-008-03",
+          "AC-BASE-008-04",
+          "AC-BASE-008-05",
+          "AC-BASE-011-01",
+          "AC-BASE-011-02",
+          "AC-BASE-011-03",
+          "AC-BASE-011-04",
+          "AC-SHIP-003-01",
+          "AC-SHIP-003-02",
+          "AC-QA-001-01",
+          "AC-QA-001-02",
+          "AC-QA-004-01",
+          "AC-QA-004-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-BASE-008-01",
+          "TC-BASE-008-02",
+          "TC-BASE-008-03",
+          "TC-BASE-008-04",
+          "TC-BASE-008-05",
+          "TC-BASE-011-01",
+          "TC-BASE-011-02",
+          "TC-BASE-011-03",
+          "TC-BASE-011-04",
+          "TC-SHIP-003-01",
+          "TC-SHIP-003-02",
+          "TC-QA-001-01",
+          "TC-QA-001-02",
+          "TC-QA-004-01",
+          "TC-QA-004-02"
+        ],
+        "primary_specifications": [
+          "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+          "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+          "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.packaging.clean-install.v1",
+      "unresolved_parameters": [
+        "Exact Gradle wrapper/Loom/JDK patch remains unresolved",
+        "Bedrock pack format/minimum engine version and clean-import automation profile remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P07-03",
+      "fixture_id": "fixture.packaging.clean-install.v1.p07-03",
+      "gate_id": "P-07",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112949,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Yeni test profili, yalnızca gerekli Fabric bağımlılıkları",
+      "action_sequence": "JAR'ı kur; yeni dünya oluştur",
+      "expected_outcome": "Mod yüklenir; registry/asset crash yok; doğru sürüm raporlanır",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "SHIP-003",
+          "SHIP-006",
+          "SHIP-011"
+        ],
+        "requirement_ids": [
+          "REQ-SHIP-003",
+          "REQ-SHIP-006",
+          "REQ-SHIP-011"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-SHIP-003-01",
+          "AC-SHIP-003-02",
+          "AC-SHIP-006-01",
+          "AC-SHIP-006-02",
+          "AC-SHIP-011-01",
+          "AC-SHIP-011-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-SHIP-003-01",
+          "TC-SHIP-003-02",
+          "TC-SHIP-006-01",
+          "TC-SHIP-006-02",
+          "TC-SHIP-011-01",
+          "TC-SHIP-011-02"
+        ],
+        "primary_specifications": [
+          "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md"
+        ]
+      },
+      "gate_profile_id": "fixture.packaging.clean-install.v1",
+      "unresolved_parameters": [
+        "Exact Gradle wrapper/Loom/JDK patch remains unresolved",
+        "Bedrock pack format/minimum engine version and clean-import automation profile remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P07-04",
+      "fixture_id": "fixture.packaging.clean-install.v1.p07-04",
+      "gate_id": "P-07",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112950,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Yeni Bedrock test profili",
+      "action_sequence": "mcaddon/mcworld içe aktar; BP/RP etkinleştir; dünya aç",
+      "expected_outcome": "Paketler hatasız içe aktarılır; entity/item/structure yüklenir; deneysel ayar istenmez",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "SHIP-003",
+          "SHIP-004",
+          "SHIP-005",
+          "SHIP-011"
+        ],
+        "requirement_ids": [
+          "REQ-SHIP-003",
+          "REQ-SHIP-004",
+          "REQ-SHIP-005",
+          "REQ-SHIP-011"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-SHIP-003-01",
+          "AC-SHIP-003-02",
+          "AC-SHIP-004-01",
+          "AC-SHIP-004-02",
+          "AC-SHIP-005-01",
+          "AC-SHIP-005-02",
+          "AC-SHIP-011-01",
+          "AC-SHIP-011-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-SHIP-003-01",
+          "TC-SHIP-003-02",
+          "TC-SHIP-004-01",
+          "TC-SHIP-004-02",
+          "TC-SHIP-005-01",
+          "TC-SHIP-005-02",
+          "TC-SHIP-011-01",
+          "TC-SHIP-011-02"
+        ],
+        "primary_specifications": [
+          "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md"
+        ]
+      },
+      "gate_profile_id": "fixture.packaging.clean-install.v1",
+      "unresolved_parameters": [
+        "Exact Gradle wrapper/Loom/JDK patch remains unresolved",
+        "Bedrock pack format/minimum engine version and clean-import automation profile remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P07-05",
+      "fixture_id": "fixture.packaging.clean-install.v1.p07-05",
+      "gate_id": "P-07",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112951,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Build çıktıları ve manifest",
+      "action_sequence": "SHA-256 hesapla; arşivi açıp dosya envanterini karşılaştır",
+      "expected_outcome": "Manifestteki hash ve dosya listesi birebir; eksik/ekstra bilinmeyen dosya yok",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "SHIP-010"
+        ],
+        "requirement_ids": [
+          "REQ-SHIP-010"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-SHIP-010-01",
+          "AC-SHIP-010-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-SHIP-010-01",
+          "TC-SHIP-010-02"
+        ],
+        "primary_specifications": [
+          "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md"
+        ]
+      },
+      "gate_profile_id": "fixture.packaging.clean-install.v1",
+      "unresolved_parameters": [
+        "Exact Gradle wrapper/Loom/JDK patch remains unresolved",
+        "Bedrock pack format/minimum engine version and clean-import automation profile remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P07-06",
+      "fixture_id": "fixture.packaging.clean-install.v1.p07-06",
+      "gate_id": "P-07",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112952,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Aynı commit, aynı kilitli ortam",
+      "action_sequence": "İki ayrı temiz runner'da build al",
+      "expected_outcome": "İçerik hash'i veya belgelenmiş nondeterministic alanlar dışında aynı çıktı; farklar açıklanır",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "SHIP-002",
+          "QA-008"
+        ],
+        "requirement_ids": [
+          "REQ-SHIP-002",
+          "REQ-QA-008"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-SHIP-002-01",
+          "AC-SHIP-002-02",
+          "AC-QA-008-01",
+          "AC-QA-008-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-SHIP-002-01",
+          "TC-SHIP-002-02",
+          "TC-QA-008-01",
+          "TC-QA-008-02"
+        ],
+        "primary_specifications": [
+          "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+          "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.packaging.clean-install.v1",
+      "unresolved_parameters": [
+        "Exact Gradle wrapper/Loom/JDK patch remains unresolved",
+        "Bedrock pack format/minimum engine version and clean-import automation profile remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P07-07",
+      "fixture_id": "fixture.packaging.clean-install.v1.p07-07",
+      "gate_id": "P-07",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112953,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Uyumsuz sürüm profili",
+      "action_sequence": "Yüklemeyi dene",
+      "expected_outcome": "Açık uyumluluk uyarısı; bozuk dünya oluşturma veya sessiz yükleme yok",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "BASE-002",
+          "BASE-011",
+          "QA-004"
+        ],
+        "requirement_ids": [
+          "REQ-BASE-002",
+          "REQ-BASE-011",
+          "REQ-QA-004"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-BASE-002-01",
+          "AC-BASE-002-02",
+          "AC-BASE-002-03",
+          "AC-BASE-002-04",
+          "AC-BASE-002-05",
+          "AC-BASE-011-01",
+          "AC-BASE-011-02",
+          "AC-BASE-011-03",
+          "AC-BASE-011-04",
+          "AC-QA-004-01",
+          "AC-QA-004-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-BASE-002-01",
+          "TC-BASE-002-02",
+          "TC-BASE-002-03",
+          "TC-BASE-002-04",
+          "TC-BASE-002-05",
+          "TC-BASE-011-01",
+          "TC-BASE-011-02",
+          "TC-BASE-011-03",
+          "TC-BASE-011-04",
+          "TC-QA-004-01",
+          "TC-QA-004-02"
+        ],
+        "primary_specifications": [
+          "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+          "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.packaging.clean-install.v1",
+      "unresolved_parameters": [
+        "Exact Gradle wrapper/Loom/JDK patch remains unresolved",
+        "Bedrock pack format/minimum engine version and clean-import automation profile remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P07-08",
+      "fixture_id": "fixture.packaging.clean-install.v1.p07-08",
+      "gate_id": "P-07",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112954,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Üretilmiş paketler",
+      "action_sequence": "Temiz kullanıcı profiline yalnız talimatları ver",
+      "expected_outcome": "Bağımsız kurulumcu adımları tamamlar; eksik bağımlılık ve izinler belirtilir",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "SHIP-006",
+          "SHIP-012"
+        ],
+        "requirement_ids": [
+          "REQ-SHIP-006",
+          "REQ-SHIP-012"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-SHIP-006-01",
+          "AC-SHIP-006-02",
+          "AC-SHIP-012-01",
+          "AC-SHIP-012-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-SHIP-006-01",
+          "TC-SHIP-006-02",
+          "TC-SHIP-012-01",
+          "TC-SHIP-012-02"
+        ],
+        "primary_specifications": [
+          "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md"
+        ]
+      },
+      "gate_profile_id": "fixture.packaging.clean-install.v1",
+      "unresolved_parameters": [
+        "Exact Gradle wrapper/Loom/JDK patch remains unresolved",
+        "Bedrock pack format/minimum engine version and clean-import automation profile remain unresolved"
+      ]
+    },
+    {
+      "test_case_id": "P08-01",
+      "fixture_id": "fixture.map.landmarks.baseline.v1.p08-01",
+      "gate_id": "P-08",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112955,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Hazırlanmış harita ve spawn koordinatı",
+      "action_sequence": "Yeni dünya oluştur",
+      "expected_outcome": "Oyuncu güvenli başlangıç noktasında doğar; world border ve safe zone uygulanır",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "WORLD-012",
+          "WORLD-013"
+        ],
+        "requirement_ids": [
+          "REQ-WORLD-012",
+          "REQ-WORLD-013"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-WORLD-012-01",
+          "AC-WORLD-012-02",
+          "AC-WORLD-013-01",
+          "AC-WORLD-013-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-WORLD-012-01",
+          "TC-WORLD-012-02",
+          "TC-WORLD-013-01",
+          "TC-WORLD-013-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.map.landmarks.baseline.v1",
+      "unresolved_parameters": [
+        "Final coordinates, map bounds, route dimensions and attack-lane geometry are not frozen",
+        "Landmark loot contents and medical interaction outputs require final approved balance"
+      ]
+    },
+    {
+      "test_case_id": "P08-02",
+      "fixture_id": "fixture.map.landmarks.baseline.v1.p08-02",
+      "gate_id": "P-08",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112956,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Market POI fixture",
+      "action_sequence": "İçeri gir; loot/etkileşim noktalarını kullan",
+      "expected_outcome": "Market benzersiz ID ile keşfedilir; tanımlı loot/etkileşimleri çalışır",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "STRUCT-003",
+          "STRUCT-008",
+          "STRUCT-010"
+        ],
+        "requirement_ids": [
+          "REQ-STRUCT-003",
+          "REQ-STRUCT-008",
+          "REQ-STRUCT-010"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-STRUCT-003-01",
+          "AC-STRUCT-003-02",
+          "AC-STRUCT-008-01",
+          "AC-STRUCT-008-02",
+          "AC-STRUCT-010-01",
+          "AC-STRUCT-010-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-STRUCT-003-01",
+          "TC-STRUCT-003-02",
+          "TC-STRUCT-008-01",
+          "TC-STRUCT-008-02",
+          "TC-STRUCT-010-01",
+          "TC-STRUCT-010-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.map.landmarks.baseline.v1",
+      "unresolved_parameters": [
+        "Final coordinates, map bounds, route dimensions and attack-lane geometry are not frozen",
+        "Landmark loot contents and medical interaction outputs require final approved balance"
+      ]
+    },
+    {
+      "test_case_id": "P08-03",
+      "fixture_id": "fixture.map.landmarks.baseline.v1.p08-03",
+      "gate_id": "P-08",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112957,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Hospital POI fixture",
+      "action_sequence": "İçeri gir; medikal loot/etkileşimleri kullan",
+      "expected_outcome": "Hastane benzersiz ID ile keşfedilir; tanımlı medikal etkileşimleri çalışır",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "STRUCT-003",
+          "STRUCT-008",
+          "STRUCT-010"
+        ],
+        "requirement_ids": [
+          "REQ-STRUCT-003",
+          "REQ-STRUCT-008",
+          "REQ-STRUCT-010"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-STRUCT-003-01",
+          "AC-STRUCT-003-02",
+          "AC-STRUCT-008-01",
+          "AC-STRUCT-008-02",
+          "AC-STRUCT-010-01",
+          "AC-STRUCT-010-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-STRUCT-003-01",
+          "TC-STRUCT-003-02",
+          "TC-STRUCT-008-01",
+          "TC-STRUCT-008-02",
+          "TC-STRUCT-010-01",
+          "TC-STRUCT-010-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.map.landmarks.baseline.v1",
+      "unresolved_parameters": [
+        "Final coordinates, map bounds, route dimensions and attack-lane geometry are not frozen",
+        "Landmark loot contents and medical interaction outputs require final approved balance"
+      ]
+    },
+    {
+      "test_case_id": "P08-04",
+      "fixture_id": "fixture.map.landmarks.baseline.v1.p08-04",
+      "gate_id": "P-08",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112958,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Police Station POI fixture",
+      "action_sequence": "İçeri gir; güvenlik/loot etkileşimlerini kullan",
+      "expected_outcome": "Polis Merkezi benzersiz ID ile keşfedilir; tanımlı etkileşimleri çalışır",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "STRUCT-003",
+          "STRUCT-008",
+          "STRUCT-010"
+        ],
+        "requirement_ids": [
+          "REQ-STRUCT-003",
+          "REQ-STRUCT-008",
+          "REQ-STRUCT-010"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-STRUCT-003-01",
+          "AC-STRUCT-003-02",
+          "AC-STRUCT-008-01",
+          "AC-STRUCT-008-02",
+          "AC-STRUCT-010-01",
+          "AC-STRUCT-010-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-STRUCT-003-01",
+          "TC-STRUCT-003-02",
+          "TC-STRUCT-008-01",
+          "TC-STRUCT-008-02",
+          "TC-STRUCT-010-01",
+          "TC-STRUCT-010-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.map.landmarks.baseline.v1",
+      "unresolved_parameters": [
+        "Final coordinates, map bounds, route dimensions and attack-lane geometry are not frozen",
+        "Landmark loot contents and medical interaction outputs require final approved balance"
+      ]
+    },
+    {
+      "test_case_id": "P08-05",
+      "fixture_id": "fixture.map.landmarks.baseline.v1.p08-05",
+      "gate_id": "P-08",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112959,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Aynı map ID ve sürüm",
+      "action_sequence": "Dünya reload ve paket güncellemesi yap",
+      "expected_outcome": "Landmark ID/koordinatları değişmez; keşif kayıtları doğru POI'ye bağlı kalır",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "STRUCT-001",
+          "STRUCT-010",
+          "BASE-009"
+        ],
+        "requirement_ids": [
+          "REQ-STRUCT-001",
+          "REQ-STRUCT-010",
+          "REQ-BASE-009"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-STRUCT-001-01",
+          "AC-STRUCT-001-02",
+          "AC-STRUCT-010-01",
+          "AC-STRUCT-010-02",
+          "AC-BASE-009-01",
+          "AC-BASE-009-02",
+          "AC-BASE-009-03",
+          "AC-BASE-009-04",
+          "AC-BASE-009-05"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-STRUCT-001-01",
+          "TC-STRUCT-001-02",
+          "TC-STRUCT-010-01",
+          "TC-STRUCT-010-02",
+          "TC-BASE-009-01",
+          "TC-BASE-009-02",
+          "TC-BASE-009-03",
+          "TC-BASE-009-04",
+          "TC-BASE-009-05"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+          "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md"
+        ]
+      },
+      "gate_profile_id": "fixture.map.landmarks.baseline.v1",
+      "unresolved_parameters": [
+        "Final coordinates, map bounds, route dimensions and attack-lane geometry are not frozen",
+        "Landmark loot contents and medical interaction outputs require final approved balance"
+      ]
+    },
+    {
+      "test_case_id": "P08-06",
+      "fixture_id": "fixture.map.landmarks.baseline.v1.p08-06",
+      "gate_id": "P-08",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112960,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Yapıların çevresi ve iç rotaları",
+      "action_sequence": "Kapı, merdiven, koridor, loot noktaları dolaş",
+      "expected_outcome": "Kritik rota kapalı/ulaşılamaz değil; spawn noktası blok içinde değil",
+      "severity": "major",
+      "traceability": {
+        "feature_ids": [
+          "STRUCT-001",
+          "STRUCT-003"
+        ],
+        "requirement_ids": [
+          "REQ-STRUCT-001",
+          "REQ-STRUCT-003"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-STRUCT-001-01",
+          "AC-STRUCT-001-02",
+          "AC-STRUCT-003-01",
+          "AC-STRUCT-003-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-STRUCT-001-01",
+          "TC-STRUCT-001-02",
+          "TC-STRUCT-003-01",
+          "TC-STRUCT-003-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.map.landmarks.baseline.v1",
+      "unresolved_parameters": [
+        "Final coordinates, map bounds, route dimensions and attack-lane geometry are not frozen",
+        "Landmark loot contents and medical interaction outputs require final approved balance"
+      ]
+    },
+    {
+      "test_case_id": "P08-07",
+      "fixture_id": "fixture.map.landmarks.baseline.v1.p08-07",
+      "gate_id": "P-08",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112961,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "Aynı harita tasarım girdisi",
+      "action_sequence": "Java ve Bedrock dünyalarını ayrı üret",
+      "expected_outcome": "Üç POI'nin semantik konumu, isim/kimliği ve işlev listesi eşleşir; platform sunum farkları kaydedilir",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "WORLD-013",
+          "STRUCT-001",
+          "STRUCT-003"
+        ],
+        "requirement_ids": [
+          "REQ-WORLD-013",
+          "REQ-STRUCT-001",
+          "REQ-STRUCT-003"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-WORLD-013-01",
+          "AC-WORLD-013-02",
+          "AC-STRUCT-001-01",
+          "AC-STRUCT-001-02",
+          "AC-STRUCT-003-01",
+          "AC-STRUCT-003-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-WORLD-013-01",
+          "TC-WORLD-013-02",
+          "TC-STRUCT-001-01",
+          "TC-STRUCT-001-02",
+          "TC-STRUCT-003-01",
+          "TC-STRUCT-003-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+          "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.map.landmarks.baseline.v1",
+      "unresolved_parameters": [
+        "Final coordinates, map bounds, route dimensions and attack-lane geometry are not frozen",
+        "Landmark loot contents and medical interaction outputs require final approved balance"
+      ]
+    },
+    {
+      "test_case_id": "P08-08",
+      "fixture_id": "fixture.map.landmarks.baseline.v1.p08-08",
+      "gate_id": "P-08",
+      "target_profiles": [
+        "java_26_3_fabric",
+        "bedrock_26_60_stable_api_2_11_0"
+      ],
+      "deterministic_seed": 2026112962,
+      "source_status": "not_run",
+      "fixture_state": "definition_pending_exact_values",
+      "preconditions": "POI keşfedilmiş ve loot alınmış",
+      "action_sequence": "Dünyayı kapat/aç; tekrar loot dene",
+      "expected_outcome": "Discovery ve depleted state korunur; loot tekrar çoğalmaz",
+      "severity": "critical",
+      "traceability": {
+        "feature_ids": [
+          "STRUCT-008",
+          "STRUCT-010",
+          "QA-013"
+        ],
+        "requirement_ids": [
+          "REQ-STRUCT-008",
+          "REQ-STRUCT-010",
+          "REQ-QA-013"
+        ],
+        "acceptance_criteria_ids": [
+          "AC-STRUCT-008-01",
+          "AC-STRUCT-008-02",
+          "AC-STRUCT-010-01",
+          "AC-STRUCT-010-02",
+          "AC-QA-013-01",
+          "AC-QA-013-02"
+        ],
+        "source_catalog_test_case_ids": [
+          "TC-STRUCT-008-01",
+          "TC-STRUCT-008-02",
+          "TC-STRUCT-010-01",
+          "TC-STRUCT-010-02",
+          "TC-QA-013-01",
+          "TC-QA-013-02"
+        ],
+        "primary_specifications": [
+          "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+          "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+        ]
+      },
+      "gate_profile_id": "fixture.map.landmarks.baseline.v1",
+      "unresolved_parameters": [
+        "Final coordinates, map bounds, route dimensions and attack-lane geometry are not frozen",
+        "Landmark loot contents and medical interaction outputs require final approved balance"
+      ]
+    }
+  ]
+}
