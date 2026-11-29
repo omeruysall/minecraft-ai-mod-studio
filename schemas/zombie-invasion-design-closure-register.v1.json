@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZOMBIE-INVASION-DESIGN-CLOSURE-REGISTER",
+  "created_at": "2026-11-29",
+  "status": "open_design_closure_register_not_approved",
+  "source_manifest": {
+    "path": "schemas/zombie-invasion.project-manifest.v2.draft.json",
+    "revision": 1,
+    "approval_state": "not_approved"
+  },
+  "rules": [
+    "Do not change user-approved gameplay requirements when resolving technical blockers.",
+    "Do not invent unresolved gameplay values; mark them user_decision_required.",
+    "Do not use beta or experimental Bedrock APIs; experiments remain disabled.",
+    "Technical proof means reproducible evidence on the exact target, not documentation-only plausibility.",
+    "Do not start production mod implementation until every code-entry blocker is closed and the exact manifest revision/digest is approved.",
+    "Tier A/Tier B are proposals; the 84 candidate IDs are not approved scope.",
+    "Long-term systems remain in product requirements even if excluded from the first playable slice."
+  ],
+  "summary": {
+    "total_decisions": 23,
+    "user_decision_required": 12,
+    "technical_proof_required": 7,
+    "design_resolution_required": 4,
+    "closed": 0,
+    "manifest_approved": false,
+    "production_code_authorized": false
+  },
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "title": "Exact first-slice feature scope (84 IDs; Tier A 72 / Tier B 12)",
+      "status": "user_decision_required",
+      "gate": "manifest_scope",
+      "required_action": "User must approve, remove or promote exact feature IDs; preserve 232-feature catalog status.",
+      "closure_evidence": "Manifest revision 2 contains only the explicitly approved feature IDs and rationale; all IDs trace to requirements and tests.",
+      "blocks": "Production generation and implementation"
+    },
+    {
+      "decision_id": "DEC-002",
+      "title": "25 incoming dependencies outside candidate scope",
+      "status": "design_resolution_required",
+      "gate": "scope_dependency_closure",
+      "required_action": "For each edge, promote the source feature or define a bounded sub-capability with explicit exclusions.",
+      "closure_evidence": "Every incoming edge has one approved disposition and a test proving no hidden dependency.",
+      "blocks": "Manifest approval"
+    },
+    {
+      "decision_id": "DEC-003",
+      "title": "Bedrock backpack storage representation",
+      "status": "technical_proof_required",
+      "gate": "P-03",
+      "required_action": "Prototype stable 2.11.0 representation without entity_storage or experimental APIs; compare native container, script-backed records and UI alternatives.",
+      "closure_evidence": "Two distinct backpacks; capacity; partial/full transfer; item identity; no loss/duplication; disconnect; save/reopen; corruption recovery.",
+      "blocks": "P-03 and Bedrock first-slice approval"
+    },
+    {
+      "decision_id": "DEC-004",
+      "title": "Backpack capacity and slot semantics",
+      "status": "user_decision_required",
+      "gate": "P-03",
+      "required_action": "Choose capacity model and exact first-slice parameter C after UI/storage prototype; nested backpacks remain rejected.",
+      "closure_evidence": "C slots accept; C+1 rejected/retained; conservation tests pass on both targets.",
+      "blocks": "Fixture exact-value lock"
+    },
+    {
+      "decision_id": "DEC-005",
+      "title": "Bedrock firearm input, aim and authoritative hit validation",
+      "status": "technical_proof_required",
+      "gate": "P-02",
+      "required_action": "Prototype stable-only input/projectile/damage path; exclude beta playerItemAttackEntity and experimental APIs.",
+      "closure_evidence": "Accepted/rejected shots; range/LOS/cooldown/ammo/action id; no duplicate damage; normalized outcome parity.",
+      "blocks": "P-02 and Bedrock first-slice approval"
+    },
+    {
+      "decision_id": "DEC-006",
+      "title": "Canonical combat balance values",
+      "status": "user_decision_required",
+      "gate": "P-01/P-02",
+      "required_action": "Approve minimal first-slice damage, health, reach, cooldown, reload, noise and durability values; do not set long-term balance globally.",
+      "closure_evidence": "Versioned balance fixture with exact expected states and reproducible outcomes.",
+      "blocks": "P-01/P-02 executable fixtures"
+    },
+    {
+      "decision_id": "DEC-007",
+      "title": "Zombie archetype numeric tuning",
+      "status": "user_decision_required",
+      "gate": "P-01",
+      "required_action": "Approve Walker, Runner and Brute health, damage, movement, detection and attack cadence for first slice.",
+      "closure_evidence": "Each archetype has deterministic spawn/AI/attack/death expected state and target-specific acceptance.",
+      "blocks": "P-01 executable fixtures"
+    },
+    {
+      "decision_id": "DEC-008",
+      "title": "First-slice recipe and loot fixture",
+      "status": "user_decision_required",
+      "gate": "P-04",
+      "required_action": "Select one vanilla-table regression and one mod recipe plus a deterministic loot container/table with exact item outcomes.",
+      "closure_evidence": "Same seed and same version produce exact outputs; one-time loot and failed grant behavior proven.",
+      "blocks": "P-04 executable fixture"
+    },
+    {
+      "decision_id": "DEC-009",
+      "title": "Market/Hospital/Police Station map coordinates and geometry",
+      "status": "design_resolution_required",
+      "gate": "P-05/P-08",
+      "required_action": "Freeze compact map bounds, POI IDs, coordinates, route dimensions, spawn/safehouse and navigation lanes.",
+      "closure_evidence": "All three POIs load and interact; navigation route is traversable; coordinates and stable IDs survive save/reload.",
+      "blocks": "P-05/P-08 fixture lock"
+    },
+    {
+      "decision_id": "DEC-010",
+      "title": "Hospital/medical interaction and loot outputs",
+      "status": "user_decision_required",
+      "gate": "P-08",
+      "required_action": "Define minimum first-slice medical interaction and exact fixture outputs; broader medicine system remains separate.",
+      "closure_evidence": "Repeatable interaction changes authoritative player state and grants exactly defined items.",
+      "blocks": "P-08 fixture lock"
+    },
+    {
+      "decision_id": "DEC-011",
+      "title": "Critical HUD information and native Bedrock fallback",
+      "status": "user_decision_required",
+      "gate": "P-06",
+      "required_action": "Approve minimum critical information/actions; use stable Bedrock native surfaces where required, not experimental custom container/HUD assumptions.",
+      "closure_evidence": "Keyboard/mouse and touch/controller acceptance; stale state and accessibility checks; no hidden gameplay disadvantage.",
+      "blocks": "P-06 executable fixture"
+    },
+    {
+      "decision_id": "DEC-012",
+      "title": "Fabric Loom and exact Gradle/JDK pin",
+      "status": "technical_proof_required",
+      "gate": "P-07",
+      "required_action": "Compare official Loom 1.19 stable and 1.19-SNAPSHOT; verify exact Gradle wrapper and JDK patch in isolated minimal project.",
+      "closure_evidence": "Clean reproducible compile with exact versions and artifact hash; no floating latest dependencies.",
+      "blocks": "Java P-07"
+    },
+    {
+      "decision_id": "DEC-013",
+      "title": "Bedrock BP/RP pack formats, dependencies and minimum engine",
+      "status": "technical_proof_required",
+      "gate": "P-07",
+      "required_action": "Resolve exact manifest format versions, UUID/dependency declarations and 26.60 minimum engine compatibility from official docs and clean import.",
+      "closure_evidence": "Clean 26.60 import with experiments disabled; zero blocking content errors; hashes/logs retained.",
+      "blocks": "Bedrock P-07"
+    },
+    {
+      "decision_id": "DEC-014",
+      "title": "Licensed Bedrock runtime and automated in-world harness",
+      "status": "technical_proof_required",
+      "gate": "P-01..P-08",
+      "required_action": "Determine available licensed runtime, supported automation interface and CI runner isolation; do not assume a headless server can execute full client gameplay.",
+      "closure_evidence": "Repeatable in-world tests can spawn actors, issue inputs, inspect authoritative state and export logs on 26.60.",
+      "blocks": "Bedrock test execution"
+    },
+    {
+      "decision_id": "DEC-015",
+      "title": "Fabric GameTest/integration test mechanism",
+      "status": "technical_proof_required",
+      "gate": "P-01..P-08",
+      "required_action": "Verify exact GameTest integration against selected Fabric/Loom/Gradle combination; identify client-only tests requiring manual/GUI harness.",
+      "closure_evidence": "Clean test execution and evidence export for required cases; unsupported cases explicitly marked manual.",
+      "blocks": "Java test execution"
+    },
+    {
+      "decision_id": "DEC-016",
+      "title": "Persistence schema bounds, migration and corruption recovery",
+      "status": "design_resolution_required",
+      "gate": "P-03/P-05",
+      "required_action": "Set record size limits, schema versions, migration source versions, rollback/backup behavior and corrupt-record isolation.",
+      "closure_evidence": "Save/reload, upgrade, interrupted migration and malformed-record tests pass without unrelated data loss.",
+      "blocks": "Persistence contract freeze"
+    },
+    {
+      "decision_id": "DEC-017",
+      "title": "Death/drop/restart policy",
+      "status": "user_decision_required",
+      "gate": "Gameplay scope",
+      "required_action": "Choose what persists, drops, resets or is recoverable on death; keep current scenario proposal unapproved.",
+      "closure_evidence": "Deterministic death/restart tests match the approved policy across both editions.",
+      "blocks": "If included in first slice"
+    },
+    {
+      "decision_id": "DEC-018",
+      "title": "Performance hardware baseline and budgets",
+      "status": "user_decision_required",
+      "gate": "All gates",
+      "required_action": "Name target devices/world scale and approve measurable frame-time, memory, entity-count and save-time budgets.",
+      "closure_evidence": "Benchmark evidence records hardware/runtime and meets explicit thresholds; no arbitrary budget.",
+      "blocks": "Performance acceptance"
+    },
+    {
+      "decision_id": "DEC-019",
+      "title": "Formal JSON Schema validation and canonicalization",
+      "status": "technical_proof_required",
+      "gate": "Manifest/test contracts",
+      "required_action": "Run declared JSON Schema dialect validator; define canonical serialization and digest generation; fix schema errors before digest.",
+      "closure_evidence": "All machine-readable contracts validate; canonical digest reproducible; negative fixtures rejected.",
+      "blocks": "Manifest/contract freeze"
+    },
+    {
+      "decision_id": "DEC-020",
+      "title": "Manifest revision 2 approval and component ownership",
+      "status": "user_decision_required",
+      "gate": "Manifest governance",
+      "required_action": "After scope/dependency and platform alternatives close, review exact requirements/components/owners/dependencies and approve digest.",
+      "closure_evidence": "Approval record references exact immutable manifest revision/digest and authorized decision.",
+      "blocks": "Code entry"
+    },
+    {
+      "decision_id": "DEC-021",
+      "title": "Java/Bedrock semantic parity acceptance thresholds",
+      "status": "design_resolution_required",
+      "gate": "All gates",
+      "required_action": "Define which differences are presentation-only and which gameplay outcomes must normalize identically.",
+      "closure_evidence": "Parity comparator covers authoritative state/events and reports accepted tolerances explicitly.",
+      "blocks": "Cross-edition acceptance"
+    },
+    {
+      "decision_id": "DEC-022",
+      "title": "Runner isolation, CI hosting and evidence retention",
+      "status": "user_decision_required",
+      "gate": "Automation pipeline",
+      "required_action": "Choose hosted/self-hosted/hybrid runner, concurrency, storage retention and access controls after Bedrock runtime feasibility.",
+      "closure_evidence": "Isolated reproducible jobs, immutable evidence, retention policy and no cross-run state leakage.",
+      "blocks": "Automation deployment"
+    },
+    {
+      "decision_id": "DEC-023",
+      "title": "Long-term systems excluded from first playable",
+      "status": "user_decision_required",
+      "gate": "Scope boundary",
+      "required_action": "Confirm which broad systems (seasons, advanced vehicles, multiplayer, factions depth, trains/boats/helicopters, economy, campaign) remain later-phase.",
+      "closure_evidence": "Explicit phase map prevents accidental Tier B/long-term scope creep.",
+      "blocks": "First-slice scope freeze"
+    }
+  ]
+}
