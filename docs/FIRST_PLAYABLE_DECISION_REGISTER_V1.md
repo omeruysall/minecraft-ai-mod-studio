@@ -604,3 +604,8 @@ Created:
 The plan defines 8 prototype gates and 62 test cases: 42 critical, 19 major and 1 minor. Each case targets Java 26.3 + Fabric and Bedrock 26.60 + stable API 2.11.0 independently. Coverage includes zombie AI, melee/firearms/ammo/noise, backpack inventory integrity, vanilla-compatible crafting/loot, player/POI persistence, HUD, clean packaging and the three required landmarks.
 
 All 62 cases remain `not_run`; executed/passed/failed/blocked counts are zero. This is a test design, not runtime evidence. Manifest revision 1 remains unapproved.
+
+
+## 59. Prototype test case traceability closure
+
+The 62-case test plan now carries case-level links to feature IDs, requirement IDs, acceptance criteria IDs, existing catalog test-case IDs and primary specification paths. All case mappings remain within the 84 candidate IDs; no test was mapped to an out-of-scope feature. This is reference traceability only: target coverage remains not assessed and all runtime tests remain not run.
