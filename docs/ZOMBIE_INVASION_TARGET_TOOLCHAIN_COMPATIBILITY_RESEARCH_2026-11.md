@@ -79,3 +79,10 @@ This research narrows toolchain selection. It does not prove that the project co
 Mojang's official Java 26.3 release notes specify **Data Pack version 121.0** and **Resource Pack version 97.1**. The Java world/data and resource-pack generators must emit metadata for these formats and validate against the selected 26.3 runtime.
 
 Source: https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3
+
+
+## 10. Official Bedrock 26.60 stable-API constraint audit
+
+The focused review is recorded in `docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md`. The official 26.60 changelog confirms stable `@minecraft/server` 2.11.0 and separately identifies beta APIs. The audit excludes beta `world.beforeEvents.playerItemAttackEntity`, experimental `minecraft:entity_storage`, experimental container-title behavior and experimental collision-box syntax. It also records stricter entity/AI JSON validation and stable WorldClock API availability.
+
+The practical consequence is that Bedrock backpack storage, combat input/hit validation and custom UI remain prototype gates. No experimental API may be enabled to bypass them. Exact Fabric selector values remain Loader 0.20.1, Loom 1.19-SNAPSHOT and Fabric API 0.166.0+26.3; Gradle remains unresolved. No build/import/runtime evidence was produced.
