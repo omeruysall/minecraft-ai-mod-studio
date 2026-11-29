@@ -342,3 +342,17 @@ Key cross-system risks:
 7. Both builds require independent package/import tests and separate evidence records.
 
 No parity is established by this audit. Eight prototype gates remain unrun; experimental APIs are excluded.
+
+
+## 28. Shared contracts and authority boundary
+
+The shared contract proposal is in `docs/ZOMBIE_INVASION_SHARED_GAMEPLAY_CONTRACTS_AND_PLATFORM_ADAPTER_INTERFACE_V1.md` and its JSON Schema in `schemas/zombie-invasion-shared-gameplay-contracts.v1.schema.json`.
+
+Integration invariants:
+- gameplay definitions/state transitions are edition-neutral;
+- Java and Bedrock adapters remain separate;
+- server/world authority owns damage, ammo, durability, loot, POI discovery and persistence;
+- duplicate requests must not double-apply mutations;
+- platform parity is established by shared scenario fixtures and separate target evidence.
+
+The schema is a draft and has not undergone formal validator execution. It does not change manifest approval or feature implementation status.
