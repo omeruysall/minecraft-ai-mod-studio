@@ -657,3 +657,10 @@ The resulting blockers are explicit: Bedrock backpack storage and combat input/h
 The toolchain research now records the current official selector values (Loader 0.20.1, Loom 1.19-SNAPSHOT, Fabric API 0.166.0+26.3), the separately published stable Loom 1.19 release, and the correct modern plugin ID family `net.fabricmc.fabric-loom` for Minecraft 26.1+. Official Fabric documentation does not state one exact Gradle wrapper version for the current selector combination. Gradle therefore remains unresolved; the earlier unofficial 9.7.1 report was tied to an older Loom/API combination and is not accepted as a pin.
 
 A minimal isolated toolchain proof is required before production code entry. No production source was changed and no build was run.
+
+
+## 66. Master design closure register
+
+Created `docs/ZOMBIE_INVASION_MASTER_DESIGN_CLOSURE_REGISTER_V1.md` and `schemas/zombie-invasion-design-closure-register.v1.json`. The register consolidates 23 open decisions: 12 require explicit user decisions, 7 require target/toolchain/runtime proof, and 4 require design resolution. It includes exact closure evidence and the gates each decision blocks.
+
+The register does not close or approve any decision. Manifest revision 1 remains `not_approved`; the 84 candidate IDs and 72/12 tier split remain proposals. Production code remains unauthorized. The register's recommended order is scope/dependency closure, critical cross-edition proofs, minimum gameplay fixture values, contract freeze, then manifest approval.
