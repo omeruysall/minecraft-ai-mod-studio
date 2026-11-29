@@ -1,0 +1,639 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/omeruysall/minecraft-ai-mod-studio/blob/main/schemas/zombie-invasion-shared-gameplay-contracts.v1.schema.json",
+  "title": "Zombie Invasion Shared Gameplay Contracts",
+  "description": "Edition-neutral conceptual contract records. Target adapters must validate and map these records to native Java/Fabric or Bedrock representations.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^zombie_invasion:[a-z0-9_./-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "assetRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "position": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "dimension": {
+          "type": "string",
+          "default": "overworld"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ZombieArchetypeDefinition": {
+      "type": "object",
+      "required": [
+        "contract_version",
+        "id",
+        "display_key",
+        "health",
+        "movement_speed",
+        "melee_damage",
+        "senses",
+        "behavior_profile"
+      ],
+      "properties": {
+        "contract_version": {
+          "$ref": "#/$defs/version"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "display_key": {
+          "type": "string"
+        },
+        "health": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "movement_speed": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "melee_damage": {
+          "type": "number",
+          "minimum": 0
+        },
+        "senses": {
+          "type": "object",
+          "required": [
+            "sight_blocks",
+            "hearing_noise_class"
+          ],
+          "properties": {
+            "sight_blocks": {
+              "type": "number",
+              "minimum": 0
+            },
+            "hearing_noise_class": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            }
+          },
+          "additionalProperties": false
+        },
+        "behavior_profile": {
+          "type": "string",
+          "enum": [
+            "walker",
+            "runner",
+            "brute",
+            "custom"
+          ]
+        },
+        "asset_refs": {
+          "$ref": "#/$defs/assetRefs"
+        },
+        "tuning_profile": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "WeaponDefinition": {
+      "type": "object",
+      "required": [
+        "contract_version",
+        "id",
+        "category",
+        "damage",
+        "attack_interval_ticks",
+        "ammunition_type",
+        "magazine_capacity",
+        "reload_duration_ticks",
+        "durability_max",
+        "noise_class"
+      ],
+      "properties": {
+        "contract_version": {
+          "$ref": "#/$defs/version"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "melee",
+            "firearm",
+            "thrown",
+            "tool"
+          ]
+        },
+        "damage": {
+          "type": "number",
+          "minimum": 0
+        },
+        "damage_class": {
+          "type": "string"
+        },
+        "attack_interval_ticks": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "range_blocks": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ammunition_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "magazine_capacity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reload_duration_ticks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "durability_max": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "noise_class": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "projectile_profile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attachment_slots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "ItemDefinition": {
+      "type": "object",
+      "required": [
+        "contract_version",
+        "id",
+        "category",
+        "max_stack",
+        "tags",
+        "storage_policy"
+      ],
+      "properties": {
+        "contract_version": {
+          "$ref": "#/$defs/version"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "category": {
+          "type": "string"
+        },
+        "max_stack": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "durability_max": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "storage_policy": {
+          "type": "string",
+          "enum": [
+            "none",
+            "backpack_profile",
+            "container_item",
+            "wearable",
+            "equipment"
+          ]
+        },
+        "storage_profile_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "asset_refs": {
+          "$ref": "#/$defs/assetRefs"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "storage_policy": {
+                "const": "backpack_profile"
+              }
+            },
+            "required": [
+              "storage_policy"
+            ]
+          },
+          "then": {
+            "required": [
+              "storage_profile_id"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "PlayerSurvivalState": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "player_key",
+        "health",
+        "stamina",
+        "updated_world_tick"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "player_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "health": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stamina": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hunger": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "thirst": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "injuries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "injury_id",
+              "status"
+            ],
+            "properties": {
+              "injury_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "active",
+                  "treated",
+                  "recovered",
+                  "permanent"
+                ]
+              },
+              "body_region": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              },
+              "since_world_tick": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "updated_world_tick": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "WorldScenarioState": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "world_id",
+        "map_id",
+        "scenario_tick",
+        "encounter_pressure",
+        "spawn_budget",
+        "discovered_poi_ids",
+        "random_seed"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "world_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "map_id": {
+          "$ref": "#/$defs/id"
+        },
+        "scenario_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "encounter_pressure": {
+          "type": "number",
+          "minimum": 0
+        },
+        "spawn_budget": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "discovered_poi_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "random_seed": {
+          "type": "integer"
+        },
+        "config_revision": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "POIRecord": {
+      "type": "object",
+      "required": [
+        "id",
+        "poi_type",
+        "position",
+        "discovered",
+        "interaction_state"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "poi_type": {
+          "type": "string",
+          "enum": [
+            "market",
+            "hospital",
+            "police_station",
+            "safehouse",
+            "other"
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        },
+        "discovered": {
+          "type": "boolean"
+        },
+        "discovered_world_tick": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "interaction_state": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "available",
+            "partially_looted",
+            "depleted",
+            "secured",
+            "contested"
+          ]
+        },
+        "stable_landmark_key": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GameplayEvent": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "schema_version",
+        "event_type",
+        "world_tick",
+        "source",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event_type": {
+          "type": "string",
+          "enum": [
+            "weapon_fired",
+            "weapon_reloaded",
+            "noise_emitted",
+            "entity_damaged",
+            "loot_awarded",
+            "poi_discovered",
+            "player_state_changed",
+            "zombie_spawned",
+            "item_transferred",
+            "craft_completed",
+            "diagnostic"
+          ]
+        },
+        "world_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/position"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "deterministic_seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "EvidenceRecord": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "target_edition",
+        "minecraft_version",
+        "artifact_revision",
+        "scenario_id",
+        "result",
+        "artifact_sha256",
+        "captured_at"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "target_edition": {
+          "type": "string",
+          "enum": [
+            "java",
+            "bedrock"
+          ]
+        },
+        "minecraft_version": {
+          "type": "string"
+        },
+        "loader_or_api_version": {
+          "type": "string"
+        },
+        "artifact_revision": {
+          "type": "string"
+        },
+        "scenario_id": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "blocked",
+            "not_run"
+          ]
+        },
+        "log_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ZombieArchetypeDefinition"
+    },
+    {
+      "$ref": "#/$defs/WeaponDefinition"
+    },
+    {
+      "$ref": "#/$defs/ItemDefinition"
+    },
+    {
+      "$ref": "#/$defs/PlayerSurvivalState"
+    },
+    {
+      "$ref": "#/$defs/WorldScenarioState"
+    },
+    {
+      "$ref": "#/$defs/POIRecord"
+    },
+    {
+      "$ref": "#/$defs/GameplayEvent"
+    },
+    {
+      "$ref": "#/$defs/EvidenceRecord"
+    }
+  ]
+}
