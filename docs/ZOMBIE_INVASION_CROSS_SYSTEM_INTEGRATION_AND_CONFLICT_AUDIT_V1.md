@@ -419,3 +419,10 @@ Audit finding: fixture profiles are defined but exact values remain intentionall
 The 26.60 official changelog review is recorded in `docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md` and in per-feature `bedrock.platform_constraints`. Beta attack interception/recipe processing and experimental entity storage/container-title/collision-box capabilities are excluded. Strict entity/AI JSON validation is mandatory because malformed component data can prevent loading.
 
 Cross-system impact: combat, backpack storage and UI fallback must be proven using stable 2.11.0 mechanisms. Any implementation requiring beta/experimental APIs must be redesigned or deferred; it cannot be hidden as a parity workaround. No import, test or runtime evidence exists.
+
+
+## 36. Consolidated design closure audit
+
+The 23 outstanding decisions are now tracked in `docs/ZOMBIE_INVASION_MASTER_DESIGN_CLOSURE_REGISTER_V1.md` and `schemas/zombie-invasion-design-closure-register.v1.json`: 12 user decisions, 7 technical proof obligations and 4 design resolutions. The register includes scope/dependency closure, platform alternatives, fixture values, toolchain/runtime automation, persistence/parity, operational evidence and manifest approval.
+
+The audit confirms zero closed decisions, zero manifest approvals, zero runtime test evidence and zero parity proof. The 25 incoming dependencies outside the proposed 84-feature candidate scope remain unresolved. No code entry is authorized.
