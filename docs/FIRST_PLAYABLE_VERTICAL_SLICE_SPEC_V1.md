@@ -279,3 +279,14 @@ The 232-feature catalog is fully mapped in `catalogs/feature-traceability-matrix
 Before production, the project must still freeze exact first-slice feature IDs, revalidate and pin the Java/Bedrock toolchains, identify real test environments for both editions, define build execution/sandboxing and record a human gameplay acceptance procedure. See `docs/ZOMBIE_INVASION_IMPLEMENTATION_READINESS_AND_CODE_ENTRY_GATE_V1.md`.
 
 Java, Bedrock and parity statuses remain not assessed for all 232 features; all implementation statuses remain not implemented verified. No build, import, runtime or gameplay test is claimed.
+
+
+## 24. Two-tier scope sequencing and closure blocker
+
+The proposed 84 first-slice feature IDs are sequenced in `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md`:
+- Tier A: 72 IDs for the minimum playable vertical slice.
+- Tier B: 12 IDs for the expanded first release.
+
+This decomposition preserves the approved Walker/Runner/Brute roster, melee + firearms, noise attraction, durability, finite ammunition, backpacks, and functional Market/Hospital/Police Station. Full hunger/thirst and day/night modules are placed in Tier B as a proposal only; they remain confirmed project requirements and are not cancelled.
+
+The dependency closure audit identifies 25 proposed incoming edges from feature IDs outside the 84-candidate set. The exact prerequisites must be promoted or explicitly covered by bounded, owned, tested sub-capabilities before the scope can be frozen. Manifest revision 1 remains unapproved; no code/build/runtime work is claimed.
