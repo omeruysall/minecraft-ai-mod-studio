@@ -320,3 +320,8 @@ A static allowlist check is necessary but insufficient: P-01, P-02, P-03 and P-0
 ## 12. Java toolchain resolver precondition
 
 Before the Java runner can be implemented, its toolchain resolver must consume a reviewed exact profile. Current official Fabric sources identify the selector candidates and modern plugin ID, but do not pin the Gradle wrapper for the current Loom 1.19-SNAPSHOT/Fabric API 0.166.0+26.3 combination. The stable Loom 1.19 release must also be compared. The runner must not silently choose `latest` at execution time; the exact Gradle/JDK/Loom/Loader/API set must be frozen and hashed before a reproducible test run.
+
+
+## 13. Feature-level platform decision input
+
+Before a runner schedules a case, it must read `docs/ZOMBIE_INVASION_FEATURE_LEVEL_JAVA_BEDROCK_COMPATIBILITY_DECISIONS_V1.md` and `schemas/zombie-invasion-feature-platform-decisions.v1.json`. A feature marked `blocked_unverified` or `alternative_required` requires an explicit approved prototype path for that target. A `supported_candidate` label is not permission to skip the corresponding test. Tier B entries are not scheduled in the first-playable suite unless the scope revision is approved.
