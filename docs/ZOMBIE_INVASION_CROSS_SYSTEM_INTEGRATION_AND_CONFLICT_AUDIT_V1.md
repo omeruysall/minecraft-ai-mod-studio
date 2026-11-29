@@ -426,3 +426,10 @@ Cross-system impact: combat, backpack storage and UI fallback must be proven usi
 The 23 outstanding decisions are now tracked in `docs/ZOMBIE_INVASION_MASTER_DESIGN_CLOSURE_REGISTER_V1.md` and `schemas/zombie-invasion-design-closure-register.v1.json`: 12 user decisions, 7 technical proof obligations and 4 design resolutions. The register includes scope/dependency closure, platform alternatives, fixture values, toolchain/runtime automation, persistence/parity, operational evidence and manifest approval.
 
 The audit confirms zero closed decisions, zero manifest approvals, zero runtime test evidence and zero parity proof. The 25 incoming dependencies outside the proposed 84-feature candidate scope remain unresolved. No code entry is authorized.
+
+
+## 37. External dependency edge audit
+
+The 25 external incoming edges now have proposed dispositions and acceptance conditions in `docs/ZOMBIE_INVASION_EXTERNAL_DEPENDENCY_CLOSURE_REVIEW_V1.md` and `schemas/zombie-invasion-external-dependency-closure.v1.json`. This reduces ambiguity but does not reduce the official unresolved-edge count: zero dispositions have been approved and the canonical scope map is unchanged.
+
+Audit cautions: Studio QA features must not be mistaken for in-game mod features; custom blocks should not be assumed where vanilla structures suffice; Tier B and long-term vehicle/NPC/skill features remain conditional. Scope approval is still required before updating the manifest.
