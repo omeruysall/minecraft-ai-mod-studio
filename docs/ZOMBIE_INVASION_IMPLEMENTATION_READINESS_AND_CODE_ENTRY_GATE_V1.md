@@ -331,3 +331,8 @@ The register explicitly covers 25 external dependency edges, Bedrock backpack/co
 Every one of the 25 incoming external dependency edges now has a proposed disposition and acceptance condition in `docs/ZOMBIE_INVASION_EXTERNAL_DEPENDENCY_CLOSURE_REVIEW_V1.md` and its JSON register. This is a design analysis only: no dependency edge is approved or removed from the canonical scope map.
 
 Before code entry, the exact scope must determine which edges are Studio pipeline requirements, bounded mod capabilities, split features or non-applicable first-slice dependencies. A non-applicable recommendation cannot be used to bypass a required gameplay capability.
+
+
+## 8. Feature-by-feature first-slice scope recommendation
+
+The complete 84-ID review is recorded in `docs/ZOMBIE_INVASION_FIRST_SLICE_FEATURE_BY_FEATURE_SCOPE_RECOMMENDATION_V1.md` and `schemas/zombie-invasion-first-slice-feature-scope-recommendation.v1.json`. It preserves 72 Tier A retention candidates and 12 Tier B deferrals, reconciles 25 external dependency edges, and links the 62 prototype cases. All recommendations and edge dispositions remain unapproved. The canonical manifest remains revision 1 / `not_approved`; this review does not open the code-entry gate. Java/Bedrock runtime evidence remains zero and all prototype cases remain `not_run`.
