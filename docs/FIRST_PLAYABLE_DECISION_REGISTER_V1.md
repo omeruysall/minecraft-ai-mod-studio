@@ -544,3 +544,14 @@ The draft has 18 project requirements, 9 proposed components, 8 unresolved compo
 ## 52. Readable first-slice feature scope review
 
 The 84 candidate feature IDs are expanded by family and rationale in `docs/ZOMBIE_INVASION_FIRST_SLICE_FEATURE_SCOPE_REVIEW_V1.md`. This is a readable review aid only; every candidate remains `proposed_not_approved`. The user must approve or revise the exact list before production.
+
+
+## 53. Two-tier first-slice scope and dependency closure (2026-11-29)
+
+The proposed 84 candidate feature IDs are divided into:
+- Tier A minimum playable vertical slice: 72 IDs.
+- Tier B expanded first release: 12 IDs.
+
+Full food/thirst and day/night modules are proposed for Tier B; this is a sequencing proposal only and does not cancel the confirmed project requirements. Vanilla Crafting Table remains the first crafting stage; specialist workstations are Tier B.
+
+The new specification is `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md`. Its dependency closure audit identifies 25 proposed incoming edges from feature IDs outside the 84 candidates. The external prerequisites must be promoted or explicitly covered by bounded, tested sub-capabilities before the scope can be frozen. The manifest remains unapproved and no implementation has started.
