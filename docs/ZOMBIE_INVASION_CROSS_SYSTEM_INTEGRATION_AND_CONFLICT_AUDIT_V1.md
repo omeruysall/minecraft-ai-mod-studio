@@ -412,3 +412,10 @@ Audit rule: do not convert `supported_candidate` into a supported/implemented cl
 The 62-case plan is now linked to `docs/ZOMBIE_INVASION_PROTOTYPE_FIXTURE_CATALOG_V1.md` and `schemas/zombie-invasion-prototype-fixtures.v1.json`. Every case has an isolated gate profile, stable fixture ID and deterministic harness seed; each must run separately on both targets (124 nominal target executions).
 
 Audit finding: fixture profiles are defined but exact values remain intentionally unresolved where gameplay decisions are not approved. This includes zombie/combat tuning, backpack capacity, recipe/loot outcomes, POI coordinates, HUD thresholds and pinned toolchains. The known P02-02 ammo and P03-02 item-conservation examples are carried forward without changing their expected outcomes. No test is run and no parity claim is allowed.
+
+
+## 35. Bedrock stable API constraint audit
+
+The 26.60 official changelog review is recorded in `docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md` and in per-feature `bedrock.platform_constraints`. Beta attack interception/recipe processing and experimental entity storage/container-title/collision-box capabilities are excluded. Strict entity/AI JSON validation is mandatory because malformed component data can prevent loading.
+
+Cross-system impact: combat, backpack storage and UI fallback must be proven using stable 2.11.0 mechanisms. Any implementation requiring beta/experimental APIs must be redesigned or deferred; it cannot be hidden as a parity workaround. No import, test or runtime evidence exists.
