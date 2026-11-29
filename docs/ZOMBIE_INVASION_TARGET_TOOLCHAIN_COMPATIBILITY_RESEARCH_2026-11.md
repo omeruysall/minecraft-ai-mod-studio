@@ -86,3 +86,31 @@ Source: https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3
 The focused review is recorded in `docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md`. The official 26.60 changelog confirms stable `@minecraft/server` 2.11.0 and separately identifies beta APIs. The audit excludes beta `world.beforeEvents.playerItemAttackEntity`, experimental `minecraft:entity_storage`, experimental container-title behavior and experimental collision-box syntax. It also records stricter entity/AI JSON validation and stable WorldClock API availability.
 
 The practical consequence is that Bedrock backpack storage, combat input/hit validation and custom UI remain prototype gates. No experimental API may be enabled to bypass them. Exact Fabric selector values remain Loader 0.20.1, Loom 1.19-SNAPSHOT and Fabric API 0.166.0+26.3; Gradle remains unresolved. No build/import/runtime evidence was produced.
+
+
+## 5. Follow-up verification — Fabric Loom 1.19 and Gradle wrapper (2026-11-29)
+
+A second check of the current official Fabric sources refines the build-script decision:
+
+| Item | Current evidence | Decision |
+|---|---|---|
+| Minecraft | 26.3 | Fixed target |
+| Fabric Loader | 0.20.1 on the current selector | Candidate pin |
+| Fabric API | 0.166.0+26.3 on the current selector | Candidate pin |
+| Loom | Current selector recommends 1.19-SNAPSHOT; official release page also lists a stable Loom 1.19 release | Compare both against exact 26.3 project before choosing |
+| Plugin ID | Current Loom docs assign `net.fabricmc.fabric-loom` to Minecraft 26.1+ non-obfuscated versions | Use this plugin family for 26.3; do not copy the legacy ID from old tutorials |
+| Gradle wrapper | Official 26.3 porting guide says update to latest Gradle but does not provide an exact wrapper pin | Still unresolved; verify with selected Loom artifact |
+| Java runtime | 25+ | Candidate runtime baseline; exact distribution/patch still to pin |
+
+The official Fabric Develop selector lists Loader 0.20.1, Loom 1.19-SNAPSHOT and Fabric API 0.166.0+26.3. The official Loom release page separately lists a stable 1.19 release. The Loom documentation states that `net.fabricmc.fabric-loom` is the plugin ID for non-obfuscated Minecraft 26.1 and newer, while `net.fabricmc.fabric-loom-remap` applies to older obfuscated releases. The official 26.3 porting guide directs maintainers to update the wrapper to the latest Gradle and obtain Fabric component versions from the Develop selector, but does not state one exact Gradle version.
+
+An unofficial 26.3 guide that reports Gradle 9.7.1 is tied to an earlier Loom 1.18-SNAPSHOT/Fabric API 0.161.0 combination. It is not sufficient evidence to pin Gradle for the current Loom 1.19-SNAPSHOT/Fabric API 0.166.0+26.3 selector. Do not copy that wrapper version without an actual compatibility build.
+
+**Decision:** keep Gradle wrapper unresolved. Before code entry, create a minimal isolated toolchain proof (not the production mod) that compares the official selector's Loom snapshot and published stable Loom 1.19 release, resolves a compatible Gradle wrapper, compiles a minimal Fabric 26.3 project, and records JDK/Gradle/Loom/Loader/API versions and artifact hash. The main mod implementation remains blocked until this proof passes.
+
+Sources:
+- Fabric Develop selector: https://fabricmc.net/develop/
+- Fabric Loom releases: https://github.com/FabricMC/fabric-loom/releases
+- Fabric Loom plugin IDs: https://docs.fabricmc.net/develop/loom/
+- Fabric 26.3 porting guide: https://docs.fabricmc.net/develop/porting/index
+- Fabric 26.3 release notes: https://fabricmc.net/2026/09/15/263.html
