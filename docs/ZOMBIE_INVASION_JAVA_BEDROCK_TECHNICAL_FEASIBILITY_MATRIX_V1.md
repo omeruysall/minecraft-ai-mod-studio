@@ -206,3 +206,10 @@ These define edition-neutral zombie, weapon, item, player-state, world-state, PO
 The prototype test plan now defines 62 explicit cases across P-01 through P-08. The machine-readable case set is in `schemas/zombie-invasion-prototype-test-plan.v1.json`; the full rationale and acceptance criteria are in `docs/ZOMBIE_INVASION_PROTOTYPE_TEST_PLAN_AND_CROSS_EDITION_ACCEPTANCE_V1.md`.
 
 Feature-level traceability must be closed by linking each case to its feature ID, requirement ID, acceptance criterion and evidence record. The plan currently binds each case to a gate and gate-level feature IDs; case-level requirement/acceptance mappings remain a closure task. Do not claim full feature-to-test traceability until those links are explicitly added.
+
+
+## 18. Bedrock 26.60 stable API constraint update
+
+The official 26.60 changelog review is captured in `docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md`. Do not use beta `playerItemAttackEntity` or `BlockRecipeProcessingComponent`, experimental `minecraft:entity_storage`, experimental container-title support or experimental collision-box syntax. Validate all entity/AI JSON against exact 26.60 schemas because invalid component data can prevent entity loading.
+
+This reinforces the existing Bedrock P-02/P-03/P-06 gates; it does not change any feature to verified support. Stable WorldClock APIs are only a future candidate. No pack import or runtime test has been performed.
