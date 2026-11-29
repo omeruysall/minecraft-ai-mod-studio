@@ -319,3 +319,10 @@ The proposed Tier A/Tier B partition is recorded in `docs/ZOMBIE_INVASION_FIRST_
 The more important integration finding is the 25 proposed incoming dependency edges from outside the candidate set. These include compatibility/runtime foundations, material and item definitions, world/structure foundations, UI dependencies, and vehicle-linked asset/UI edges. The latter must be marked non-applicable or separated rather than silently introducing vehicles into the first slice. Scope closure remains blocked until every incoming edge is resolved through explicit feature promotion or a bounded sub-capability with acceptance criteria and tests.
 
 This is a static design audit against matrix v1.3.0, not runtime evidence. No feature has been implemented or tested by this audit.
+
+
+## 26. External dependency closure disposition audit
+
+A project-specific disposition proposal for all 25 incoming edges is recorded in `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md` section 11. It distinguishes bounded sub-capabilities from explicitly non-applicable long-term dependencies.
+
+The proposal does not alter the global 232-feature catalog or its proposed edges. No edge is marked approved, no manifest override exists, and no target evidence exists. The dependency closure remains open until user-approved project-level dispositions are recorded and verified.
