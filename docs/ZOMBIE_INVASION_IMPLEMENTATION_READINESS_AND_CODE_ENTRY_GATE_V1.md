@@ -310,3 +310,10 @@ Fixture definition is not runtime readiness. Numeric zombie/combat values, backp
 The official 26.60 review is recorded in `docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md`. Beta attack interception and recipe-processing APIs are excluded, as are experimental entity storage, container-title and collision-box features. Invalid entity/AI component JSON can prevent load; exact target schema validation is therefore a P-01/P-07 entry requirement.
 
 P-02, P-03 and P-06 must prove their stable alternatives without enabling experiments. The per-feature register records these constraints. No Bedrock import, gameplay execution or parity evidence exists; code entry remains closed.
+
+
+## 26. Java toolchain pinning gate refinement
+
+The toolchain research now confirms the modern plugin ID family `net.fabricmc.fabric-loom` for Minecraft 26.1+ and distinguishes the current selector's Loom 1.19-SNAPSHOT from the separately published stable Loom 1.19 release. The official 26.3 porting guide recommends updating Gradle to latest but does not provide an exact wrapper version for this current combination. The earlier 9.7.1 report is tied to an older Loom/API set and must not be copied as a pin.
+
+Before code entry, run an isolated minimal compatibility proof comparing the selector snapshot and stable Loom 1.19, selecting an exact Gradle wrapper, and compiling a minimal 26.3 Fabric project with exact JDK/Loader/API metadata. Until then Gradle remains unresolved and the code-entry gate remains closed.
