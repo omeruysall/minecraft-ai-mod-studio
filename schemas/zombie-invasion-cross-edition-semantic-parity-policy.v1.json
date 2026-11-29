@@ -1,0 +1,165 @@
+{
+  "policy_id": "zombie-invasion-cross-edition-semantic-parity-v1",
+  "status": "proposal_not_approved",
+  "contract_version": "1.0.0",
+  "comparison_principle": "Compare authoritative normalized gameplay outcomes, not engine internals, raw ticks, rendering pixels or platform-specific UI layouts.",
+  "required_evidence_fields": [
+    "edition",
+    "minecraft_version",
+    "loader_or_script_api_version",
+    "project_revision",
+    "fixture_id",
+    "fixture_version",
+    "seed",
+    "artifact_sha256",
+    "normalized_state_before",
+    "normalized_state_after",
+    "normalized_events",
+    "item_delta",
+    "health_delta",
+    "world_state_version",
+    "logs_reference"
+  ],
+  "parity_classes": [
+    {
+      "id": "exact_authoritative",
+      "description": "Canonical gameplay state and resource outcomes must match exactly after normalization.",
+      "fields": [
+        "canonical_entity_and_item_ids",
+        "item_counts_by_canonical_id",
+        "ammo_counts",
+        "durability_state",
+        "health_and_damage_outcome",
+        "loot_award_count_and_contents",
+        "poi_discovery_state",
+        "backpack_contents_and_capacity_result",
+        "persistence_schema_and_reloaded_state"
+      ],
+      "default_tolerance": "none"
+    },
+    {
+      "id": "bounded_numeric",
+      "description": "A difference is allowed only when a feature-specific tolerance is explicitly approved and encoded in the fixture; absent a tolerance, exact equality applies.",
+      "fields": [
+        "position_or_distance_when_not_a_discrete_collision_result",
+        "derived_continuous_measurements"
+      ],
+      "default_tolerance": "none"
+    },
+    {
+      "id": "temporal_behavior",
+      "description": "Native AI may take different internal paths, but must satisfy the same behavioral assertions and explicit fixture deadlines.",
+      "fields": [
+        "target_acquisition",
+        "navigation_completion",
+        "attack_cadence",
+        "spawn_and_despawn_response"
+      ],
+      "default_tolerance": "fixture_defined_deadline_only"
+    },
+    {
+      "id": "presentation_only",
+      "description": "Presentation may differ if no gameplay information or action is withheld.",
+      "fields": [
+        "hud_layout",
+        "menu_navigation",
+        "animation_blending",
+        "sound_engine_and_attenuation",
+        "native_prompt_style"
+      ],
+      "default_tolerance": "no_gameplay_disadvantage"
+    },
+    {
+      "id": "platform_capability",
+      "description": "A target-specific capability may use an approved alternative, but cannot be called parity-equivalent if the alternative changes a required gameplay outcome.",
+      "fields": [
+        "touch_or_controller_input_surface",
+        "native_container_or_form_ui",
+        "camera_and_recoil_feedback"
+      ],
+      "default_tolerance": "explicitly_approved_alternative"
+    }
+  ],
+  "exact_invariants": [
+    "A rejected action does not apply damage or consume ammo/durability unless the fixture explicitly defines a cost.",
+    "One accepted action ID causes at most one authoritative state mutation.",
+    "Item conservation holds across inventory, backpack, loot, crafting, reload and persistence.",
+    "Canonical IDs and item stack counts match expected fixture values.",
+    "Ammo, durability, health/damage and loot outputs match the approved balance/loot fixture exactly.",
+    "POI discovery and reward grants are one-time and survive save/reopen.",
+    "Save/reload and migration preserve all required durable state; corruption is isolated and never silently resets the world.",
+    "Bedrock implementation uses stable 2.11.0 APIs only; experimental APIs remain disabled."
+  ],
+  "event_comparison": {
+    "compare": "Canonical event type, source/target identity, normalized payload, accepted/rejected outcome and causal ordering.",
+    "ignore_or_normalize": [
+      "Raw engine tick numbers",
+      "Native entity runtime IDs",
+      "Platform-specific animation events",
+      "Different internal pathfinding waypoint sequences"
+    ],
+    "ordering_rule": "Compare required causal partial order. Independent presentation events may be reordered; gameplay mutations may not be reordered if doing so changes authoritative state.",
+    "duplicate_rule": "Duplicate authoritative mutation events are critical failures even if final state happens to match."
+  },
+  "randomness": {
+    "requirement": "Same fixture seed and input sequence must produce the fixture's expected canonical outcome on each target.",
+    "implementation": "Do not require identical platform PRNG streams. Use fixture-pinned outcomes or a shared specified deterministic selection algorithm where exact cross-target replay is required.",
+    "failure": "An unseeded or unreproducible random result cannot pass a deterministic parity fixture."
+  },
+  "fail_closed_rules": [
+    "Missing evidence or missing required normalized fields is BLOCKED, never PASS.",
+    "A target-only feature with no approved equivalent is NOT_PARITY_VERIFIED.",
+    "An unapproved tolerance is treated as zero tolerance.",
+    "Any unexplained item/health/ammo/durability mutation is FAIL_CRITICAL.",
+    "A successful package build/import alone cannot pass gameplay parity.",
+    "A Java pass cannot substitute for Bedrock evidence, or vice versa."
+  ],
+  "feature_fixture_requirements": {
+    "combat": [
+      "initial health/ammo/durability",
+      "action ID",
+      "range/line-of-sight/cooldown state",
+      "expected damage and resource deltas",
+      "expected noise event count"
+    ],
+    "inventory": [
+      "before/after item counts by ID",
+      "source/destination capacity",
+      "transfer result",
+      "save/reopen result"
+    ],
+    "loot_crafting": [
+      "seed",
+      "loot table/recipe revision",
+      "exact expected item outputs",
+      "one-time grant identity"
+    ],
+    "zombies": [
+      "archetype canonical ID",
+      "spawn context",
+      "target and obstacle fixture",
+      "behavior assertions",
+      "health/damage result",
+      "persistence result"
+    ],
+    "poi_map": [
+      "stable POI ID",
+      "coordinates/map revision",
+      "discovery trigger",
+      "interaction result",
+      "save/reopen result"
+    ],
+    "persistence": [
+      "source schema version",
+      "target schema version",
+      "expected migrated state",
+      "interrupted/corrupt fixture outcome"
+    ]
+  },
+  "approval": {
+    "user_approval_required": true,
+    "closure_register_decision": "DEC-021",
+    "approved_tolerances": [],
+    "no_tolerance_is_implicitly_approved": true
+  }
+}
