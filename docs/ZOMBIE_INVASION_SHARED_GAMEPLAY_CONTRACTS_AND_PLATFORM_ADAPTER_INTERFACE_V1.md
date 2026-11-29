@@ -188,6 +188,13 @@ Example POI fixture:
 - A corrupt record must be quarantined with diagnostics; do not reset the entire world.
 - Migration must be tested from the previous supported schema and from a deliberately malformed record.
 - The Java attachment/save mechanism and Bedrock dynamic-property mechanism are implementation details behind the same PersistencePort.
+- Durable fields are classified as authoritative durable, authoritative checkpointed, derived/cache, ephemeral or diagnostic/evidence.
+- Multi-record mutations use a recoverable prepare/validate/apply/commit protocol with idempotency; snapshot plus committed journal is the proposed logical model.
+- Migration is staged, versioned, restart-safe and preserves the last known-good source until validation and commit.
+- Corruption is isolated at the smallest safe unit; no automatic world reset or fabricated gameplay state is allowed.
+- Full proposal and platform-specific proof obligations: `docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md` and `schemas/zombie-invasion-persistence-design.v1.json`.
+
+The persistence proposal refines DEC-016 but does not close it. Exact Java/Bedrock storage primitives, quotas, record bounds, atomicity and recovery behavior remain unproven; no runtime test has run.
 
 ## 9. First prototype sequence
 
