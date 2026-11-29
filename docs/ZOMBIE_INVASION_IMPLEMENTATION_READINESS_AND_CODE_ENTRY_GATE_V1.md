@@ -251,3 +251,14 @@ The shared contract document and JSON Schema are:
 - `schemas/zombie-invasion-shared-gameplay-contracts.v1.schema.json`
 
 Before code entry, these contracts require review and approval, then a formal schema-validation test. They must remain platform-neutral; Java/Fabric and Bedrock adapters must independently implement the ports. No schema validator, build or game test has yet run.
+
+
+## 18. Prototype test plan and evidence gate
+
+The detailed test specification is:
+- `docs/ZOMBIE_INVASION_PROTOTYPE_TEST_PLAN_AND_CROSS_EDITION_ACCEPTANCE_V1.md`
+- `schemas/zombie-invasion-prototype-test-plan.v1.json`
+
+It defines 8 gates and 62 test cases (42 critical, 19 major, 1 minor), independently executed on both target editions. Critical invariants include server-authoritative combat, item conservation, idempotency, persistent save state, no experimental Bedrock APIs and per-target artifact/log evidence.
+
+Code entry remains blocked until scope and dependency dispositions are approved, shared contracts reviewed, exact toolchains pinned, and prototype execution is scheduled. No test has run; all statuses remain `not_run`.
