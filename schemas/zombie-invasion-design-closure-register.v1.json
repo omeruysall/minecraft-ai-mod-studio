@@ -222,9 +222,13 @@
       "title": "Java/Bedrock semantic parity acceptance thresholds",
       "status": "design_resolution_required",
       "gate": "All gates",
-      "required_action": "Define which differences are presentation-only and which gameplay outcomes must normalize identically.",
+      "required_action": "Review and explicitly approve/revise the proposed five-class parity policy; define any non-zero tolerances in feature fixtures. No tolerance is implicit.",
       "closure_evidence": "Parity comparator covers authoritative state/events and reports accepted tolerances explicitly.",
-      "blocks": "Cross-edition acceptance"
+      "blocks": "Cross-edition acceptance",
+      "related_artifacts": [
+        "docs/ZOMBIE_INVASION_CROSS_EDITION_SEMANTIC_PARITY_POLICY_V1.md",
+        "schemas/zombie-invasion-cross-edition-semantic-parity-policy.v1.json"
+      ]
     },
     {
       "decision_id": "DEC-022",
