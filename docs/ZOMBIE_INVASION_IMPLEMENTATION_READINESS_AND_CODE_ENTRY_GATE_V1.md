@@ -317,3 +317,10 @@ P-02, P-03 and P-06 must prove their stable alternatives without enabling experi
 The toolchain research now confirms the modern plugin ID family `net.fabricmc.fabric-loom` for Minecraft 26.1+ and distinguishes the current selector's Loom 1.19-SNAPSHOT from the separately published stable Loom 1.19 release. The official 26.3 porting guide recommends updating Gradle to latest but does not provide an exact wrapper version for this current combination. The earlier 9.7.1 report is tied to an older Loom/API set and must not be copied as a pin.
 
 Before code entry, run an isolated minimal compatibility proof comparing the selector snapshot and stable Loom 1.19, selecting an exact Gradle wrapper, and compiling a minimal 26.3 Fabric project with exact JDK/Loader/API metadata. Until then Gradle remains unresolved and the code-entry gate remains closed.
+
+
+## 27. Master design closure register gate
+
+The open work is consolidated in `docs/ZOMBIE_INVASION_MASTER_DESIGN_CLOSURE_REGISTER_V1.md` and `schemas/zombie-invasion-design-closure-register.v1.json`: 23 decisions, comprising 12 user decisions, 7 technical proof obligations and 4 design-resolution items. No item is marked closed.
+
+The register explicitly covers 25 external dependency edges, Bedrock backpack/combat/UI feasibility, exact Java/Bedrock toolchains and runtime harnesses, minimum gameplay fixture values, persistence/parity contracts and manifest governance. This is a planning register, not an approval. Code entry remains closed until all applicable gates and exact manifest approval are complete.
