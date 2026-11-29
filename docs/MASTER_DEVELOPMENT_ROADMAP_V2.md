@@ -553,3 +553,10 @@ The fixture layer deliberately leaves unapproved values unresolved: zombie and w
 The focused official-documentation audit is `docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md`. It excludes beta `playerItemAttackEntity` and `BlockRecipeProcessingComponent`, experimental entity storage, experimental container-title and collision-box syntax, and requires strict target-version entity/AI JSON validation.
 
 Roadmap consequence: retain Bedrock P-02 combat, P-03 backpack and P-06 UI as explicit prototype gates. Stable native alternatives must satisfy the same gameplay invariants; experimental APIs are not a permitted shortcut. Stable WorldClock APIs may support future day/night work but do not approve the deferred Tier B feature. No runtime evidence is created.
+
+
+## 44. Java toolchain pinning decision
+
+The current official Fabric selector recommends Loader 0.20.1, Loom 1.19-SNAPSHOT and Fabric API 0.166.0+26.3. Official Loom documentation specifies `net.fabricmc.fabric-loom` for non-obfuscated Minecraft 26.1+. A stable Loom 1.19 release is also published, but the official 26.3 porting guide does not give an exact Gradle wrapper for the current selector combination.
+
+The roadmap therefore requires an isolated minimal toolchain proof comparing stable Loom 1.19 with 1.19-SNAPSHOT and verifying the exact Gradle wrapper before production implementation. The unofficial Gradle 9.7.1 recommendation associated with an older Loom/API combination is not accepted as current evidence. No build has been run.
