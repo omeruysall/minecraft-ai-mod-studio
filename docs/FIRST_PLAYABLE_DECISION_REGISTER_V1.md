@@ -593,3 +593,14 @@ Created:
 The contracts cover zombie archetypes, weapons, items/storage policy, player survival state, world scenario state, POI records, normalized gameplay events and target evidence. They define server authority, deterministic event handling, idempotency, schema versioning, migration and semantic parity fixtures.
 
 This is a design/schema artifact only. No Java/TypeScript implementation, schema-validator run, package build or in-game test is claimed.
+
+
+## 58. Prototype test plan and cross-edition acceptance criteria (2026-11-29)
+
+Created:
+- `docs/ZOMBIE_INVASION_PROTOTYPE_TEST_PLAN_AND_CROSS_EDITION_ACCEPTANCE_V1.md`
+- `schemas/zombie-invasion-prototype-test-plan.v1.json`
+
+The plan defines 8 prototype gates and 62 test cases: 42 critical, 19 major and 1 minor. Each case targets Java 26.3 + Fabric and Bedrock 26.60 + stable API 2.11.0 independently. Coverage includes zombie AI, melee/firearms/ammo/noise, backpack inventory integrity, vanilla-compatible crafting/loot, player/POI persistence, HUD, clean packaging and the three required landmarks.
+
+All 62 cases remain `not_run`; executed/passed/failed/blocked counts are zero. This is a test design, not runtime evidence. Manifest revision 1 remains unapproved.
