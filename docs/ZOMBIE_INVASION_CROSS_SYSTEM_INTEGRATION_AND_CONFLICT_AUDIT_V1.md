@@ -405,3 +405,10 @@ The 84 candidate feature IDs now have a per-feature Java/Bedrock decision regist
 Disposition counts are design-only: Java 67 supported candidates, 5 blocked/unverified and 12 Tier B deferred; Bedrock 55 supported candidates, 4 requiring platform-native alternatives, 13 blocked/unverified and 12 Tier B deferred. No record is runtime-proven and no parity feature is verified. The highest cross-system risks remain backpack inventory conservation, combat input and hit validation, custom UI assumptions, persistence and Bedrock automation.
 
 Audit rule: do not convert `supported_candidate` into a supported/implemented claim without target-specific evidence. Any fallback that changes authoritative gameplay semantics requires a design revision and approval. The 232-feature catalog-wide platform assessment remains `not_assessed`; this register is supplemental. No source changes or tests were made, and the implementation gate remains closed.
+
+
+## 33. Prototype fixture and determinism audit
+
+The 62-case plan is now linked to `docs/ZOMBIE_INVASION_PROTOTYPE_FIXTURE_CATALOG_V1.md` and `schemas/zombie-invasion-prototype-fixtures.v1.json`. Every case has an isolated gate profile, stable fixture ID and deterministic harness seed; each must run separately on both targets (124 nominal target executions).
+
+Audit finding: fixture profiles are defined but exact values remain intentionally unresolved where gameplay decisions are not approved. This includes zombie/combat tuning, backpack capacity, recipe/loot outcomes, POI coordinates, HUD thresholds and pinned toolchains. The known P02-02 ammo and P03-02 item-conservation examples are carried forward without changing their expected outcomes. No test is run and no parity claim is allowed.
