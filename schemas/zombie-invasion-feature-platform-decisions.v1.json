@@ -691,7 +691,10 @@
         "source_assessment": "conditional_prototype_required",
         "mechanism": "Custom item JSON components plus stable item-use/custom-component events; ItemStack dynamic properties where supported; attachables for worn visuals.",
         "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Do not depend on minecraft:entity_storage; the 26.60 changelog marks it beta/experimental. Backpack storage representation and UI require a stable-API prototype; prove item conservation, per-instance identity, save/reload and recovery."
+        ]
       },
       "parity": {
         "status": "not_tested_high_risk",
@@ -896,7 +899,10 @@
         "source_assessment": "documented_pattern_candidate",
         "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
         "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Bedrock 26.60 tightens entity component schemas; validate exact JSON field shapes before pack import and capture content logs."
+        ]
       },
       "parity": {
         "status": "not_tested",
@@ -937,7 +943,10 @@
         "source_assessment": "documented_pattern_candidate",
         "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
         "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Bedrock 26.60 tightens entity component schemas; validate exact JSON field shapes for every zombie archetype."
+        ]
       },
       "parity": {
         "status": "not_tested",
@@ -978,7 +987,10 @@
         "source_assessment": "documented_pattern_candidate",
         "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
         "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Bedrock 26.60 tightens attack/health-related component schema validation; exact target import/load is required."
+        ]
       },
       "parity": {
         "status": "not_tested",
@@ -1019,7 +1031,10 @@
         "source_assessment": "documented_pattern_candidate",
         "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
         "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Bedrock 26.60 tightens movement/navigation component schema validation; malformed entity JSON can fail to load."
+        ]
       },
       "parity": {
         "status": "not_tested",
@@ -1060,7 +1075,10 @@
         "source_assessment": "documented_pattern_candidate",
         "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
         "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Bedrock 26.60 tightens multiple AI goal schemas; validate exact stable schema and test target acquisition."
+        ]
       },
       "parity": {
         "status": "not_tested",
@@ -1101,7 +1119,10 @@
         "source_assessment": "documented_pattern_candidate",
         "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
         "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Spawn/encounter scripts must use stable APIs only; entity component schema validation remains load-blocking."
+        ]
       },
       "parity": {
         "status": "not_tested",
@@ -1142,7 +1163,10 @@
         "source_assessment": "documented_pattern_candidate",
         "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
         "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Visual/animation and entity component JSON must be validated against exact 26.60 schemas; import success alone does not prove animation."
+        ]
       },
       "parity": {
         "status": "not_tested",
@@ -1183,7 +1207,10 @@
         "source_assessment": "documented_pattern_candidate",
         "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
         "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Entity persistence must be verified through actual unload/reload; schema-valid entity JSON does not prove durable state."
+        ]
       },
       "parity": {
         "status": "not_tested",
@@ -1224,7 +1251,10 @@
         "source_assessment": "conditional_prototype_required",
         "mechanism": "Custom item components/events, supported shooter/projectile patterns, Entity.applyDamage and event subscriptions; script-managed ammo/reload. Advanced aim/recoil/animation fidelity is a prototype risk.",
         "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Do not use beta world.beforeEvents.playerItemAttackEntity. Prove hit validation and damage using stable 2.11.0 mechanisms; otherwise revise or defer."
+        ]
       },
       "parity": {
         "status": "not_tested_high_risk",
@@ -1265,7 +1295,10 @@
         "source_assessment": "conditional_prototype_required",
         "mechanism": "Custom item components/events, supported shooter/projectile patterns, Entity.applyDamage and event subscriptions; script-managed ammo/reload. Advanced aim/recoil/animation fidelity is a prototype risk.",
         "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Do not use beta world.beforeEvents.playerItemAttackEntity. Stable melee input interception/validation remains a prototype gate."
+        ]
       },
       "parity": {
         "status": "not_tested_high_risk",
@@ -1306,7 +1339,10 @@
         "source_assessment": "conditional_prototype_required",
         "mechanism": "Custom item components/events, supported shooter/projectile patterns, Entity.applyDamage and event subscriptions; script-managed ammo/reload. Advanced aim/recoil/animation fidelity is a prototype risk.",
         "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Use only stable projectile/item-use mechanisms; beta playerItemAttackEntity is excluded. Verify aim, trajectory, range and LOS in-world."
+        ]
       },
       "parity": {
         "status": "not_tested_high_risk",
@@ -1347,7 +1383,10 @@
         "source_assessment": "conditional_prototype_required",
         "mechanism": "Custom item components/events, supported shooter/projectile patterns, Entity.applyDamage and event subscriptions; script-managed ammo/reload. Advanced aim/recoil/animation fidelity is a prototype risk.",
         "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Do not use beta playerItemAttackEntity or camera/recoil APIs assumed from beta. Stable aim/input/reload behavior remains a critical prototype gate."
+        ]
       },
       "parity": {
         "status": "not_tested_high_risk",
@@ -1388,7 +1427,10 @@
         "source_assessment": "conditional_prototype_required",
         "mechanism": "Custom item components/events, supported shooter/projectile patterns, Entity.applyDamage and event subscriptions; script-managed ammo/reload. Advanced aim/recoil/animation fidelity is a prototype risk.",
         "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Noise and feedback must be emitted only after a validated accepted action using stable 2.11.0 APIs."
+        ]
       },
       "parity": {
         "status": "not_tested_high_risk",
@@ -1675,7 +1717,10 @@
         "source_assessment": "conditional_prototype_required",
         "mechanism": "Stable server-ui forms and native actionbar/title/chat/scoreboard surfaces; no assumption of arbitrary custom HUD or Java-like inventory grid under stable API.",
         "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Do not depend on experimental data-driven container title support. Use stable native surfaces and prove critical information access; arbitrary custom HUD parity is not assumed."
+        ]
       },
       "parity": {
         "status": "not_tested_high_risk",
@@ -1716,7 +1761,10 @@
         "source_assessment": "conditional_prototype_required",
         "mechanism": "Stable server-ui forms and native actionbar/title/chat/scoreboard surfaces; no assumption of arbitrary custom HUD or Java-like inventory grid under stable API.",
         "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Use stable server-ui/native navigation surfaces; no assumption of arbitrary custom menu or slot-grid."
+        ]
       },
       "parity": {
         "status": "not_tested_high_risk",
@@ -1757,7 +1805,10 @@
         "source_assessment": "conditional_prototype_required",
         "mechanism": "Stable server-ui forms and native actionbar/title/chat/scoreboard surfaces; no assumption of arbitrary custom HUD or Java-like inventory grid under stable API.",
         "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Do not depend on experimental minecraft:entity_storage or experimental container title fields. Stable native/form-backed storage is only a candidate pending P-03 item-conservation and usability tests."
+        ]
       },
       "parity": {
         "status": "not_tested_high_risk",
@@ -3110,7 +3161,10 @@
         "source_assessment": "conditional_prototype_required",
         "mechanism": "Recipe JSON and supported custom block components; Script API for bounded interactions. Custom station UI and recipe parity require prototype.",
         "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Tier B. Do not use beta BlockRecipeProcessingComponent; specialist station interaction requires a stable-API alternative and later approval."
+        ]
       },
       "parity": {
         "status": "deferred",
@@ -3315,7 +3369,10 @@
         "source_assessment": "conditional_prototype_required",
         "mechanism": "Stable server-ui forms and native actionbar/title/chat/scoreboard surfaces; no assumption of arbitrary custom HUD or Java-like inventory grid under stable API.",
         "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Tier B. Do not use beta BlockRecipeProcessingComponent or experimental custom container title fields; any future specialist station requires a stable-API prototype."
+        ]
       },
       "parity": {
         "status": "deferred",
@@ -3356,7 +3413,10 @@
         "source_assessment": "conditional_prototype_required",
         "mechanism": "Stable server-ui forms and native actionbar/title/chat/scoreboard surfaces; no assumption of arbitrary custom HUD or Java-like inventory grid under stable API.",
         "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
-        "evidence_status": "not_proven"
+        "evidence_status": "not_proven",
+        "platform_constraints": [
+          "Tier B. Settings interaction must use stable supported UI surfaces; no beta/experimental form primitives."
+        ]
       },
       "parity": {
         "status": "deferred",
@@ -3534,5 +3594,6 @@
       ],
       "implementation_state": "not_implemented_verified"
     }
-  ]
+  ],
+  "bedrock_constraint_audit": "docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md"
 }
