@@ -217,3 +217,8 @@ The order is proposed. A failed Bedrock backpack or firearm gate must trigger a 
 ## 11. No-claim boundary
 
 This contract design does not create Java source, TypeScript source, pack JSON, models, textures, sounds or a playable world. It does not prove a Fabric build, Bedrock pack import, runtime behavior or cross-edition parity. The source manifest remains revision 1 and unapproved. All prototype gates remain unrun.
+
+
+## 12. Cross-edition parity policy reference
+
+The proposed five-class semantic parity policy is recorded in `docs/ZOMBIE_INVASION_CROSS_EDITION_SEMANTIC_PARITY_POLICY_V1.md` and `schemas/zombie-invasion-cross-edition-semantic-parity-policy.v1.json`. It formalizes exact authoritative state comparison, fixture-defined tolerances, temporal behavior assertions, presentation-only differences and platform alternatives. This supplements the protocol above but does not close DEC-021 or imply runtime parity evidence.
