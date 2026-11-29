@@ -308,3 +308,10 @@ The schema was parsed as JSON after creation. This is not a formal JSON Schema v
 The 62-case prototype plan is supplemented by `docs/ZOMBIE_INVASION_PROTOTYPE_FIXTURE_CATALOG_V1.md` and `schemas/zombie-invasion-prototype-fixtures.v1.json`. The catalog provides eight isolated gate profiles, per-case fixture IDs and deterministic seed inputs. Each case runs independently on both targets, for 124 nominal target executions.
 
 The runner must block rather than guess when a fixture depends on an unresolved value. Current unresolved inputs include zombie/weapon numeric tuning, backpack capacity and Bedrock UX, recipe/loot tables, POI coordinates, HUD thresholds, Java Gradle/Loom pinning and the Bedrock runtime harness. Fixture creation does not count as test execution; all cases remain `not_run` and evidence count remains zero.
+
+
+## 11. Bedrock stable API allowlist enforcement
+
+The runner's API allowlist must implement the exclusions in `docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md`. At minimum it must reject beta `world.beforeEvents.playerItemAttackEntity`, beta `BlockRecipeProcessingComponent`, experimental `minecraft:entity_storage`, experimental container-title support and experimental collision-box syntax. It must validate entity/AI JSON against the exact 26.60 schemas before attempting import.
+
+A static allowlist check is necessary but insufficient: P-01, P-02, P-03 and P-06 still require actual clean-world runtime tests. The audit does not create a runner or evidence record.
