@@ -1,0 +1,1154 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZOMBIE-INVASION-PROTOTYPE-TEST-PLAN",
+  "status": "proposed_not_approved_not_executed",
+  "created_at": "2026-11-29",
+  "scope_source": "schemas/zombie-invasion-first-slice-scope-map.v1.json",
+  "targets": [
+    {
+      "id": "java_26_3_fabric",
+      "minecraft": "26.3",
+      "loader": "Fabric",
+      "status": "not_built"
+    },
+    {
+      "id": "bedrock_26_60_stable_api_2_11_0",
+      "minecraft": "26.60",
+      "script_api": "@minecraft/server 2.11.0 stable",
+      "experimental_apis": false,
+      "status": "not_imported"
+    }
+  ],
+  "summary": {
+    "gates": 8,
+    "test_cases": 62,
+    "critical": 42,
+    "major": 19,
+    "minor": 1,
+    "tests_executed": 0,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 0
+  },
+  "global_rules": [
+    "Her test Java ve Bedrock üzerinde ayrı çalıştırılır; bir platformun geçmesi diğerinin yerine geçmez.",
+    "Her test sabit fixture, seed, başlangıç durumu ve hedef sürümle çalıştırılır.",
+    "Hasar, cephane, durability, loot, POI discovery ve persistence yalnızca server/world authority tarafından değiştirilir.",
+    "Item conservation: transfer/craft/reload işlemlerinde kaynak ve hedef toplamları hesaplanır; açıklanmayan item delta kabul edilmez.",
+    "Idempotency: aynı action/event ID tekrarlandığında aynı mutation ikinci kez uygulanmaz.",
+    "Parity karşılaştırması ham motor iç durumlarını değil, normalize contract sonuçlarını karşılaştırır.",
+    "Sunum farkı kabul edilebilir; gameplay sonucu, item sayısı, hasar, cooldown, POI state ve kayıt sonucu için fark toleransı ancak açıkça belirtilirse uygulanır.",
+    "Her test kaydı hedef sürüm, loader/API, mod/pack revision, scenario ID, seed, log, artifact SHA-256 ve testçi/runtime bilgisi içermelidir."
+  ],
+  "gates": [
+    {
+      "id": "P-01",
+      "name": "Özel zombi varlığı ve yapay zekâ",
+      "feature_ids": [
+        "ENT-001",
+        "ENT-003",
+        "ENT-006",
+        "ENT-007",
+        "ENT-008",
+        "ENT-016",
+        "ENT-012",
+        "ENT-017"
+      ],
+      "objective": "Her iki hedefte Walker prototipi üzerinden özel varlık, model, animasyon, sağlık, hareket, hedef seçimi, saldırı ve kayıt davranışını doğrulamak.",
+      "entry_criteria": [
+        "Scope and manifest revision explicitly identified",
+        "Exact target runtime and dependencies available",
+        "Test world/fixture copied and backed up",
+        "Logs and artifact hash capture enabled"
+      ],
+      "exit_criteria": [
+        "All critical cases pass on Java",
+        "All critical cases pass on Bedrock",
+        "All major cases pass or approved limitation exists",
+        "No unexplained item/state mutation",
+        "Evidence records stored for both targets",
+        "Parity comparison reviewed"
+      ],
+      "cases": [
+        {
+          "test_id": "P01-01",
+          "name": "Temiz dünyada varlık kaydı",
+          "preconditions": "Boş test dünyası; hedef sürüm tam eşleşmiş",
+          "steps": "Walker spawn komutu/fixture ile bir varlık üret",
+          "expected_result": "Varlık tek kez oluşur; doğru namespace/type ID ile kaydedilir; yükleme hatası yoktur",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P01-02",
+          "name": "Model ve hitbox uyumu",
+          "preconditions": "Walker görünür, sabit test konumunda",
+          "steps": "Ön, yan, arka görünüş; ayak zemini; yakın/uzak mesafe kontrolü",
+          "expected_result": "Model görünür; hitbox modelle kabul edilen tolerans içinde; zemine gömülme/uçma yok",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P01-03",
+          "name": "Animasyon durumları",
+          "preconditions": "Walker idle, move, attack, hurt ve death durumlarına girebilir",
+          "steps": "Durumları kontrollü sırayla tetikle",
+          "expected_result": "Her durum doğru animasyon/ses/partikül ile oynar; aynı anda çakışan ana animasyon yok",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P01-04",
+          "name": "Engel ve navigasyon",
+          "preconditions": "Walker ile oyuncu arasında duvar, kapı, köşe ve 1 blok engel testleri",
+          "steps": "Oyuncu sabit ve hareketli hedef olarak sırayla kullanılır",
+          "expected_result": "Walker ulaşılabilir hedefe native pathfinding ile yönelir; duvar içinden geçmez; takılma watchdog sınırını aşmaz",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P01-05",
+          "name": "Hedef ve tehdit seçimi",
+          "preconditions": "Oyuncu görünürlük ve ses menzili sınırlarında",
+          "steps": "Görüşe gir/çık; ses olayı üret; menzil dışına çık",
+          "expected_result": "Hedef edinme/bırakma kuralları deterministik sınırlar içinde; geçersiz hedef seçilmez",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P01-06",
+          "name": "Hasar ve ölüm",
+          "preconditions": "Bilinen sağlık/hasar fixture değerleri",
+          "steps": "Bir kontrollü saldırı, ölüm eşiği altı/üstü vuruş",
+          "expected_result": "Hasar bir kez uygulanır; sağlık negatif olmaz; ölüm/loot olayı tek kez",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P01-07",
+          "name": "Spawn limiti ve temizleme",
+          "preconditions": "Bölge spawn cap ve despawn parametreleri tanımlı",
+          "steps": "Cap'e kadar üret; cap üstü talep et; oyuncu bölgeden uzaklaşsın",
+          "expected_result": "Cap aşılmaz; uzak simülasyon sınırlı; oyuncu yakınında aktif varlık kaybolmaz",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P01-08",
+          "name": "Chunk/world reload",
+          "preconditions": "Walker kaydedilebilir konumda",
+          "steps": "Chunk unload/reload ve dünya kapat/aç",
+          "expected_result": "Desteklenen persistence politikasıyla konum/sağlık/kimlik korunur; kopya varlık oluşmaz",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "P-02",
+      "name": "Yakın dövüş, ateşli silah, cephane ve ses",
+      "feature_ids": [
+        "ITEM-005",
+        "ITEM-009",
+        "COM-001",
+        "COM-002",
+        "COM-003",
+        "COM-004",
+        "COM-010",
+        "ENT-008"
+      ],
+      "objective": "Sunucu otoritesinde vuruş, cephane, doldurma, dayanıklılık ve silah sesinin zombi tehdidine etkisini doğrulamak.",
+      "entry_criteria": [
+        "Scope and manifest revision explicitly identified",
+        "Exact target runtime and dependencies available",
+        "Test world/fixture copied and backed up",
+        "Logs and artifact hash capture enabled"
+      ],
+      "exit_criteria": [
+        "All critical cases pass on Java",
+        "All critical cases pass on Bedrock",
+        "All major cases pass or approved limitation exists",
+        "No unexplained item/state mutation",
+        "Evidence records stored for both targets",
+        "Parity comparison reviewed"
+      ],
+      "cases": [
+        {
+          "test_id": "P02-01",
+          "name": "Yakın dövüş menzil sınırı",
+          "preconditions": "Sabit hedef ve bilinen silah reach değeri",
+          "steps": "Menzil içinde ve dışında saldır",
+          "expected_result": "İçeride kabul edilen tek hasar; dışarıda sıfır hasar ve sıfır dayanıklılık tüketimi",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P02-02",
+          "name": "Ateşli silah temel atış",
+          "preconditions": "Şarjör 5, yedek 20, hedef sabit",
+          "steps": "Bir geçerli atış yap",
+          "expected_result": "Şarjör 4; yedek 20; hedefte tanımlı hasar; tek weapon_fired ve noise_emitted olayı",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P02-03",
+          "name": "Cephane yok",
+          "preconditions": "Şarjör 0, yedek 0",
+          "steps": "Ateş et",
+          "expected_result": "Atış reddedilir; hasar/mermi/ses/cephane yan etkisi oluşmaz; kullanıcıya anlaşılır geri bildirim",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P02-04",
+          "name": "Doldurma atomikliği",
+          "preconditions": "Şarjör 2/5, yedek 7",
+          "steps": "Doldurma başlat; bitmeden eylemi iptal et; tekrar doldur",
+          "expected_result": "İptalde kural tanımlı; tamamlandığında şarjör 5, yedek 4; toplam mermi korunur",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P02-05",
+          "name": "Aynı istek kimliğinin tekrarı",
+          "preconditions": "Tek atış için sabit action/event ID",
+          "steps": "Aynı atış isteğini iki kez gönder",
+          "expected_result": "İkinci istek reddedilir/idempotent; ikinci hasar ve ammo tüketimi yok",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P02-06",
+          "name": "Geçersiz menzil/duvar arkası isabet",
+          "preconditions": "Hedef menzil dışında veya görüş hattı kapalı",
+          "steps": "İstemci vuruş talebi gönder",
+          "expected_result": "Sunucu isabeti reddeder; hedef sağlığı değişmez; ammo tüketimi tanımlı başarısız-atış politikasına uyar",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P02-07",
+          "name": "Ses olayı ve zombi tepkisi",
+          "preconditions": "İki zombi: biri ses menzilinde, biri dışında",
+          "steps": "Silahı ateşle; olay izini ve AI hedefini gözle",
+          "expected_result": "Tek ses olayı; yakın zombi tehdit kuralına göre yönelir; dışarıdaki zombi eşik dışındaysa tepki vermez",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P02-08",
+          "name": "Dayanıklılık ve kırılma",
+          "preconditions": "Silah/alet dayanıklılığı düşük ve yüksek durumlarda",
+          "steps": "Saldırıları tekrarla; sıfır dayanıklılık sınırını aş",
+          "expected_result": "Dayanıklılık tek kez ve doğru miktarda azalır; sıfır altına inmez; kırık eşya kurala göre kullanılamaz",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P02-09",
+          "name": "Hasar kaynağı ve zırh",
+          "preconditions": "Walker hedefi ve test hasar türleri",
+          "steps": "Aynı saldırıyı farklı direnç profillerine uygula",
+          "expected_result": "Ortak hasar sözleşmesindeki hesaplama iki hedefte aynı normalize sonucu verir",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P02-10",
+          "name": "Hızlı tıklama/ateş spam",
+          "preconditions": "Cooldown tanımlı",
+          "steps": "Cooldown boyunca tekrarlı ateş/atak talebi gönder",
+          "expected_result": "Sunucu cooldown uygular; fazladan mermi/hasar üretilmez; çökme olmaz",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "P-03",
+      "name": "Sırt çantası, envanter ve kayıt güvenliği",
+      "feature_ids": [
+        "ITEM-001",
+        "ITEM-007",
+        "ITEM-009",
+        "UI-003",
+        "ENT-017",
+        "QA-013"
+      ],
+      "objective": "Çanta depolamasının eşya kaybı, çoğalması, nested backpack ve kayıt yükleme hatalarına karşı güvenli olduğunu kanıtlamak.",
+      "entry_criteria": [
+        "Scope and manifest revision explicitly identified",
+        "Exact target runtime and dependencies available",
+        "Test world/fixture copied and backed up",
+        "Logs and artifact hash capture enabled"
+      ],
+      "exit_criteria": [
+        "All critical cases pass on Java",
+        "All critical cases pass on Bedrock",
+        "All major cases pass or approved limitation exists",
+        "No unexplained item/state mutation",
+        "Evidence records stored for both targets",
+        "Parity comparison reviewed"
+      ],
+      "cases": [
+        {
+          "test_id": "P03-01",
+          "name": "Çanta kapasite sınırı",
+          "preconditions": "Bir test çantası, boş envanter, bilinen kapasite C",
+          "steps": "C slot doldur; C+1. öğeyi eklemeyi dene",
+          "expected_result": "C kapasite kabul edilir; C+1 reddedilir/oyuncu envanterinde kalır; eşya kaybı yok",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P03-02",
+          "name": "Kısmi stack aktarımı",
+          "preconditions": "Oyuncuda 64 stack, çantada 10 boşluk",
+          "steps": "54 adet aktar",
+          "expected_result": "Tam 54 taşınır; kaynak 10 kalır; hedef 54 olur; toplam 64 korunur",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P03-03",
+          "name": "Tam dolu hedef",
+          "preconditions": "Çanta dolu, oyuncuda ek eşya",
+          "steps": "Aktarım yap",
+          "expected_result": "Aktarım reddedilir; iki envanter de değişmeden kalır",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P03-04",
+          "name": "Çanta iç içe koyma engeli",
+          "preconditions": "Bir çanta içinde ikinci çanta talebi",
+          "steps": "Nested backpack aktarımını dene",
+          "expected_result": "İşlem reddedilir; döngüsel/sonsuz kapasite oluşmaz",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P03-05",
+          "name": "Eşzamanlı transfer yarışı",
+          "preconditions": "Aynı slot/stack için iki hızlı transfer isteği",
+          "steps": "İki isteği aynı tick/işlem penceresinde tetikle",
+          "expected_result": "Sonuç atomik ve tutarlı; negatif stack, kopya veya kayıp yok",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P03-06",
+          "name": "Kaydet/yükle",
+          "preconditions": "Çantada farklı stack ve hasarlı item verisi",
+          "steps": "Dünyayı kaydet, kapat, tekrar aç",
+          "expected_result": "Slot sırası, miktar, item ID ve desteklenen metadata korunur",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P03-07",
+          "name": "Ölüm/düşürme politikası",
+          "preconditions": "Çanta dolu ve oyuncu ölüm durumunda",
+          "steps": "Ölüm politikasını tetikle",
+          "expected_result": "Onaylanan politika uygulanır; çanta ve içeriği çift kopyalanmaz/kaybolmaz",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P03-08",
+          "name": "Bozuk kayıt kurtarma",
+          "preconditions": "Test dünyasının kopyasında hatalı/eksik çanta kaydı",
+          "steps": "Dünyayı yükle",
+          "expected_result": "Tüm dünya sıfırlanmaz; kayıt karantinaya alınır/diagnostic üretilir; kurtarılabilir veri korunur",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P03-09",
+          "name": "Bedrock UI/UX uygulanabilirliği",
+          "preconditions": "Bedrock stabil API hedefi, çanta örneği",
+          "steps": "Çantayı aç, taşı, kapat, yeniden aç; touch ve gamepad girişleri dene",
+          "expected_result": "Çanta içeriği güvenilir şekilde yönetilir; kabul edilen UX sözleşmesini karşılar; beta API gerekmez",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "P-04",
+      "name": "Tarif ve ganimet",
+      "feature_ids": [
+        "CRAFT-001",
+        "CRAFT-010",
+        "ITEM-001",
+        "ITEM-003"
+      ],
+      "objective": "Vanilla Crafting Table korunarak temel tarif ve deterministik test edilebilir loot üretimini doğrulamak.",
+      "entry_criteria": [
+        "Scope and manifest revision explicitly identified",
+        "Exact target runtime and dependencies available",
+        "Test world/fixture copied and backed up",
+        "Logs and artifact hash capture enabled"
+      ],
+      "exit_criteria": [
+        "All critical cases pass on Java",
+        "All critical cases pass on Bedrock",
+        "All major cases pass or approved limitation exists",
+        "No unexplained item/state mutation",
+        "Evidence records stored for both targets",
+        "Parity comparison reviewed"
+      ],
+      "cases": [
+        {
+          "test_id": "P04-01",
+          "name": "Vanilla Crafting Table korunumu",
+          "preconditions": "Temiz dünya ve vanilla tarifler",
+          "steps": "Vanilla tariflerini aç ve craft et",
+          "expected_result": "Vanilla Crafting Table ve tarifleri çalışmaya devam eder; mod bunları bozmaz",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P04-02",
+          "name": "Bir mod tarifi",
+          "preconditions": "Bir temel mod eşyası tarifi ve yeterli malzeme",
+          "steps": "Tarifi craft et",
+          "expected_result": "Doğru çıktı miktarı; doğru malzeme tüketimi; çift çıktı yok",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P04-03",
+          "name": "Eksik malzeme",
+          "preconditions": "Tarif için bir malzeme eksik",
+          "steps": "Craft girişimini yap",
+          "expected_result": "İşlem reddedilir; malzeme/çıktı değişmez",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P04-04",
+          "name": "Loot ağırlıkları",
+          "preconditions": "Sabit seed ve tanımlı loot tablosu",
+          "steps": "Aynı fixture'ı iki kez çalıştır",
+          "expected_result": "Aynı seed ve bağlamda aynı normalize sonuç; ağırlık toplamı geçerli",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P04-05",
+          "name": "Loot sınırları",
+          "preconditions": "Minimum/maksimum drop sayısı",
+          "steps": "Çoklu simülasyon ve sınır seed'leri",
+          "expected_result": "Drop sayısı sınırlar içinde; geçersiz item ID yok; negatif miktar yok",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P04-06",
+          "name": "Loot bir kez ödüllendirme",
+          "preconditions": "Bir container/POI loot ID",
+          "steps": "Aç, kaydet/yükle, tekrar aç",
+          "expected_result": "Loot yeniden verilemez; depleted state korunur",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P04-07",
+          "name": "İki hedef tarif/loot parity",
+          "preconditions": "Aynı tarif ve seed fixture'ı",
+          "steps": "Java ve Bedrock'ta ayrı ayrı çalıştır",
+          "expected_result": "Çıktı item ID/miktar ve loot sonucu ortak sözleşmeyle eşleşir",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "P-05",
+      "name": "Oyuncu durumu, POI keşfi ve kalıcılık",
+      "feature_ids": [
+        "PLY-001",
+        "PLY-002",
+        "PLY-003",
+        "WORLD-013",
+        "STRUCT-010",
+        "ENT-017",
+        "QA-013"
+      ],
+      "objective": "Oyuncu verisinin ve üç önemli noktanın keşif durumunun kaydedilip geri yüklenmesini doğrulamak.",
+      "entry_criteria": [
+        "Scope and manifest revision explicitly identified",
+        "Exact target runtime and dependencies available",
+        "Test world/fixture copied and backed up",
+        "Logs and artifact hash capture enabled"
+      ],
+      "exit_criteria": [
+        "All critical cases pass on Java",
+        "All critical cases pass on Bedrock",
+        "All major cases pass or approved limitation exists",
+        "No unexplained item/state mutation",
+        "Evidence records stored for both targets",
+        "Parity comparison reviewed"
+      ],
+      "cases": [
+        {
+          "test_id": "P05-01",
+          "name": "Oyuncu alanı değişimi",
+          "preconditions": "Stamina/attribute başlangıç değeri tanımlı",
+          "steps": "Bir stamina tüketimi ve toparlanma senaryosu çalıştır",
+          "expected_result": "Değerler sınırlandırılır; ortak state transition ile eşleşir",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P05-02",
+          "name": "POI ilk keşif",
+          "preconditions": "Market undiscovered",
+          "steps": "Keşif alanına gir",
+          "expected_result": "Market discovered olur; tek event ve tek ödül",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P05-03",
+          "name": "POI tekrar keşif",
+          "preconditions": "Market already discovered",
+          "steps": "Alan dışına çıkıp tekrar gir",
+          "expected_result": "İkinci ödül/event yok; durum değişmez",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P05-04",
+          "name": "Üç landmark kayıtları",
+          "preconditions": "Market, Hospital, Police Station kayıtları",
+          "steps": "Her birini keşfet; kaydet/yükle",
+          "expected_result": "Üç ID, konum ve discovery state korunur",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P05-05",
+          "name": "World restart",
+          "preconditions": "Oyuncu state ve POI state kayıtlı",
+          "steps": "Dünyayı kapat/aç",
+          "expected_result": "Kayıtlı alanlar korunur; varsayılanlara sessiz reset yok",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P05-06",
+          "name": "Şema migration",
+          "preconditions": "Önceki desteklenen schema fixture'ı",
+          "steps": "Yeni sürümle yükle",
+          "expected_result": "Deterministik migration; alan kaybı yok; migration version ilerler",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P05-07",
+          "name": "Bozuk veri",
+          "preconditions": "Bozuk oyuncu veya POI kaydı",
+          "steps": "Test kopyasında yükleme",
+          "expected_result": "Hata teşhisi; world load güvenli; diğer kayıtlar korunur",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "P-06",
+      "name": "HUD ve bağlamsal bildirim",
+      "feature_ids": [
+        "UI-001",
+        "UI-008",
+        "PLY-001",
+        "PLY-003"
+      ],
+      "objective": "Oyuncunun kritik durum bilgisini iki platformda da erişilebilir ve doğru görmesini doğrulamak.",
+      "entry_criteria": [
+        "Scope and manifest revision explicitly identified",
+        "Exact target runtime and dependencies available",
+        "Test world/fixture copied and backed up",
+        "Logs and artifact hash capture enabled"
+      ],
+      "exit_criteria": [
+        "All critical cases pass on Java",
+        "All critical cases pass on Bedrock",
+        "All major cases pass or approved limitation exists",
+        "No unexplained item/state mutation",
+        "Evidence records stored for both targets",
+        "Parity comparison reviewed"
+      ],
+      "cases": [
+        {
+          "test_id": "P06-01",
+          "name": "Temel HUD alanları",
+          "preconditions": "Can, stamina ve etkileşim bağlamı hazır",
+          "steps": "HUD'ı aç; değerleri değiştir",
+          "expected_result": "Gösterilen değerler authoritative state ile eşleşir; stale value sınırı belirlenir",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P06-02",
+          "name": "Bağlamsal etkileşim",
+          "preconditions": "Market/Hospital/Police Station etkileşim noktası",
+          "steps": "Yaklaş, uzaklaş, etkileşim tuşu/formu kullan",
+          "expected_result": "Yalnızca menzil içinde doğru prompt; menzil dışı prompt kapanır",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P06-03",
+          "name": "Bedrock touch/gamepad",
+          "preconditions": "Bedrock hedef cihaz girişi",
+          "steps": "HUD/form navigasyonunu touch ve gamepad ile dene",
+          "expected_result": "Kritik eylemler klavye/mouse gerektirmeden erişilebilir veya sınırlama açıkça belgeli",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P06-04",
+          "name": "HUD değer manipülasyonu",
+          "preconditions": "İstemci tarafında sahte değer/istek denemesi",
+          "steps": "Client state'i değiştirerek sunucuya istek gönder",
+          "expected_result": "Sunucu authoritative state'i korur; sahte can/stamina kabul edilmez",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P06-05",
+          "name": "Erişilebilirlik ve okunabilirlik",
+          "preconditions": "Farklı çözünürlük ve GUI scale",
+          "steps": "HUD'ı farklı ekranlarda kontrol et",
+          "expected_result": "Kritik metin kesilmez; kontrast/ölçek kabul edilen okunabilirlik eşiğini karşılar",
+          "severity": "minor",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "P-07",
+      "name": "Build, paketleme ve temiz kurulum",
+      "feature_ids": [
+        "BASE-001",
+        "BASE-002",
+        "BASE-004",
+        "BASE-008",
+        "BASE-009",
+        "BASE-011",
+        "SHIP-001",
+        "SHIP-002",
+        "SHIP-003",
+        "SHIP-004",
+        "SHIP-005",
+        "SHIP-006",
+        "SHIP-008",
+        "SHIP-010",
+        "SHIP-011",
+        "SHIP-012",
+        "QA-001",
+        "QA-002",
+        "QA-004",
+        "QA-008"
+      ],
+      "objective": "Her iki sürüm için doğru hedef bağımlılıklarıyla tekrar üretilebilir ve temiz kurulan çıktılar üretmek.",
+      "entry_criteria": [
+        "Scope and manifest revision explicitly identified",
+        "Exact target runtime and dependencies available",
+        "Test world/fixture copied and backed up",
+        "Logs and artifact hash capture enabled"
+      ],
+      "exit_criteria": [
+        "All critical cases pass on Java",
+        "All critical cases pass on Bedrock",
+        "All major cases pass or approved limitation exists",
+        "No unexplained item/state mutation",
+        "Evidence records stored for both targets",
+        "Parity comparison reviewed"
+      ],
+      "cases": [
+        {
+          "test_id": "P07-01",
+          "name": "Java temiz build",
+          "preconditions": "Temiz checkout; Java 26.3, seçilen JDK/Gradle/Fabric sürümleri",
+          "steps": "Build pipeline çalıştır",
+          "expected_result": "JAR üretildi; exit code 0; bağımlılık sürümleri kilitli; checksum oluşturuldu",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P07-02",
+          "name": "Bedrock paket doğrulama",
+          "preconditions": "BP/RP kaynakları ve sabit 2.11.0 stable API",
+          "steps": "JSON, manifest ve dependency validator çalıştır",
+          "expected_result": "Şema/UUID/dependency hatası yok; beta/experimental dependency yok",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P07-03",
+          "name": "Java temiz kurulum",
+          "preconditions": "Yeni test profili, yalnızca gerekli Fabric bağımlılıkları",
+          "steps": "JAR'ı kur; yeni dünya oluştur",
+          "expected_result": "Mod yüklenir; registry/asset crash yok; doğru sürüm raporlanır",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P07-04",
+          "name": "Bedrock temiz import",
+          "preconditions": "Yeni Bedrock test profili",
+          "steps": "mcaddon/mcworld içe aktar; BP/RP etkinleştir; dünya aç",
+          "expected_result": "Paketler hatasız içe aktarılır; entity/item/structure yüklenir; deneysel ayar istenmez",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P07-05",
+          "name": "Çıktı bütünlüğü",
+          "preconditions": "Build çıktıları ve manifest",
+          "steps": "SHA-256 hesapla; arşivi açıp dosya envanterini karşılaştır",
+          "expected_result": "Manifestteki hash ve dosya listesi birebir; eksik/ekstra bilinmeyen dosya yok",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P07-06",
+          "name": "Tekrar üretilebilir build",
+          "preconditions": "Aynı commit, aynı kilitli ortam",
+          "steps": "İki ayrı temiz runner'da build al",
+          "expected_result": "İçerik hash'i veya belgelenmiş nondeterministic alanlar dışında aynı çıktı; farklar açıklanır",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P07-07",
+          "name": "Yanlış sürüm/loader engeli",
+          "preconditions": "Uyumsuz sürüm profili",
+          "steps": "Yüklemeyi dene",
+          "expected_result": "Açık uyumluluk uyarısı; bozuk dünya oluşturma veya sessiz yükleme yok",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P07-08",
+          "name": "İndirme ve kurulum talimatı",
+          "preconditions": "Üretilmiş paketler",
+          "steps": "Temiz kullanıcı profiline yalnız talimatları ver",
+          "expected_result": "Bağımsız kurulumcu adımları tamamlar; eksik bağımlılık ve izinler belirtilir",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "P-08",
+      "name": "Üç işlevsel landmark ve harita",
+      "feature_ids": [
+        "WORLD-012",
+        "WORLD-013",
+        "STRUCT-001",
+        "STRUCT-003",
+        "STRUCT-008",
+        "STRUCT-010",
+        "UI-008"
+      ],
+      "objective": "Terk edilmiş kasabadaki Market, Hastane ve Polis Merkezi'nin yalnızca dekor değil, keşfedilebilir ve etkileşimli POI olduğunu doğrulamak.",
+      "entry_criteria": [
+        "Scope and manifest revision explicitly identified",
+        "Exact target runtime and dependencies available",
+        "Test world/fixture copied and backed up",
+        "Logs and artifact hash capture enabled"
+      ],
+      "exit_criteria": [
+        "All critical cases pass on Java",
+        "All critical cases pass on Bedrock",
+        "All major cases pass or approved limitation exists",
+        "No unexplained item/state mutation",
+        "Evidence records stored for both targets",
+        "Parity comparison reviewed"
+      ],
+      "cases": [
+        {
+          "test_id": "P08-01",
+          "name": "Harita spawn ve sınır",
+          "preconditions": "Hazırlanmış harita ve spawn koordinatı",
+          "steps": "Yeni dünya oluştur",
+          "expected_result": "Oyuncu güvenli başlangıç noktasında doğar; world border ve safe zone uygulanır",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P08-02",
+          "name": "Market işlevi",
+          "preconditions": "Market POI fixture",
+          "steps": "İçeri gir; loot/etkileşim noktalarını kullan",
+          "expected_result": "Market benzersiz ID ile keşfedilir; tanımlı loot/etkileşimleri çalışır",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P08-03",
+          "name": "Hastane işlevi",
+          "preconditions": "Hospital POI fixture",
+          "steps": "İçeri gir; medikal loot/etkileşimleri kullan",
+          "expected_result": "Hastane benzersiz ID ile keşfedilir; tanımlı medikal etkileşimleri çalışır",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P08-04",
+          "name": "Polis Merkezi işlevi",
+          "preconditions": "Police Station POI fixture",
+          "steps": "İçeri gir; güvenlik/loot etkileşimlerini kullan",
+          "expected_result": "Polis Merkezi benzersiz ID ile keşfedilir; tanımlı etkileşimleri çalışır",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P08-05",
+          "name": "POI kimlik/konum kararlılığı",
+          "preconditions": "Aynı map ID ve sürüm",
+          "steps": "Dünya reload ve paket güncellemesi yap",
+          "expected_result": "Landmark ID/koordinatları değişmez; keşif kayıtları doğru POI'ye bağlı kalır",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P08-06",
+          "name": "Yapı çakışması ve erişilebilirlik",
+          "preconditions": "Yapıların çevresi ve iç rotaları",
+          "steps": "Kapı, merdiven, koridor, loot noktaları dolaş",
+          "expected_result": "Kritik rota kapalı/ulaşılamaz değil; spawn noktası blok içinde değil",
+          "severity": "major",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P08-07",
+          "name": "Platform harita parity",
+          "preconditions": "Aynı harita tasarım girdisi",
+          "steps": "Java ve Bedrock dünyalarını ayrı üret",
+          "expected_result": "Üç POI'nin semantik konumu, isim/kimliği ve işlev listesi eşleşir; platform sunum farkları kaydedilir",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        },
+        {
+          "test_id": "P08-08",
+          "name": "Kaydet/yükle ve loot tükenmesi",
+          "preconditions": "POI keşfedilmiş ve loot alınmış",
+          "steps": "Dünyayı kapat/aç; tekrar loot dene",
+          "expected_result": "Discovery ve depleted state korunur; loot tekrar çoğalmaz",
+          "severity": "critical",
+          "targets": [
+            "java_26_3_fabric",
+            "bedrock_26_60_stable_api_2_11_0"
+          ],
+          "status": "not_run"
+        }
+      ]
+    }
+  ],
+  "parity_policy": {
+    "required_fields": [
+      "normalized_state_before",
+      "normalized_state_after",
+      "events",
+      "item_delta",
+      "health_delta",
+      "world_state_version",
+      "artifact_sha256"
+    ],
+    "exact_match": [
+      "canonical IDs",
+      "item counts",
+      "ammo counts",
+      "durability result",
+      "POI discovery state",
+      "loot award count",
+      "persistence schema version"
+    ],
+    "tunable_with_approved_profile": [
+      "native AI path timing",
+      "animation timing",
+      "presentation layout",
+      "sound attenuation implementation"
+    ],
+    "forbidden_unexplained_differences": [
+      "duplicate/missing items",
+      "extra damage",
+      "ammo duplication",
+      "repeated loot rewards",
+      "lost discovery state",
+      "save corruption"
+    ]
+  },
+  "severity_policy": {
+    "critical": "Blocks prototype gate; no release workaround without explicit scope revision and approval.",
+    "major": "Must pass or have a documented, user-approved limitation and regression test.",
+    "minor": "May be deferred to expanded first release only with an explicit issue and acceptance owner."
+  },
+  "evidence_record_template": {
+    "evidence_id": "",
+    "target_edition": "java_or_bedrock",
+    "minecraft_version": "",
+    "loader_or_api_version": "",
+    "artifact_revision": "",
+    "scenario_id": "",
+    "seed": 0,
+    "result": "not_run",
+    "log_reference": null,
+    "artifact_sha256": "",
+    "captured_at": "",
+    "tester": "",
+    "limitations": []
+  },
+  "implementation_boundary": "This is a test design only. It does not mean tests have run or implementation exists."
+}
