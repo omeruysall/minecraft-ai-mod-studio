@@ -107,3 +107,10 @@ A change after approval creates a new manifest revision and invalidates approval
 ## 10. Readable first-slice feature scope review
 
 The 84 candidate feature IDs are expanded by family and rationale in `docs/ZOMBIE_INVASION_FIRST_SLICE_FEATURE_SCOPE_REVIEW_V1.md`. This is a readable review aid only; every candidate remains `proposed_not_approved`. The user must approve or revise the exact list before production.
+
+
+## 11. Two-tier scope and dependency closure review
+
+`docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md` decomposes the 84 candidate IDs into Tier A (72) and Tier B (12), with acceptance gates for the minimum playable loop and expanded first release.
+
+The split is static and leaves the manifest at revision 1 with its existing digest, zero approvals, and zero test evidence. A dependency-closure audit found 25 proposed incoming edges from feature IDs outside the candidate set (including BASE-003/005/006/010, ITEM-002/011/013, PLY-008, WORLD-001, STRUCT-002, ENT-014, VEH-001/006). Each must be promoted into scope or covered by an explicitly bounded and tested sub-capability before approval. No code or runtime implementation is claimed.
