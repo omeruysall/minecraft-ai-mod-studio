@@ -512,3 +512,13 @@ All tests are design-only and remain unrun. Test evidence must be stored separat
 All 62 prototype cases now link directly to candidate feature IDs, requirement IDs, acceptance criteria, catalog test-case IDs and primary specification paths. The machine-readable test plan records zero missing case mappings and zero out-of-scope feature references.
 
 This completes the test-plan reference map, not runtime verification. Both target test suites remain unexecuted and parity evidence remains zero.
+
+
+
+## 39. Automated test execution and evidence pipeline
+
+Added `docs/ZOMBIE_INVASION_AUTOMATED_TEST_EXECUTION_AND_EVIDENCE_PIPELINE_SPEC_V1.md`.
+
+The next validation architecture is divided into shared test catalog/fixtures/orchestration/normalization/evidence layers and separate Java and Bedrock runners. The Java candidate pipeline includes pinned Fabric build, unit/integration/GameTest feasibility, clean JAR installation and save/reload. The Bedrock candidate pipeline includes JSON/manifest validation, TypeScript/stable API checks, clean BP/RP import and a still-unresolved licensed in-world automation harness.
+
+Per-attempt evidence must include fixture/seed, exact versions, source and artifact hashes, normalized initial/final state, logs and explicit result status. A target pass cannot imply a second-target pass. All automation is proposed only; implementation and test execution remain zero.
