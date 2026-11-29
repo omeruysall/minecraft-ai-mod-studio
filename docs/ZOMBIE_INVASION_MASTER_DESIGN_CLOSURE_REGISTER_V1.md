@@ -275,3 +275,8 @@ A passed static JSON validation, a successful package build, or a documentation 
 The 25 incoming dependency edges have now been individually reviewed in `docs/ZOMBIE_INVASION_EXTERNAL_DEPENDENCY_CLOSURE_REVIEW_V1.md` and `schemas/zombie-invasion-external-dependency-closure.v1.json`. Proposed dispositions: 4 Studio pipeline requirements, 12 bounded sub-capabilities, 3 split/bounded sub-capabilities and 6 conditional/non-applicable first-slice edges.
 
 This is not approval. DEC-002 remains open until the user approves/revises the exact scope and each edge is recorded in a revised scope map. Manifest revision 1 is unchanged and unapproved.
+
+
+## 5.1 DEC-021 — Semantic parity policy proposal
+
+A five-class policy has been drafted: exact authoritative, bounded numeric, temporal behavior, presentation-only and platform capability. It requires exact equality for canonical IDs, item/resource counts, combat outcomes, loot, POI state and persistence; timing/continuous tolerances must be explicitly fixture-defined; presentation can differ only without gameplay disadvantage. Missing evidence is blocked, not passed. See `docs/ZOMBIE_INVASION_CROSS_EDITION_SEMANTIC_PARITY_POLICY_V1.md` and `schemas/zombie-invasion-cross-edition-semantic-parity-policy.v1.json`. This is a proposal only; DEC-021 remains open pending explicit approval and no parity tests have run.
