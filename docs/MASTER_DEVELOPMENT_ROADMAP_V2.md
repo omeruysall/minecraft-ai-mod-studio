@@ -522,3 +522,11 @@ Added `docs/ZOMBIE_INVASION_AUTOMATED_TEST_EXECUTION_AND_EVIDENCE_PIPELINE_SPEC_
 The next validation architecture is divided into shared test catalog/fixtures/orchestration/normalization/evidence layers and separate Java and Bedrock runners. The Java candidate pipeline includes pinned Fabric build, unit/integration/GameTest feasibility, clean JAR installation and save/reload. The Bedrock candidate pipeline includes JSON/manifest validation, TypeScript/stable API checks, clean BP/RP import and a still-unresolved licensed in-world automation harness.
 
 Per-attempt evidence must include fixture/seed, exact versions, source and artifact hashes, normalized initial/final state, logs and explicit result status. A target pass cannot imply a second-target pass. All automation is proposed only; implementation and test execution remain zero.
+
+
+
+## 40. Machine-readable test evidence record
+
+Added `schemas/zombie-invasion-test-execution-evidence.v1.schema.json` for immutable per-attempt Java/Bedrock evidence. It records test identity, target/runtime, fixture/seed, assertions, normalized states, artifact hashes, failure details and retry linkage.
+
+JSON parsing succeeded; formal JSON Schema validation and real execution-record validation remain pending. No test runner or evidence service has been implemented.
