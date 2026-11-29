@@ -41,9 +41,13 @@
       "title": "25 incoming dependencies outside candidate scope",
       "status": "design_resolution_required",
       "gate": "scope_dependency_closure",
-      "required_action": "For each edge, promote the source feature or define a bounded sub-capability with explicit exclusions.",
-      "closure_evidence": "Every incoming edge has one approved disposition and a test proving no hidden dependency.",
-      "blocks": "Manifest approval"
+      "required_action": "Review all 25 proposed edge dispositions against the exact first-slice scope; then approve, revise or reject each edge and update the scope map. Recommendations are not approvals.",
+      "closure_evidence": "All 25 edges have an explicit user-approved disposition in a revised scope map; no unresolved external incoming edge remains.",
+      "blocks": "Manifest approval",
+      "related_artifacts": [
+        "docs/ZOMBIE_INVASION_EXTERNAL_DEPENDENCY_CLOSURE_REVIEW_V1.md",
+        "schemas/zombie-invasion-external-dependency-closure.v1.json"
+      ]
     },
     {
       "decision_id": "DEC-003",
