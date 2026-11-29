@@ -609,3 +609,13 @@ All 62 cases remain `not_run`; executed/passed/failed/blocked counts are zero. T
 ## 59. Prototype test case traceability closure
 
 The 62-case test plan now carries case-level links to feature IDs, requirement IDs, acceptance criteria IDs, existing catalog test-case IDs and primary specification paths. All case mappings remain within the 84 candidate IDs; no test was mapped to an out-of-scope feature. This is reference traceability only: target coverage remains not assessed and all runtime tests remain not run.
+
+
+
+## 60. Automated test execution and evidence pipeline architecture (2026-11-29)
+
+Created `docs/ZOMBIE_INVASION_AUTOMATED_TEST_EXECUTION_AND_EVIDENCE_PIPELINE_SPEC_V1.md`.
+
+The proposed architecture separates the shared test catalog/fixtures/orchestrator/normalizer/evidence model from the Java and Bedrock execution runners. Java stages cover schema/static checks, unit tests, pinned Fabric compilation, integration/GameTest feasibility, clean JAR installation and save/reload. Bedrock stages cover pack JSON/manifests, TypeScript and stable API allowlist checks, unit tests, clean BP/RP import, in-world harness and save/reopen. The exact Bedrock in-world automation environment remains unresolved.
+
+The design requires immutable per-attempt evidence, artifact hashes, exact toolchain versions, deterministic fixtures, explicit blocked/failed states and semantic parity only after both target results exist. All runners and workflows remain unimplemented; no test execution or parity evidence is claimed.
