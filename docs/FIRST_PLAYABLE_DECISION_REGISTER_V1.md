@@ -619,3 +619,11 @@ Created `docs/ZOMBIE_INVASION_AUTOMATED_TEST_EXECUTION_AND_EVIDENCE_PIPELINE_SPE
 The proposed architecture separates the shared test catalog/fixtures/orchestrator/normalizer/evidence model from the Java and Bedrock execution runners. Java stages cover schema/static checks, unit tests, pinned Fabric compilation, integration/GameTest feasibility, clean JAR installation and save/reload. Bedrock stages cover pack JSON/manifests, TypeScript and stable API allowlist checks, unit tests, clean BP/RP import, in-world harness and save/reopen. The exact Bedrock in-world automation environment remains unresolved.
 
 The design requires immutable per-attempt evidence, artifact hashes, exact toolchain versions, deterministic fixtures, explicit blocked/failed states and semantic parity only after both target results exist. All runners and workflows remain unimplemented; no test execution or parity evidence is claimed.
+
+
+
+## 61. Machine-readable test execution evidence schema
+
+Created `schemas/zombie-invasion-test-execution-evidence.v1.schema.json` and linked it from the automation pipeline specification. It defines one target-specific test attempt with run/case identity, fixture and seed, runtime versions, assertion outcomes, normalized state, artifact SHA-256 values, failure category, retry linkage and evidence-integrity flags.
+
+The file parses as JSON. A formal JSON Schema validator has not been run, and no real test evidence record has been produced. This schema is a draft, not proof of execution.
