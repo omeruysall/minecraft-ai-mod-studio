@@ -287,3 +287,12 @@ This document is architecture only. No runner, CI workflow, fixture engine, evid
 The proposed per-attempt evidence schema is `schemas/zombie-invasion-test-execution-evidence.v1.schema.json`, linked from the automated test pipeline specification. It must undergo formal JSON Schema validation and sample-record contract tests before runner implementation. JSON parsing alone is insufficient.
 
 No actual execution evidence exists. The schema does not open the code-entry gate.
+
+
+## 22. Feature-level Java/Bedrock decision gate
+
+The feature-by-feature technical disposition is recorded in `docs/ZOMBIE_INVASION_FEATURE_LEVEL_JAVA_BEDROCK_COMPATIBILITY_DECISIONS_V1.md` and `schemas/zombie-invasion-feature-platform-decisions.v1.json`.
+
+All 84 source candidate IDs are classified per target. The register currently reports Java: 67 supported candidates, 5 blocked/unverified, 12 Tier B deferred; Bedrock: 55 supported candidates, 4 alternative-required, 13 blocked/unverified, 12 Tier B deferred. The label `supported_candidate` means only that a documented mechanism appears plausible; it is not verified support. All evidence states remain `not_proven`, and parity-verified count remains zero.
+
+Before code entry, the P-01 through P-08 prototypes must resolve the critical blocked/alternative-required entries, especially Bedrock backpack storage, firearm input/hit behavior, UI fallback and persistence. Feature catalog target coverage remains unchanged at `not_assessed`. The manifest remains unapproved. This register does not open the code-entry gate.
