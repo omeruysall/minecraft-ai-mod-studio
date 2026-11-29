@@ -664,3 +664,10 @@ A minimal isolated toolchain proof is required before production code entry. No 
 Created `docs/ZOMBIE_INVASION_MASTER_DESIGN_CLOSURE_REGISTER_V1.md` and `schemas/zombie-invasion-design-closure-register.v1.json`. The register consolidates 23 open decisions: 12 require explicit user decisions, 7 require target/toolchain/runtime proof, and 4 require design resolution. It includes exact closure evidence and the gates each decision blocks.
 
 The register does not close or approve any decision. Manifest revision 1 remains `not_approved`; the 84 candidate IDs and 72/12 tier split remain proposals. Production code remains unauthorized. The register's recommended order is scope/dependency closure, critical cross-edition proofs, minimum gameplay fixture values, contract freeze, then manifest approval.
+
+
+## 68. External dependency closure review
+
+Added `docs/ZOMBIE_INVASION_EXTERNAL_DEPENDENCY_CLOSURE_REVIEW_V1.md` and `schemas/zombie-invasion-external-dependency-closure.v1.json`. All 25 incoming edges now have a reasoned proposed disposition: 4 Studio QA pipeline requirements, 12 bounded sub-capabilities, 3 split/bounded capabilities and 6 conditional/non-applicable edges.
+
+Key boundaries: single-player runtime only; Studio QA remains in the Studio rather than the mod; materials are limited to first-slice recipes/loot; the authored town does not imply a procedural city engine; vehicle/NPC dependencies remain conditional. None of these proposals are approved. The canonical scope map and manifest are unchanged.
