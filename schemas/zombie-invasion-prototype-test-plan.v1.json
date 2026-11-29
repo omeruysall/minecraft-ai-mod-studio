@@ -33,6 +33,7 @@
       "cases_total": 62,
       "cases_mapped": 62,
       "missing_case_mappings": 0,
+      "out_of_scope_feature_ids": 0,
       "all_cases_have_feature_requirement_acceptance_links": true
     }
   },
@@ -1023,28 +1024,21 @@
           "status": "not_run",
           "traceability": {
             "feature_ids": [
-              "ITEM-007",
-              "COM-011"
+              "ITEM-007"
             ],
             "requirement_ids": [
-              "REQ-ITEM-007",
-              "REQ-COM-011"
+              "REQ-ITEM-007"
             ],
             "acceptance_criteria_ids": [
               "AC-ITEM-007-01",
-              "AC-ITEM-007-02",
-              "AC-COM-011-01",
-              "AC-COM-011-02"
+              "AC-ITEM-007-02"
             ],
             "source_catalog_test_case_ids": [
               "TC-ITEM-007-01",
-              "TC-ITEM-007-02",
-              "TC-COM-011-01",
-              "TC-COM-011-02"
+              "TC-ITEM-007-02"
             ],
             "primary_specifications": [
-              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
-              "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md"
             ]
           }
         },
