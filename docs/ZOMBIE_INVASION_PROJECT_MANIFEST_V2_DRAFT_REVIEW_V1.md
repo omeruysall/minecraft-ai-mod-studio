@@ -119,3 +119,10 @@ The split is static and leaves the manifest at revision 1 with its existing dige
 ## 12. Machine-readable two-tier scope map
 
 The scope map `schemas/zombie-invasion-first-slice-scope-map.v1.json` provides a machine-readable mapping of all 84 candidate feature IDs to Tier A/Tier B and records the 25 proposed external dependency edges plus 13 proposed source-feature dispositions. It references manifest revision 1 and its existing digest; it does not modify or approve that manifest.
+
+
+## 13. Master design closure register
+
+The consolidated register is `docs/ZOMBIE_INVASION_MASTER_DESIGN_CLOSURE_REGISTER_V1.md` with machine-readable data in `schemas/zombie-invasion-design-closure-register.v1.json`. It lists 23 open decisions: 12 user decisions, 7 technical proof obligations and 4 design-resolution items. It explicitly includes the 25 external dependency edges identified by the two-tier scope review.
+
+Manifest revision 1 and its digest are unchanged and remain unapproved. The register is not a new approval record. Revision 2 may be prepared only after the applicable scope, dependency and platform decisions are closed and then must be explicitly approved by the user.
