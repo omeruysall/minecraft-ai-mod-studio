@@ -569,3 +569,16 @@ This is analysis only: 25/25 edges have a proposed treatment, but 0 dispositions
 Created `schemas/zombie-invasion-first-slice-scope-map.v1.json` as a separate, machine-readable review artifact. It records all 84 candidate IDs, the 72/12 Tier A/Tier B partition, all 25 incoming dependency edges from 13 external feature IDs, and proposed dispositions for those external prerequisites.
 
 It references manifest revision 1 and its current digest without changing the manifest or global feature matrix. All dispositions remain `proposed_not_approved`; there are zero approvals and zero target evidence records.
+
+
+## 56. Java/Bedrock technical feasibility assessment (2026-11-29)
+
+Created `docs/ZOMBIE_INVASION_JAVA_BEDROCK_TECHNICAL_FEASIBILITY_MATRIX_V1.md` and companion `schemas/zombie-invasion-java-bedrock-feasibility.v1.json`.
+
+The assessment maps all 84 candidate IDs (72 Tier A, 12 Tier B) to both target adapters:
+- Java Edition 26.3 + Fabric.
+- Bedrock Edition 26.60 + stable `@minecraft/server` 2.11.0, experimental APIs disabled.
+
+Architecture rule: shared engine-agnostic gameplay contracts and state machines; separate Java and Bedrock implementations; parity measured by scenario outcomes, not shared source or pixel-identical UI.
+
+High-risk prototype gates: Bedrock backpack storage/UI, firearm aiming/recoil and hit behavior, custom HUD/map presentation, entity AI tuning, persistence/migration and clean package import. The assessment contains 8 proposed prototype gates; none has been run. The manifest remains unapproved, and no feature implementation or target evidence is claimed.
