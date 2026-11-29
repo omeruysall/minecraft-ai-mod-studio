@@ -210,3 +210,10 @@ This is a proposed partition, not a scope approval. Food/thirst and day/night re
 ## 7. Machine-readable tier map
 
 The exact 84-ID partition and dependency closure recommendations are encoded in `schemas/zombie-invasion-first-slice-scope-map.v1.json`. The readable two-tier acceptance and gate specification remains `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md`. Both remain proposals pending user approval.
+
+
+## 8. Target-specific technical feasibility
+
+All 84 proposed candidate IDs now have Java and Bedrock adapter strategies in `schemas/zombie-invasion-java-bedrock-feasibility.v1.json`, with rationale and risk detail in `docs/ZOMBIE_INVASION_JAVA_BEDROCK_TECHNICAL_FEASIBILITY_MATRIX_V1.md`.
+
+This assessment does not alter the 84-ID candidate set, Tier A/Tier B assignment, or manifest approval state. The most consequential unresolved areas are Bedrock backpack storage/UI, firearm input/recoil, HUD and POI presentation, persistence migration, and exact target package compatibility. All remain prototype gates.
