@@ -574,3 +574,8 @@ Roadmap order: close exact scope and the 25 incoming dependency edges; prove sta
 The 25 incoming dependency edges are individually analyzed in `docs/ZOMBIE_INVASION_EXTERNAL_DEPENDENCY_CLOSURE_REVIEW_V1.md` and `schemas/zombie-invasion-external-dependency-closure.v1.json`: 4 Studio pipeline requirements, 12 bounded sub-capabilities, 3 split/bounded capabilities and 6 conditional/non-applicable edges.
 
 The proposal deliberately keeps Studio dependency/QA checks outside the generated game mod, bounds world and structure support to the authored town, and prevents vehicle/NPC/skill systems from entering Tier A implicitly. All edge dispositions remain proposed pending explicit approval.
+
+
+## 14. Feature-level scope recommendation input
+
+Phase 0 now has a complete recommendation pass over all 84 existing first-slice candidate IDs: `docs/ZOMBIE_INVASION_FIRST_SLICE_FEATURE_BY_FEATURE_SCOPE_RECOMMENDATION_V1.md` and `schemas/zombie-invasion-first-slice-feature-scope-recommendation.v1.json`. The proposal retains 72 Tier A candidates and defers 12 Tier B candidates, with explicit links to 25 proposed external dependency edges and 62 unexecuted prototype cases. This is a decision input only; it does not approve scope, modify manifest revision 1, prove platform feasibility, or authorize production coding. DEC-001 and DEC-002 remain open until the user approves the exact IDs and dependency dispositions and technical blockers have evidence.
