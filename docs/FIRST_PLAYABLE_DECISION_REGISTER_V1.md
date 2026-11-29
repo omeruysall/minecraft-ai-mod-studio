@@ -636,3 +636,10 @@ Created `docs/ZOMBIE_INVASION_FEATURE_LEVEL_JAVA_BEDROCK_COMPATIBILITY_DECISIONS
 The register classifies all 84 candidate feature IDs individually against Java 26.3 + Fabric and Bedrock 26.60 + stable Script API 2.11.0. Current design counts: Java 67 supported candidates, 5 blocked/unverified, 12 Tier B deferred; Bedrock 55 supported candidates, 4 requiring a platform-native alternative, 13 blocked/unverified, 12 Tier B deferred. These are design dispositions, not runtime support claims. Every feature remains `not_proven`; zero features have verified parity.
 
 Highest-risk gates include Bedrock backpack/container storage, Bedrock combat input/aim/recoil, custom UI parity, specialist crafting interfaces, persistence and runtime automation. Tier A/Tier B assignments remain proposed and unapproved. The feature catalog's broad target coverage remains `not_assessed`; this register does not silently upgrade catalog status or approve the manifest. No source implementation or runtime test was performed.
+
+
+## 63. Deterministic prototype fixture catalog
+
+Created `docs/ZOMBIE_INVASION_PROTOTYPE_FIXTURE_CATALOG_V1.md` and `schemas/zombie-invasion-prototype-fixtures.v1.json`. The catalog links all 62 existing cases to eight isolated gate fixture profiles, per-case stable fixture IDs and deterministic harness seeds. Nominal target executions are 124 (each case independently on Java and Bedrock).
+
+The fixture catalog preserves unresolved values rather than inventing gameplay balance: zombie tuning, weapon values, backpack capacity, recipe/loot definitions, POI coordinates, HUD thresholds and exact toolchain/runtime remain open. Existing concrete test baselines (including P02-02 ammunition and P03-02 item conservation) are retained. All cases remain `not_run`; no fixture world or runtime evidence was generated.
