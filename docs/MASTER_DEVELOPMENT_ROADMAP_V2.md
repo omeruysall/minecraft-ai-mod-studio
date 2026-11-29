@@ -455,3 +455,12 @@ The draft has 18 project requirements, 9 proposed components, 8 unresolved compo
 ## 31. First-slice feature scope review
 
 The 84 candidate feature IDs are expanded by family and rationale in `docs/ZOMBIE_INVASION_FIRST_SLICE_FEATURE_SCOPE_REVIEW_V1.md`. This is a readable review aid only; every candidate remains `proposed_not_approved`. The user must approve or revise the exact list before production.
+
+
+## 32. Two-tier first-slice scope and dependency closure (2026-11-29)
+
+The proposed 84-ID scope is sequenced as Tier A (72 IDs; minimum playable vertical slice) and Tier B (12 IDs; expanded first release). Full hunger/thirst and day/night modules, specialist workstations, expanded balance, settings/localization, performance/security hardening, and release notes are in Tier B as a proposal.
+
+Specification: `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md`.
+
+The dependency audit finds 25 proposed incoming edges from feature IDs outside the candidate set. Scope approval remains blocked until each prerequisite is promoted or covered by an explicit, bounded, tested sub-capability. The manifest remains unapproved; no implementation is authorized by this roadmap update.
