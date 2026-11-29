@@ -464,3 +464,10 @@ The proposed 84-ID scope is sequenced as Tier A (72 IDs; minimum playable vertic
 Specification: `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md`.
 
 The dependency audit finds 25 proposed incoming edges from feature IDs outside the candidate set. Scope approval remains blocked until each prerequisite is promoted or covered by an explicit, bounded, tested sub-capability. The manifest remains unapproved; no implementation is authorized by this roadmap update.
+
+
+## 33. External dependency closure proposal (2026-11-29)
+
+The two-tier scope document now includes a proposed treatment for all 25 incoming dependency edges from outside the 84-ID candidate set. It recommends bounded sub-capabilities for single-player integrated runtime, pinned dependencies, baseline materials, one Overworld, one authored town, and limited workstation interfaces; it marks skill trees, NPC dialogue/reputation, and vehicle systems non-applicable unless the scope changes.
+
+These are not approvals. The closure status is analyzed but not closed: no manifest overrides, user approvals, or Java/Bedrock test evidence exist. Scope freeze remains blocked until each disposition is approved and recorded or its source feature ID is promoted.
