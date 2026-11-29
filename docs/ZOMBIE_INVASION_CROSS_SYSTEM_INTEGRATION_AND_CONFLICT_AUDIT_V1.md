@@ -356,3 +356,18 @@ Integration invariants:
 - platform parity is established by shared scenario fixtures and separate target evidence.
 
 The schema is a draft and has not undergone formal validator execution. It does not change manifest approval or feature implementation status.
+
+
+## 29. Test case coverage and integration risks
+
+The test plan adds 62 explicit cases across eight gates. It strengthens the integration rules around:
+- zombie spawn caps, AI/navigation and chunk persistence;
+- atomic firearm reload, idempotent shot requests, hit validation and noise events;
+- backpack capacity, nested-container rejection, concurrent transfers, death/drop and save recovery;
+- vanilla Crafting Table preservation, recipe ingredient accounting and one-time loot rewards;
+- stable POI discovery and world migration;
+- HUD state authority and Bedrock input support;
+- target-specific reproducible builds, clean imports and package hashes;
+- functional Market, Hospital and Police Station landmarks.
+
+No cases have been executed. A failed critical test blocks the gate; a documented limitation is not silently treated as parity.
