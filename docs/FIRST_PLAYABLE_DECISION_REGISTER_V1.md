@@ -643,3 +643,10 @@ Highest-risk gates include Bedrock backpack/container storage, Bedrock combat in
 Created `docs/ZOMBIE_INVASION_PROTOTYPE_FIXTURE_CATALOG_V1.md` and `schemas/zombie-invasion-prototype-fixtures.v1.json`. The catalog links all 62 existing cases to eight isolated gate fixture profiles, per-case stable fixture IDs and deterministic harness seeds. Nominal target executions are 124 (each case independently on Java and Bedrock).
 
 The fixture catalog preserves unresolved values rather than inventing gameplay balance: zombie tuning, weapon values, backpack capacity, recipe/loot definitions, POI coordinates, HUD thresholds and exact toolchain/runtime remain open. Existing concrete test baselines (including P02-02 ammunition and P03-02 item conservation) are retained. All cases remain `not_run`; no fixture world or runtime evidence was generated.
+
+
+## 64. Bedrock 26.60 stable API constraint audit
+
+Added `docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md` and feature-level `bedrock.platform_constraints` metadata in the decision register. The review excludes beta `playerItemAttackEntity` and `BlockRecipeProcessingComponent`, experimental entity storage, experimental container-title support and experimental collision-box syntax. It requires strict 26.60 entity/AI JSON validation before pack import.
+
+The resulting blockers are explicit: Bedrock backpack storage and combat input/hit validation need stable-API prototypes; UI must use a supported native alternative rather than assume arbitrary Java-like HUD/container behavior. Stable WorldClock APIs are a possible future candidate, not an approval of Tier B day/night. No runtime test or pack import was performed.
