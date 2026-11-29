@@ -567,3 +567,10 @@ The roadmap therefore requires an isolated minimal toolchain proof comparing sta
 Added the consolidated closure register at `docs/ZOMBIE_INVASION_MASTER_DESIGN_CLOSURE_REGISTER_V1.md` with machine-readable companion `schemas/zombie-invasion-design-closure-register.v1.json`. It contains 23 open decisions (12 user decisions, 7 technical proof obligations, 4 design resolutions), each with required action, closure evidence and blocking gate.
 
 Roadmap order: close exact scope and the 25 incoming dependency edges; prove stable Bedrock backpack/combat/UI and reproducible Java/Bedrock toolchains/runners; lock only the minimum P-01–P-08 fixture values; freeze persistence/schema/parity contracts; then approve the exact manifest digest. No decision is closed, no manifest is approved and production code remains unauthorized.
+
+
+## 46. External dependency closure work product
+
+The 25 incoming dependency edges are individually analyzed in `docs/ZOMBIE_INVASION_EXTERNAL_DEPENDENCY_CLOSURE_REVIEW_V1.md` and `schemas/zombie-invasion-external-dependency-closure.v1.json`: 4 Studio pipeline requirements, 12 bounded sub-capabilities, 3 split/bounded capabilities and 6 conditional/non-applicable edges.
+
+The proposal deliberately keeps Studio dependency/QA checks outside the generated game mod, bounds world and structure support to the authored town, and prevents vehicle/NPC/skill systems from entering Tier A implicitly. All edge dispositions remain proposed pending explicit approval.
