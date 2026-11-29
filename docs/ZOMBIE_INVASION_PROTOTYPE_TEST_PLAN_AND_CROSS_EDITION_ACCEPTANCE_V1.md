@@ -550,3 +550,8 @@ The machine-readable test plan now maps each of the 62 prototype cases to:
 - primary specification paths.
 
 All 62 cases have mappings, and the mapped feature IDs remain inside the 84-ID candidate set. This closes the **case-to-feature/requirement/acceptance reference mapping** for this test-plan revision. It does not mean the catalog's target-specific acceptance criteria have been executed or that Java/Bedrock coverage status has changed.
+
+
+## 11. Semantic parity policy
+
+The detailed comparison classes, exact authoritative invariants, event normalization, determinism, evidence requirements and fail-closed rules are defined in `docs/ZOMBIE_INVASION_CROSS_EDITION_SEMANTIC_PARITY_POLICY_V1.md` with machine-readable companion `schemas/zombie-invasion-cross-edition-semantic-parity-policy.v1.json`. The policy is proposed and not approved; DEC-021 remains open. No tolerance is implicit and no test result is inferred.
