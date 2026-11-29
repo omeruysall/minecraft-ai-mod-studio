@@ -396,3 +396,12 @@ Integration constraints:
 - parity requires valid evidence from both targets using equivalent scenario intent.
 
 No runner or workflow exists yet. This update creates no runtime evidence and does not approve the manifest.
+
+
+## 32. Feature-level platform disposition audit
+
+The 84 candidate feature IDs now have a per-feature Java/Bedrock decision register: `docs/ZOMBIE_INVASION_FEATURE_LEVEL_JAVA_BEDROCK_COMPATIBILITY_DECISIONS_V1.md` and `schemas/zombie-invasion-feature-platform-decisions.v1.json`.
+
+Disposition counts are design-only: Java 67 supported candidates, 5 blocked/unverified and 12 Tier B deferred; Bedrock 55 supported candidates, 4 requiring platform-native alternatives, 13 blocked/unverified and 12 Tier B deferred. No record is runtime-proven and no parity feature is verified. The highest cross-system risks remain backpack inventory conservation, combat input and hit validation, custom UI assumptions, persistence and Bedrock automation.
+
+Audit rule: do not convert `supported_candidate` into a supported/implemented claim without target-specific evidence. Any fallback that changes authoritative gameplay semantics requires a design revision and approval. The 232-feature catalog-wide platform assessment remains `not_assessed`; this register is supplemental. No source changes or tests were made, and the implementation gate remains closed.
