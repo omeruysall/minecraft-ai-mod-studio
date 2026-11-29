@@ -28,7 +28,13 @@
     "tests_executed": 0,
     "passed": 0,
     "failed": 0,
-    "blocked": 0
+    "blocked": 0,
+    "case_level_traceability": {
+      "cases_total": 62,
+      "cases_mapped": 62,
+      "missing_case_mappings": 0,
+      "all_cases_have_feature_requirement_acceptance_links": true
+    }
   },
   "global_rules": [
     "Her test Java ve Bedrock üzerinde ayrı çalıştırılır; bir platformun geçmesi diğerinin yerine geçmez.",
@@ -81,7 +87,32 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ENT-001",
+              "ENT-003"
+            ],
+            "requirement_ids": [
+              "REQ-ENT-001",
+              "REQ-ENT-003"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ENT-001-01",
+              "AC-ENT-001-02",
+              "AC-ENT-003-01",
+              "AC-ENT-003-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ENT-001-01",
+              "TC-ENT-001-02",
+              "TC-ENT-003-01",
+              "TC-ENT-003-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P01-02",
@@ -94,7 +125,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ENT-016"
+            ],
+            "requirement_ids": [
+              "REQ-ENT-016"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ENT-016-01",
+              "AC-ENT-016-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ENT-016-01",
+              "TC-ENT-016-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P01-03",
@@ -107,7 +157,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ENT-016"
+            ],
+            "requirement_ids": [
+              "REQ-ENT-016"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ENT-016-01",
+              "AC-ENT-016-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ENT-016-01",
+              "TC-ENT-016-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P01-04",
@@ -120,7 +189,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ENT-007"
+            ],
+            "requirement_ids": [
+              "REQ-ENT-007"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ENT-007-01",
+              "AC-ENT-007-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ENT-007-01",
+              "TC-ENT-007-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P01-05",
@@ -133,7 +221,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ENT-008"
+            ],
+            "requirement_ids": [
+              "REQ-ENT-008"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ENT-008-01",
+              "AC-ENT-008-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ENT-008-01",
+              "TC-ENT-008-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P01-06",
@@ -146,7 +253,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ENT-006"
+            ],
+            "requirement_ids": [
+              "REQ-ENT-006"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ENT-006-01",
+              "AC-ENT-006-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ENT-006-01",
+              "TC-ENT-006-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P01-07",
@@ -159,7 +285,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ENT-012"
+            ],
+            "requirement_ids": [
+              "REQ-ENT-012"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ENT-012-01",
+              "AC-ENT-012-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ENT-012-01",
+              "TC-ENT-012-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P01-08",
@@ -172,7 +317,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ENT-017"
+            ],
+            "requirement_ids": [
+              "REQ-ENT-017"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ENT-017-01",
+              "AC-ENT-017-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ENT-017-01",
+              "TC-ENT-017-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+            ]
+          }
         }
       ]
     },
@@ -216,7 +380,32 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "COM-001",
+              "COM-002"
+            ],
+            "requirement_ids": [
+              "REQ-COM-001",
+              "REQ-COM-002"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-COM-001-01",
+              "AC-COM-001-02",
+              "AC-COM-002-01",
+              "AC-COM-002-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-COM-001-01",
+              "TC-COM-001-02",
+              "TC-COM-002-01",
+              "TC-COM-002-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P02-02",
@@ -229,7 +418,39 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ITEM-005",
+              "COM-003",
+              "COM-004"
+            ],
+            "requirement_ids": [
+              "REQ-ITEM-005",
+              "REQ-COM-003",
+              "REQ-COM-004"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ITEM-005-01",
+              "AC-ITEM-005-02",
+              "AC-COM-003-01",
+              "AC-COM-003-02",
+              "AC-COM-004-01",
+              "AC-COM-004-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ITEM-005-01",
+              "TC-ITEM-005-02",
+              "TC-COM-003-01",
+              "TC-COM-003-02",
+              "TC-COM-004-01",
+              "TC-COM-004-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+              "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P02-03",
@@ -242,7 +463,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ITEM-005",
+              "COM-004"
+            ],
+            "requirement_ids": [
+              "REQ-ITEM-005",
+              "REQ-COM-004"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ITEM-005-01",
+              "AC-ITEM-005-02",
+              "AC-COM-004-01",
+              "AC-COM-004-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ITEM-005-01",
+              "TC-ITEM-005-02",
+              "TC-COM-004-01",
+              "TC-COM-004-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+              "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P02-04",
@@ -255,7 +502,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "COM-004"
+            ],
+            "requirement_ids": [
+              "REQ-COM-004"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-COM-004-01",
+              "AC-COM-004-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-COM-004-01",
+              "TC-COM-004-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P02-05",
@@ -268,7 +534,32 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "COM-001",
+              "COM-004"
+            ],
+            "requirement_ids": [
+              "REQ-COM-001",
+              "REQ-COM-004"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-COM-001-01",
+              "AC-COM-001-02",
+              "AC-COM-004-01",
+              "AC-COM-004-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-COM-001-01",
+              "TC-COM-001-02",
+              "TC-COM-004-01",
+              "TC-COM-004-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P02-06",
@@ -281,7 +572,32 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "COM-001",
+              "COM-003"
+            ],
+            "requirement_ids": [
+              "REQ-COM-001",
+              "REQ-COM-003"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-COM-001-01",
+              "AC-COM-001-02",
+              "AC-COM-003-01",
+              "AC-COM-003-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-COM-001-01",
+              "TC-COM-001-02",
+              "TC-COM-003-01",
+              "TC-COM-003-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P02-07",
@@ -294,7 +610,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ENT-008",
+              "COM-010"
+            ],
+            "requirement_ids": [
+              "REQ-ENT-008",
+              "REQ-COM-010"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ENT-008-01",
+              "AC-ENT-008-02",
+              "AC-COM-010-01",
+              "AC-COM-010-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ENT-008-01",
+              "TC-ENT-008-02",
+              "TC-COM-010-01",
+              "TC-COM-010-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+              "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P02-08",
@@ -307,7 +649,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ITEM-009"
+            ],
+            "requirement_ids": [
+              "REQ-ITEM-009"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ITEM-009-01",
+              "AC-ITEM-009-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ITEM-009-01",
+              "TC-ITEM-009-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P02-09",
@@ -320,7 +681,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "COM-001"
+            ],
+            "requirement_ids": [
+              "REQ-COM-001"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-COM-001-01",
+              "AC-COM-001-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-COM-001-01",
+              "TC-COM-001-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P02-10",
@@ -333,7 +713,32 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "COM-002",
+              "COM-004"
+            ],
+            "requirement_ids": [
+              "REQ-COM-002",
+              "REQ-COM-004"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-COM-002-01",
+              "AC-COM-002-02",
+              "AC-COM-004-01",
+              "AC-COM-004-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-COM-002-01",
+              "TC-COM-002-02",
+              "TC-COM-004-01",
+              "TC-COM-004-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+            ]
+          }
         }
       ]
     },
@@ -375,7 +780,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ITEM-007",
+              "UI-003"
+            ],
+            "requirement_ids": [
+              "REQ-ITEM-007",
+              "REQ-UI-003"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ITEM-007-01",
+              "AC-ITEM-007-02",
+              "AC-UI-003-01",
+              "AC-UI-003-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ITEM-007-01",
+              "TC-ITEM-007-02",
+              "TC-UI-003-01",
+              "TC-UI-003-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+              "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md"
+            ]
+          }
         },
         {
           "test_id": "P03-02",
@@ -388,7 +819,39 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ITEM-001",
+              "ITEM-007",
+              "UI-003"
+            ],
+            "requirement_ids": [
+              "REQ-ITEM-001",
+              "REQ-ITEM-007",
+              "REQ-UI-003"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ITEM-001-01",
+              "AC-ITEM-001-02",
+              "AC-ITEM-007-01",
+              "AC-ITEM-007-02",
+              "AC-UI-003-01",
+              "AC-UI-003-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ITEM-001-01",
+              "TC-ITEM-001-02",
+              "TC-ITEM-007-01",
+              "TC-ITEM-007-02",
+              "TC-UI-003-01",
+              "TC-UI-003-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+              "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md"
+            ]
+          }
         },
         {
           "test_id": "P03-03",
@@ -401,7 +864,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ITEM-007",
+              "UI-003"
+            ],
+            "requirement_ids": [
+              "REQ-ITEM-007",
+              "REQ-UI-003"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ITEM-007-01",
+              "AC-ITEM-007-02",
+              "AC-UI-003-01",
+              "AC-UI-003-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ITEM-007-01",
+              "TC-ITEM-007-02",
+              "TC-UI-003-01",
+              "TC-UI-003-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+              "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md"
+            ]
+          }
         },
         {
           "test_id": "P03-04",
@@ -414,7 +903,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ITEM-007"
+            ],
+            "requirement_ids": [
+              "REQ-ITEM-007"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ITEM-007-01",
+              "AC-ITEM-007-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ITEM-007-01",
+              "TC-ITEM-007-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P03-05",
@@ -427,7 +935,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ITEM-007",
+              "ENT-017"
+            ],
+            "requirement_ids": [
+              "REQ-ITEM-007",
+              "REQ-ENT-017"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ITEM-007-01",
+              "AC-ITEM-007-02",
+              "AC-ENT-017-01",
+              "AC-ENT-017-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ITEM-007-01",
+              "TC-ITEM-007-02",
+              "TC-ENT-017-01",
+              "TC-ENT-017-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+              "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P03-06",
@@ -440,7 +974,40 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ITEM-007",
+              "ENT-017",
+              "QA-013"
+            ],
+            "requirement_ids": [
+              "REQ-ITEM-007",
+              "REQ-ENT-017",
+              "REQ-QA-013"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ITEM-007-01",
+              "AC-ITEM-007-02",
+              "AC-ENT-017-01",
+              "AC-ENT-017-02",
+              "AC-QA-013-01",
+              "AC-QA-013-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ITEM-007-01",
+              "TC-ITEM-007-02",
+              "TC-ENT-017-01",
+              "TC-ENT-017-02",
+              "TC-QA-013-01",
+              "TC-QA-013-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+              "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+              "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P03-07",
@@ -453,7 +1020,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ITEM-007",
+              "COM-011"
+            ],
+            "requirement_ids": [
+              "REQ-ITEM-007",
+              "REQ-COM-011"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ITEM-007-01",
+              "AC-ITEM-007-02",
+              "AC-COM-011-01",
+              "AC-COM-011-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ITEM-007-01",
+              "TC-ITEM-007-02",
+              "TC-COM-011-01",
+              "TC-COM-011-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+              "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P03-08",
@@ -466,7 +1059,39 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "BASE-009",
+              "QA-013"
+            ],
+            "requirement_ids": [
+              "REQ-BASE-009",
+              "REQ-QA-013"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-BASE-009-01",
+              "AC-BASE-009-02",
+              "AC-BASE-009-03",
+              "AC-BASE-009-04",
+              "AC-BASE-009-05",
+              "AC-QA-013-01",
+              "AC-QA-013-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-BASE-009-01",
+              "TC-BASE-009-02",
+              "TC-BASE-009-03",
+              "TC-BASE-009-04",
+              "TC-BASE-009-05",
+              "TC-QA-013-01",
+              "TC-QA-013-02"
+            ],
+            "primary_specifications": [
+              "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+              "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P03-09",
@@ -479,7 +1104,39 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "ITEM-007",
+              "UI-003",
+              "UI-002"
+            ],
+            "requirement_ids": [
+              "REQ-ITEM-007",
+              "REQ-UI-003",
+              "REQ-UI-002"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-ITEM-007-01",
+              "AC-ITEM-007-02",
+              "AC-UI-003-01",
+              "AC-UI-003-02",
+              "AC-UI-002-01",
+              "AC-UI-002-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-ITEM-007-01",
+              "TC-ITEM-007-02",
+              "TC-UI-003-01",
+              "TC-UI-003-02",
+              "TC-UI-002-01",
+              "TC-UI-002-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+              "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md"
+            ]
+          }
         }
       ]
     },
@@ -519,7 +1176,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "CRAFT-001"
+            ],
+            "requirement_ids": [
+              "REQ-CRAFT-001"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-CRAFT-001-01",
+              "AC-CRAFT-001-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-CRAFT-001-01",
+              "TC-CRAFT-001-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P04-02",
@@ -532,7 +1208,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "CRAFT-001",
+              "ITEM-001"
+            ],
+            "requirement_ids": [
+              "REQ-CRAFT-001",
+              "REQ-ITEM-001"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-CRAFT-001-01",
+              "AC-CRAFT-001-02",
+              "AC-ITEM-001-01",
+              "AC-ITEM-001-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-CRAFT-001-01",
+              "TC-CRAFT-001-02",
+              "TC-ITEM-001-01",
+              "TC-ITEM-001-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+              "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P04-03",
@@ -545,7 +1247,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "CRAFT-001"
+            ],
+            "requirement_ids": [
+              "REQ-CRAFT-001"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-CRAFT-001-01",
+              "AC-CRAFT-001-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-CRAFT-001-01",
+              "TC-CRAFT-001-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P04-04",
@@ -558,7 +1279,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "CRAFT-010"
+            ],
+            "requirement_ids": [
+              "REQ-CRAFT-010"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-CRAFT-010-01",
+              "AC-CRAFT-010-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-CRAFT-010-01",
+              "TC-CRAFT-010-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P04-05",
@@ -571,7 +1311,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "CRAFT-010"
+            ],
+            "requirement_ids": [
+              "REQ-CRAFT-010"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-CRAFT-010-01",
+              "AC-CRAFT-010-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-CRAFT-010-01",
+              "TC-CRAFT-010-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P04-06",
@@ -584,7 +1343,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "CRAFT-010",
+              "STRUCT-008"
+            ],
+            "requirement_ids": [
+              "REQ-CRAFT-010",
+              "REQ-STRUCT-008"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-CRAFT-010-01",
+              "AC-CRAFT-010-02",
+              "AC-STRUCT-008-01",
+              "AC-STRUCT-008-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-CRAFT-010-01",
+              "TC-CRAFT-010-02",
+              "TC-STRUCT-008-01",
+              "TC-STRUCT-008-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+              "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P04-07",
@@ -597,7 +1382,32 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "CRAFT-001",
+              "CRAFT-010"
+            ],
+            "requirement_ids": [
+              "REQ-CRAFT-001",
+              "REQ-CRAFT-010"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-CRAFT-001-01",
+              "AC-CRAFT-001-02",
+              "AC-CRAFT-010-01",
+              "AC-CRAFT-010-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-CRAFT-001-01",
+              "TC-CRAFT-001-02",
+              "TC-CRAFT-010-01",
+              "TC-CRAFT-010-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md"
+            ]
+          }
         }
       ]
     },
@@ -640,7 +1450,32 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "PLY-001",
+              "PLY-003"
+            ],
+            "requirement_ids": [
+              "REQ-PLY-001",
+              "REQ-PLY-003"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-PLY-001-01",
+              "AC-PLY-001-02",
+              "AC-PLY-003-01",
+              "AC-PLY-003-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-PLY-001-01",
+              "TC-PLY-001-02",
+              "TC-PLY-003-01",
+              "TC-PLY-003-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P05-02",
@@ -653,7 +1488,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "STRUCT-010"
+            ],
+            "requirement_ids": [
+              "REQ-STRUCT-010"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-STRUCT-010-01",
+              "AC-STRUCT-010-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-STRUCT-010-01",
+              "TC-STRUCT-010-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P05-03",
@@ -666,7 +1520,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "STRUCT-010"
+            ],
+            "requirement_ids": [
+              "REQ-STRUCT-010"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-STRUCT-010-01",
+              "AC-STRUCT-010-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-STRUCT-010-01",
+              "TC-STRUCT-010-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P05-04",
@@ -679,7 +1552,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "WORLD-013",
+              "STRUCT-010"
+            ],
+            "requirement_ids": [
+              "REQ-WORLD-013",
+              "REQ-STRUCT-010"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-WORLD-013-01",
+              "AC-WORLD-013-02",
+              "AC-STRUCT-010-01",
+              "AC-STRUCT-010-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-WORLD-013-01",
+              "TC-WORLD-013-02",
+              "TC-STRUCT-010-01",
+              "TC-STRUCT-010-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+              "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P05-05",
@@ -692,7 +1591,39 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "BASE-009",
+              "ENT-017"
+            ],
+            "requirement_ids": [
+              "REQ-BASE-009",
+              "REQ-ENT-017"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-BASE-009-01",
+              "AC-BASE-009-02",
+              "AC-BASE-009-03",
+              "AC-BASE-009-04",
+              "AC-BASE-009-05",
+              "AC-ENT-017-01",
+              "AC-ENT-017-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-BASE-009-01",
+              "TC-BASE-009-02",
+              "TC-BASE-009-03",
+              "TC-BASE-009-04",
+              "TC-BASE-009-05",
+              "TC-ENT-017-01",
+              "TC-ENT-017-02"
+            ],
+            "primary_specifications": [
+              "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+              "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P05-06",
@@ -705,7 +1636,51 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "BASE-008",
+              "BASE-009",
+              "QA-013"
+            ],
+            "requirement_ids": [
+              "REQ-BASE-008",
+              "REQ-BASE-009",
+              "REQ-QA-013"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-BASE-008-01",
+              "AC-BASE-008-02",
+              "AC-BASE-008-03",
+              "AC-BASE-008-04",
+              "AC-BASE-008-05",
+              "AC-BASE-009-01",
+              "AC-BASE-009-02",
+              "AC-BASE-009-03",
+              "AC-BASE-009-04",
+              "AC-BASE-009-05",
+              "AC-QA-013-01",
+              "AC-QA-013-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-BASE-008-01",
+              "TC-BASE-008-02",
+              "TC-BASE-008-03",
+              "TC-BASE-008-04",
+              "TC-BASE-008-05",
+              "TC-BASE-009-01",
+              "TC-BASE-009-02",
+              "TC-BASE-009-03",
+              "TC-BASE-009-04",
+              "TC-BASE-009-05",
+              "TC-QA-013-01",
+              "TC-QA-013-02"
+            ],
+            "primary_specifications": [
+              "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+              "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P05-07",
@@ -718,7 +1693,39 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "BASE-009",
+              "QA-013"
+            ],
+            "requirement_ids": [
+              "REQ-BASE-009",
+              "REQ-QA-013"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-BASE-009-01",
+              "AC-BASE-009-02",
+              "AC-BASE-009-03",
+              "AC-BASE-009-04",
+              "AC-BASE-009-05",
+              "AC-QA-013-01",
+              "AC-QA-013-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-BASE-009-01",
+              "TC-BASE-009-02",
+              "TC-BASE-009-03",
+              "TC-BASE-009-04",
+              "TC-BASE-009-05",
+              "TC-QA-013-01",
+              "TC-QA-013-02"
+            ],
+            "primary_specifications": [
+              "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+              "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+            ]
+          }
         }
       ]
     },
@@ -758,7 +1765,39 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "UI-001",
+              "PLY-001",
+              "PLY-003"
+            ],
+            "requirement_ids": [
+              "REQ-UI-001",
+              "REQ-PLY-001",
+              "REQ-PLY-003"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-UI-001-01",
+              "AC-UI-001-02",
+              "AC-PLY-001-01",
+              "AC-PLY-001-02",
+              "AC-PLY-003-01",
+              "AC-PLY-003-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-UI-001-01",
+              "TC-UI-001-02",
+              "TC-PLY-001-01",
+              "TC-PLY-001-02",
+              "TC-PLY-003-01",
+              "TC-PLY-003-02"
+            ],
+            "primary_specifications": [
+              "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+              "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P06-02",
@@ -771,7 +1810,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "UI-008",
+              "STRUCT-010"
+            ],
+            "requirement_ids": [
+              "REQ-UI-008",
+              "REQ-STRUCT-010"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-UI-008-01",
+              "AC-UI-008-02",
+              "AC-STRUCT-010-01",
+              "AC-STRUCT-010-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-UI-008-01",
+              "TC-UI-008-02",
+              "TC-STRUCT-010-01",
+              "TC-STRUCT-010-02"
+            ],
+            "primary_specifications": [
+              "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+              "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P06-03",
@@ -784,7 +1849,32 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "UI-001",
+              "UI-002"
+            ],
+            "requirement_ids": [
+              "REQ-UI-001",
+              "REQ-UI-002"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-UI-001-01",
+              "AC-UI-001-02",
+              "AC-UI-002-01",
+              "AC-UI-002-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-UI-001-01",
+              "TC-UI-001-02",
+              "TC-UI-002-01",
+              "TC-UI-002-02"
+            ],
+            "primary_specifications": [
+              "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md"
+            ]
+          }
         },
         {
           "test_id": "P06-04",
@@ -797,7 +1887,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "UI-001",
+              "PLY-001"
+            ],
+            "requirement_ids": [
+              "REQ-UI-001",
+              "REQ-PLY-001"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-UI-001-01",
+              "AC-UI-001-02",
+              "AC-PLY-001-01",
+              "AC-PLY-001-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-UI-001-01",
+              "TC-UI-001-02",
+              "TC-PLY-001-01",
+              "TC-PLY-001-02"
+            ],
+            "primary_specifications": [
+              "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+              "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P06-05",
@@ -810,7 +1926,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "UI-001",
+              "ASSET-005"
+            ],
+            "requirement_ids": [
+              "REQ-UI-001",
+              "REQ-ASSET-005"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-UI-001-01",
+              "AC-UI-001-02",
+              "AC-ASSET-005-01",
+              "AC-ASSET-005-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-UI-001-01",
+              "TC-UI-001-02",
+              "TC-ASSET-005-01",
+              "TC-ASSET-005-02"
+            ],
+            "primary_specifications": [
+              "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+              "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md"
+            ]
+          }
         }
       ]
     },
@@ -866,7 +2008,55 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "BASE-002",
+              "BASE-004",
+              "SHIP-002",
+              "SHIP-003"
+            ],
+            "requirement_ids": [
+              "REQ-BASE-002",
+              "REQ-BASE-004",
+              "REQ-SHIP-002",
+              "REQ-SHIP-003"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-BASE-002-01",
+              "AC-BASE-002-02",
+              "AC-BASE-002-03",
+              "AC-BASE-002-04",
+              "AC-BASE-002-05",
+              "AC-BASE-004-01",
+              "AC-BASE-004-02",
+              "AC-BASE-004-03",
+              "AC-BASE-004-04",
+              "AC-SHIP-002-01",
+              "AC-SHIP-002-02",
+              "AC-SHIP-003-01",
+              "AC-SHIP-003-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-BASE-002-01",
+              "TC-BASE-002-02",
+              "TC-BASE-002-03",
+              "TC-BASE-002-04",
+              "TC-BASE-002-05",
+              "TC-BASE-004-01",
+              "TC-BASE-004-02",
+              "TC-BASE-004-03",
+              "TC-BASE-004-04",
+              "TC-SHIP-002-01",
+              "TC-SHIP-002-02",
+              "TC-SHIP-003-01",
+              "TC-SHIP-003-02"
+            ],
+            "primary_specifications": [
+              "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+              "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md"
+            ]
+          }
         },
         {
           "test_id": "P07-02",
@@ -879,7 +2069,62 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "BASE-008",
+              "BASE-011",
+              "SHIP-003",
+              "QA-001",
+              "QA-004"
+            ],
+            "requirement_ids": [
+              "REQ-BASE-008",
+              "REQ-BASE-011",
+              "REQ-SHIP-003",
+              "REQ-QA-001",
+              "REQ-QA-004"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-BASE-008-01",
+              "AC-BASE-008-02",
+              "AC-BASE-008-03",
+              "AC-BASE-008-04",
+              "AC-BASE-008-05",
+              "AC-BASE-011-01",
+              "AC-BASE-011-02",
+              "AC-BASE-011-03",
+              "AC-BASE-011-04",
+              "AC-SHIP-003-01",
+              "AC-SHIP-003-02",
+              "AC-QA-001-01",
+              "AC-QA-001-02",
+              "AC-QA-004-01",
+              "AC-QA-004-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-BASE-008-01",
+              "TC-BASE-008-02",
+              "TC-BASE-008-03",
+              "TC-BASE-008-04",
+              "TC-BASE-008-05",
+              "TC-BASE-011-01",
+              "TC-BASE-011-02",
+              "TC-BASE-011-03",
+              "TC-BASE-011-04",
+              "TC-SHIP-003-01",
+              "TC-SHIP-003-02",
+              "TC-QA-001-01",
+              "TC-QA-001-02",
+              "TC-QA-004-01",
+              "TC-QA-004-02"
+            ],
+            "primary_specifications": [
+              "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+              "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+              "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P07-03",
@@ -892,7 +2137,38 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "SHIP-003",
+              "SHIP-006",
+              "SHIP-011"
+            ],
+            "requirement_ids": [
+              "REQ-SHIP-003",
+              "REQ-SHIP-006",
+              "REQ-SHIP-011"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-SHIP-003-01",
+              "AC-SHIP-003-02",
+              "AC-SHIP-006-01",
+              "AC-SHIP-006-02",
+              "AC-SHIP-011-01",
+              "AC-SHIP-011-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-SHIP-003-01",
+              "TC-SHIP-003-02",
+              "TC-SHIP-006-01",
+              "TC-SHIP-006-02",
+              "TC-SHIP-011-01",
+              "TC-SHIP-011-02"
+            ],
+            "primary_specifications": [
+              "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md"
+            ]
+          }
         },
         {
           "test_id": "P07-04",
@@ -905,7 +2181,44 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "SHIP-003",
+              "SHIP-004",
+              "SHIP-005",
+              "SHIP-011"
+            ],
+            "requirement_ids": [
+              "REQ-SHIP-003",
+              "REQ-SHIP-004",
+              "REQ-SHIP-005",
+              "REQ-SHIP-011"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-SHIP-003-01",
+              "AC-SHIP-003-02",
+              "AC-SHIP-004-01",
+              "AC-SHIP-004-02",
+              "AC-SHIP-005-01",
+              "AC-SHIP-005-02",
+              "AC-SHIP-011-01",
+              "AC-SHIP-011-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-SHIP-003-01",
+              "TC-SHIP-003-02",
+              "TC-SHIP-004-01",
+              "TC-SHIP-004-02",
+              "TC-SHIP-005-01",
+              "TC-SHIP-005-02",
+              "TC-SHIP-011-01",
+              "TC-SHIP-011-02"
+            ],
+            "primary_specifications": [
+              "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md"
+            ]
+          }
         },
         {
           "test_id": "P07-05",
@@ -918,7 +2231,26 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "SHIP-010"
+            ],
+            "requirement_ids": [
+              "REQ-SHIP-010"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-SHIP-010-01",
+              "AC-SHIP-010-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-SHIP-010-01",
+              "TC-SHIP-010-02"
+            ],
+            "primary_specifications": [
+              "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md"
+            ]
+          }
         },
         {
           "test_id": "P07-06",
@@ -931,7 +2263,33 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "SHIP-002",
+              "QA-008"
+            ],
+            "requirement_ids": [
+              "REQ-SHIP-002",
+              "REQ-QA-008"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-SHIP-002-01",
+              "AC-SHIP-002-02",
+              "AC-QA-008-01",
+              "AC-QA-008-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-SHIP-002-01",
+              "TC-SHIP-002-02",
+              "TC-QA-008-01",
+              "TC-QA-008-02"
+            ],
+            "primary_specifications": [
+              "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+              "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P07-07",
@@ -944,7 +2302,49 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "BASE-002",
+              "BASE-011",
+              "QA-004"
+            ],
+            "requirement_ids": [
+              "REQ-BASE-002",
+              "REQ-BASE-011",
+              "REQ-QA-004"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-BASE-002-01",
+              "AC-BASE-002-02",
+              "AC-BASE-002-03",
+              "AC-BASE-002-04",
+              "AC-BASE-002-05",
+              "AC-BASE-011-01",
+              "AC-BASE-011-02",
+              "AC-BASE-011-03",
+              "AC-BASE-011-04",
+              "AC-QA-004-01",
+              "AC-QA-004-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-BASE-002-01",
+              "TC-BASE-002-02",
+              "TC-BASE-002-03",
+              "TC-BASE-002-04",
+              "TC-BASE-002-05",
+              "TC-BASE-011-01",
+              "TC-BASE-011-02",
+              "TC-BASE-011-03",
+              "TC-BASE-011-04",
+              "TC-QA-004-01",
+              "TC-QA-004-02"
+            ],
+            "primary_specifications": [
+              "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+              "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P07-08",
@@ -957,7 +2357,32 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "SHIP-006",
+              "SHIP-012"
+            ],
+            "requirement_ids": [
+              "REQ-SHIP-006",
+              "REQ-SHIP-012"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-SHIP-006-01",
+              "AC-SHIP-006-02",
+              "AC-SHIP-012-01",
+              "AC-SHIP-012-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-SHIP-006-01",
+              "TC-SHIP-006-02",
+              "TC-SHIP-012-01",
+              "TC-SHIP-012-02"
+            ],
+            "primary_specifications": [
+              "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md"
+            ]
+          }
         }
       ]
     },
@@ -1000,7 +2425,32 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "WORLD-012",
+              "WORLD-013"
+            ],
+            "requirement_ids": [
+              "REQ-WORLD-012",
+              "REQ-WORLD-013"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-WORLD-012-01",
+              "AC-WORLD-012-02",
+              "AC-WORLD-013-01",
+              "AC-WORLD-013-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-WORLD-012-01",
+              "TC-WORLD-012-02",
+              "TC-WORLD-013-01",
+              "TC-WORLD-013-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P08-02",
@@ -1013,7 +2463,38 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "STRUCT-003",
+              "STRUCT-008",
+              "STRUCT-010"
+            ],
+            "requirement_ids": [
+              "REQ-STRUCT-003",
+              "REQ-STRUCT-008",
+              "REQ-STRUCT-010"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-STRUCT-003-01",
+              "AC-STRUCT-003-02",
+              "AC-STRUCT-008-01",
+              "AC-STRUCT-008-02",
+              "AC-STRUCT-010-01",
+              "AC-STRUCT-010-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-STRUCT-003-01",
+              "TC-STRUCT-003-02",
+              "TC-STRUCT-008-01",
+              "TC-STRUCT-008-02",
+              "TC-STRUCT-010-01",
+              "TC-STRUCT-010-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P08-03",
@@ -1026,7 +2507,38 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "STRUCT-003",
+              "STRUCT-008",
+              "STRUCT-010"
+            ],
+            "requirement_ids": [
+              "REQ-STRUCT-003",
+              "REQ-STRUCT-008",
+              "REQ-STRUCT-010"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-STRUCT-003-01",
+              "AC-STRUCT-003-02",
+              "AC-STRUCT-008-01",
+              "AC-STRUCT-008-02",
+              "AC-STRUCT-010-01",
+              "AC-STRUCT-010-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-STRUCT-003-01",
+              "TC-STRUCT-003-02",
+              "TC-STRUCT-008-01",
+              "TC-STRUCT-008-02",
+              "TC-STRUCT-010-01",
+              "TC-STRUCT-010-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P08-04",
@@ -1039,7 +2551,38 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "STRUCT-003",
+              "STRUCT-008",
+              "STRUCT-010"
+            ],
+            "requirement_ids": [
+              "REQ-STRUCT-003",
+              "REQ-STRUCT-008",
+              "REQ-STRUCT-010"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-STRUCT-003-01",
+              "AC-STRUCT-003-02",
+              "AC-STRUCT-008-01",
+              "AC-STRUCT-008-02",
+              "AC-STRUCT-010-01",
+              "AC-STRUCT-010-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-STRUCT-003-01",
+              "TC-STRUCT-003-02",
+              "TC-STRUCT-008-01",
+              "TC-STRUCT-008-02",
+              "TC-STRUCT-010-01",
+              "TC-STRUCT-010-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P08-05",
@@ -1052,7 +2595,45 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "STRUCT-001",
+              "STRUCT-010",
+              "BASE-009"
+            ],
+            "requirement_ids": [
+              "REQ-STRUCT-001",
+              "REQ-STRUCT-010",
+              "REQ-BASE-009"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-STRUCT-001-01",
+              "AC-STRUCT-001-02",
+              "AC-STRUCT-010-01",
+              "AC-STRUCT-010-02",
+              "AC-BASE-009-01",
+              "AC-BASE-009-02",
+              "AC-BASE-009-03",
+              "AC-BASE-009-04",
+              "AC-BASE-009-05"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-STRUCT-001-01",
+              "TC-STRUCT-001-02",
+              "TC-STRUCT-010-01",
+              "TC-STRUCT-010-02",
+              "TC-BASE-009-01",
+              "TC-BASE-009-02",
+              "TC-BASE-009-03",
+              "TC-BASE-009-04",
+              "TC-BASE-009-05"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+              "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md"
+            ]
+          }
         },
         {
           "test_id": "P08-06",
@@ -1065,7 +2646,32 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "STRUCT-001",
+              "STRUCT-003"
+            ],
+            "requirement_ids": [
+              "REQ-STRUCT-001",
+              "REQ-STRUCT-003"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-STRUCT-001-01",
+              "AC-STRUCT-001-02",
+              "AC-STRUCT-003-01",
+              "AC-STRUCT-003-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-STRUCT-001-01",
+              "TC-STRUCT-001-02",
+              "TC-STRUCT-003-01",
+              "TC-STRUCT-003-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P08-07",
@@ -1078,7 +2684,39 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "WORLD-013",
+              "STRUCT-001",
+              "STRUCT-003"
+            ],
+            "requirement_ids": [
+              "REQ-WORLD-013",
+              "REQ-STRUCT-001",
+              "REQ-STRUCT-003"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-WORLD-013-01",
+              "AC-WORLD-013-02",
+              "AC-STRUCT-001-01",
+              "AC-STRUCT-001-02",
+              "AC-STRUCT-003-01",
+              "AC-STRUCT-003-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-WORLD-013-01",
+              "TC-WORLD-013-02",
+              "TC-STRUCT-001-01",
+              "TC-STRUCT-001-02",
+              "TC-STRUCT-003-01",
+              "TC-STRUCT-003-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+              "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md"
+            ]
+          }
         },
         {
           "test_id": "P08-08",
@@ -1091,7 +2729,39 @@
             "java_26_3_fabric",
             "bedrock_26_60_stable_api_2_11_0"
           ],
-          "status": "not_run"
+          "status": "not_run",
+          "traceability": {
+            "feature_ids": [
+              "STRUCT-008",
+              "STRUCT-010",
+              "QA-013"
+            ],
+            "requirement_ids": [
+              "REQ-STRUCT-008",
+              "REQ-STRUCT-010",
+              "REQ-QA-013"
+            ],
+            "acceptance_criteria_ids": [
+              "AC-STRUCT-008-01",
+              "AC-STRUCT-008-02",
+              "AC-STRUCT-010-01",
+              "AC-STRUCT-010-02",
+              "AC-QA-013-01",
+              "AC-QA-013-02"
+            ],
+            "source_catalog_test_case_ids": [
+              "TC-STRUCT-008-01",
+              "TC-STRUCT-008-02",
+              "TC-STRUCT-010-01",
+              "TC-STRUCT-010-02",
+              "TC-QA-013-01",
+              "TC-QA-013-02"
+            ],
+            "primary_specifications": [
+              "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+              "docs/MASTER_INTEGRATION_AUDIT_V1.md"
+            ]
+          }
         }
       ]
     }
@@ -1150,5 +2820,6 @@
     "tester": "",
     "limitations": []
   },
-  "implementation_boundary": "This is a test design only. It does not mean tests have run or implementation exists."
+  "implementation_boundary": "This is a test design only. It does not mean tests have run or implementation exists.",
+  "traceability_policy": "Each prototype test case is explicitly linked to feature IDs, requirement IDs, acceptance criteria IDs, catalog test-case IDs and primary specification paths. The prototype case ID is distinct from the existing catalog test-case IDs; both are retained for audit."
 }
