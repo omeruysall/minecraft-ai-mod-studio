@@ -199,3 +199,10 @@ A documented API capability is not proof that the complete game feature works. P
 The target feasibility assessment is now paired with `docs/ZOMBIE_INVASION_SHARED_GAMEPLAY_CONTRACTS_AND_PLATFORM_ADAPTER_INTERFACE_V1.md` and `schemas/zombie-invasion-shared-gameplay-contracts.v1.schema.json`.
 
 These define edition-neutral zombie, weapon, item, player-state, world-state, POI, gameplay-event and evidence records. The adapter rule remains: one shared contract/rules source, two independent Minecraft runtime implementations, and scenario-based parity evidence. These artifacts are proposals and have not been applied to runtime code.
+
+
+## 13. Test-plan traceability
+
+The prototype test plan now defines 62 explicit cases across P-01 through P-08. The machine-readable case set is in `schemas/zombie-invasion-prototype-test-plan.v1.json`; the full rationale and acceptance criteria are in `docs/ZOMBIE_INVASION_PROTOTYPE_TEST_PLAN_AND_CROSS_EDITION_ACCEPTANCE_V1.md`.
+
+Feature-level traceability must be closed by linking each case to its feature ID, requirement ID, acceptance criterion and evidence record. The plan currently binds each case to a gate and gate-level feature IDs; case-level requirement/acceptance mappings remain a closure task. Do not claim full feature-to-test traceability until those links are explicitly added.
