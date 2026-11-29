@@ -555,3 +555,10 @@ The proposed 84 candidate feature IDs are divided into:
 Full food/thirst and day/night modules are proposed for Tier B; this is a sequencing proposal only and does not cancel the confirmed project requirements. Vanilla Crafting Table remains the first crafting stage; specialist workstations are Tier B.
 
 The new specification is `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md`. Its dependency closure audit identifies 25 proposed incoming edges from feature IDs outside the 84 candidates. The external prerequisites must be promoted or explicitly covered by bounded, tested sub-capabilities before the scope can be frozen. The manifest remains unapproved and no implementation has started.
+
+
+## 54. Proposed external dependency dispositions (2026-11-29)
+
+The two-tier scope document now contains a proposed disposition for all 25 incoming dependency edges from outside the 84 candidate IDs. Recommendations distinguish bounded first-slice support (single-player integrated runtime, pinned dependencies, limited materials, one Overworld, one authored town, minimal workstation interfaces) from non-applicable long-term systems (custom block families where vanilla blocks suffice, skill trees, NPC dialogue/reputation, vehicles).
+
+This is analysis only: 25/25 edges have a proposed treatment, but 0 dispositions are user-approved, 0 project-scoped manifest overrides exist, and 0 target-specific evidence records exist. Dependency closure is not yet complete. The user must approve the treatments or promote the corresponding feature IDs before scope freeze.
