@@ -505,3 +505,10 @@ Added the 8-gate / 62-case validation plan:
 The cases establish explicit setup, action and expected result for each target. The most stringent invariants are no item duplication/loss, no duplicate damage/ammo/loot, server-authoritative mutations, stable POI persistence, clean package import and no experimental Bedrock APIs.
 
 All tests are design-only and remain unrun. Test evidence must be stored separately for Java and Bedrock before any parity claim.
+
+
+## 38. Test case traceability completion
+
+All 62 prototype cases now link directly to candidate feature IDs, requirement IDs, acceptance criteria, catalog test-case IDs and primary specification paths. The machine-readable test plan records zero missing case mappings and zero out-of-scope feature references.
+
+This completes the test-plan reference map, not runtime verification. Both target test suites remain unexecuted and parity evidence remains zero.
