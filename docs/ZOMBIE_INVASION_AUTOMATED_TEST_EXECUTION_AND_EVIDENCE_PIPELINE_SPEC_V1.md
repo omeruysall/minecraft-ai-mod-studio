@@ -301,3 +301,10 @@ This specification is a design artifact and does not authorize code entry by its
 The draft record schema is `schemas/zombie-invasion-test-execution-evidence.v1.schema.json`. It describes one immutable test-case attempt on one target edition, including run identity, fixture/seed, exact runtime profile, assertion outcomes, normalized state snapshots, artifact hashes, failure taxonomy, retry linkage and evidence-integrity checks.
 
 The schema was parsed as JSON after creation. This is not a formal JSON Schema validator run, and it does not validate any real execution record. The schema is a draft pending review and formal validation.
+
+
+## 10. Deterministic fixture catalog integration
+
+The 62-case prototype plan is supplemented by `docs/ZOMBIE_INVASION_PROTOTYPE_FIXTURE_CATALOG_V1.md` and `schemas/zombie-invasion-prototype-fixtures.v1.json`. The catalog provides eight isolated gate profiles, per-case fixture IDs and deterministic seed inputs. Each case runs independently on both targets, for 124 nominal target executions.
+
+The runner must block rather than guess when a fixture depends on an unresolved value. Current unresolved inputs include zombie/weapon numeric tuning, backpack capacity and Bedrock UX, recipe/loot tables, POI coordinates, HUD thresholds, Java Gradle/Loom pinning and the Bedrock runtime harness. Fixture creation does not count as test execution; all cases remain `not_run` and evidence count remains zero.
