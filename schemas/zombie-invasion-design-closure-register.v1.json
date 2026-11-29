@@ -177,9 +177,16 @@
       "title": "Persistence schema bounds, migration and corruption recovery",
       "status": "design_resolution_required",
       "gate": "P-03/P-05",
-      "required_action": "Set record size limits, schema versions, migration source versions, rollback/backup behavior and corrupt-record isolation.",
-      "closure_evidence": "Save/reload, upgrade, interrupted migration and malformed-record tests pass without unrelated data loss.",
-      "blocks": "Persistence contract freeze"
+      "required_action": "Review the proposed durable/derived/ephemeral state classes, versioned record envelope, recoverable transaction model, snapshot/journal checkpoints, staged idempotent migration, last-known-good preservation and smallest-safe-unit corruption quarantine. Resolve measured record/storage bounds and prove Java and Bedrock adapter capabilities; do not invent limits.",
+      "closure_evidence": "User-reviewed persistence contract; measured target-specific limits; Java and Bedrock save/reload, supported migration, interrupted migration before/after commit, duplicate transaction replay, multi-record atomicity, malformed/integrity-invalid record quarantine and recovery tests pass without unrelated data loss. All evidence is target/version/fixture-bound.",
+      "blocks": "Persistence contract freeze",
+      "related_artifacts": [
+        "docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md",
+        "schemas/zombie-invasion-persistence-design.v1.json",
+        "docs/ZOMBIE_INVASION_SHARED_GAMEPLAY_CONTRACTS_AND_PLATFORM_ADAPTER_INTERFACE_V1.md",
+        "docs/ZOMBIE_INVASION_PROTOTYPE_TEST_PLAN_AND_CROSS_EDITION_ACCEPTANCE_V1.md",
+        "docs/ZOMBIE_INVASION_AUTOMATED_TEST_EXECUTION_AND_EVIDENCE_PIPELINE_SPEC_V1.md"
+      ]
     },
     {
       "decision_id": "DEC-017",
