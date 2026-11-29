@@ -177,7 +177,7 @@ The register does not narrow the overall game vision. It only identifies what mu
 
 **Closure evidence:** User-reviewed persistence contract; measured target-specific limits; Java and Bedrock save/reload, supported migration, interrupted migration before/after commit, duplicate transaction replay, multi-record atomicity, malformed/integrity-invalid record quarantine and recovery tests pass without unrelated data loss. All evidence is target/version/fixture-bound.
 
-**Design artifacts:** `docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md`; `schemas/zombie-invasion-persistence-design.v1.json`.
+**Design artifacts:** `docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md`; `schemas/zombie-invasion-persistence-design.v1.json`; `docs/ZOMBIE_INVASION_PERSISTENCE_RECORD_CATALOG_AND_FAULT_INJECTION_MATRIX_V1.md`; `schemas/zombie-invasion-persistence-record-catalog.v1.json`.
 
 **Blocks:** Persistence contract freeze. DEC-016 remains open; the proposal does not authorize implementation or claim a runtime proof.
 
