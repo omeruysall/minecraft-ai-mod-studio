@@ -296,3 +296,10 @@ The feature-by-feature technical disposition is recorded in `docs/ZOMBIE_INVASIO
 All 84 source candidate IDs are classified per target. The register currently reports Java: 67 supported candidates, 5 blocked/unverified, 12 Tier B deferred; Bedrock: 55 supported candidates, 4 alternative-required, 13 blocked/unverified, 12 Tier B deferred. The label `supported_candidate` means only that a documented mechanism appears plausible; it is not verified support. All evidence states remain `not_proven`, and parity-verified count remains zero.
 
 Before code entry, the P-01 through P-08 prototypes must resolve the critical blocked/alternative-required entries, especially Bedrock backpack storage, firearm input/hit behavior, UI fallback and persistence. Feature catalog target coverage remains unchanged at `not_assessed`. The manifest remains unapproved. This register does not open the code-entry gate.
+
+
+## 23. Prototype fixture readiness gate
+
+The 62-case test plan now has a companion fixture catalog: `docs/ZOMBIE_INVASION_PROTOTYPE_FIXTURE_CATALOG_V1.md` and `schemas/zombie-invasion-prototype-fixtures.v1.json`. It defines eight gate profiles and links every case to a deterministic fixture ID/seed. The nominal run matrix remains 62 cases × 2 targets = 124 target executions.
+
+Fixture definition is not runtime readiness. Numeric zombie/combat values, backpack capacity, recipe/loot outputs, POI coordinates, HUD thresholds, exact Java/Bedrock toolchains and the licensed Bedrock automation runtime remain open. All 62 source cases remain `not_run`; no target evidence exists. A fixture whose expected result depends on an undefined value must remain blocked from execution. The code-entry gate remains closed.
