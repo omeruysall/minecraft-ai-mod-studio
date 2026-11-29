@@ -371,3 +371,10 @@ The test plan adds 62 explicit cases across eight gates. It strengthens the inte
 - functional Market, Hospital and Police Station landmarks.
 
 No cases have been executed. A failed critical test blocks the gate; a documented limitation is not silently treated as parity.
+
+
+## 30. Case-level verification traceability
+
+The 62 prototype test cases have explicit mappings to their candidate features, requirement IDs, acceptance criteria IDs, existing catalog test-case IDs and primary specification documents. The mapping has been checked against the 84-ID two-tier candidate set: zero missing links and zero out-of-scope feature IDs.
+
+This improves auditability but does not upgrade target support status or create test evidence. All Java/Bedrock test executions remain pending.
