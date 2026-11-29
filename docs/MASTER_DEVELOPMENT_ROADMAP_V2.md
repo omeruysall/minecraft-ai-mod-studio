@@ -546,3 +546,10 @@ Roadmap impact: P-01 through P-08 prototype gates must close before scope freeze
 Added `docs/ZOMBIE_INVASION_PROTOTYPE_FIXTURE_CATALOG_V1.md` and `schemas/zombie-invasion-prototype-fixtures.v1.json`. The catalog maps all 62 planned cases to eight isolated gate fixture profiles and deterministic test-harness seeds, yielding 124 nominal target executions across Java and Bedrock.
 
 The fixture layer deliberately leaves unapproved values unresolved: zombie and weapon balance, backpack capacity, recipe/loot outputs, POI coordinates, HUD thresholds and exact target toolchains. Concrete existing conservation/ammunition examples are retained. No game world, test runner or evidence has been created; all cases remain `not_run`. Fixture parsing/definition cannot be reported as a test pass.
+
+
+## 43. Bedrock 26.60 stable API constraints
+
+The focused official-documentation audit is `docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md`. It excludes beta `playerItemAttackEntity` and `BlockRecipeProcessingComponent`, experimental entity storage, experimental container-title and collision-box syntax, and requires strict target-version entity/AI JSON validation.
+
+Roadmap consequence: retain Bedrock P-02 combat, P-03 backpack and P-06 UI as explicit prototype gates. Stable native alternatives must satisfy the same gameplay invariants; experimental APIs are not a permitted shortcut. Stable WorldClock APIs may support future day/night work but do not approve the deferred Tier B feature. No runtime evidence is created.
