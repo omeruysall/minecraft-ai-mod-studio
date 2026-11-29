@@ -294,3 +294,10 @@ No weighted average can hide a critical failure. Exceptions require a recorded d
 - No game build, pack import, in-world run or performance benchmark is claimed.
 
 This specification is a design artifact and does not authorize code entry by itself.
+
+
+## 17. Machine-readable evidence record
+
+The draft record schema is `schemas/zombie-invasion-test-execution-evidence.v1.schema.json`. It describes one immutable test-case attempt on one target edition, including run identity, fixture/seed, exact runtime profile, assertion outcomes, normalized state snapshots, artifact hashes, failure taxonomy, retry linkage and evidence-integrity checks.
+
+The schema was parsed as JSON after creation. This is not a formal JSON Schema validator run, and it does not validate any real execution record. The schema is a draft pending review and formal validation.
