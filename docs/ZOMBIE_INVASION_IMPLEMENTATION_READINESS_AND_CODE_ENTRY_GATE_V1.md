@@ -324,3 +324,10 @@ Before code entry, run an isolated minimal compatibility proof comparing the sel
 The open work is consolidated in `docs/ZOMBIE_INVASION_MASTER_DESIGN_CLOSURE_REGISTER_V1.md` and `schemas/zombie-invasion-design-closure-register.v1.json`: 23 decisions, comprising 12 user decisions, 7 technical proof obligations and 4 design-resolution items. No item is marked closed.
 
 The register explicitly covers 25 external dependency edges, Bedrock backpack/combat/UI feasibility, exact Java/Bedrock toolchains and runtime harnesses, minimum gameplay fixture values, persistence/parity contracts and manifest governance. This is a planning register, not an approval. Code entry remains closed until all applicable gates and exact manifest approval are complete.
+
+
+## 28. External dependency edge closure review
+
+Every one of the 25 incoming external dependency edges now has a proposed disposition and acceptance condition in `docs/ZOMBIE_INVASION_EXTERNAL_DEPENDENCY_CLOSURE_REVIEW_V1.md` and its JSON register. This is a design analysis only: no dependency edge is approved or removed from the canonical scope map.
+
+Before code entry, the exact scope must determine which edges are Studio pipeline requirements, bounded mod capabilities, split features or non-applicable first-slice dependencies. A non-applicable recommendation cannot be used to bypass a required gameplay capability.
