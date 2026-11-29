@@ -170,5 +170,9 @@
     "no_save_reload_test_run",
     "no_corruption_recovery_test_run",
     "no_parity_test_run"
+  ],
+  "related_artifacts": [
+    "docs/ZOMBIE_INVASION_PERSISTENCE_RECORD_CATALOG_AND_FAULT_INJECTION_MATRIX_V1.md",
+    "schemas/zombie-invasion-persistence-record-catalog.v1.json"
   ]
 }
