@@ -338,7 +338,7 @@ Severity distribution: 42 critical, 19 major, 1 minor. All cases start as `not_r
 
 **Gate exit:** Market, Hospital and Police Station IDs remain stable and their discovery state survives restart. Migration and malformed-record recovery are mandatory before save format freeze.
 
-**Persistence design reference:** `docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md` and `schemas/zombie-invasion-persistence-design.v1.json` refine the existing P05-04 through P05-07 assertions. They specify staged migration, interruption before/after commit, duplicate transaction replay, checkpoint fallback, malformed-record quarantine and no silent reset. These are assertion refinements only: the suite remains 62 cases, and P-05 remains `not_run` on both targets until real evidence exists.
+**Persistence design reference:** `docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md` and `schemas/zombie-invasion-persistence-design.v1.json` refine the existing P05-04 through P05-07 assertions. They specify staged migration, interruption before/after commit, duplicate transaction replay, checkpoint fallback, malformed-record quarantine and no silent reset. These are assertion refinements only: the suite remains 62 cases, and P-05 remains `not_run` on both targets until real evidence exists. The record families, atomic consistency groups and 16 fault-injection boundaries are enumerated in `docs/ZOMBIE_INVASION_PERSISTENCE_RECORD_CATALOG_AND_FAULT_INJECTION_MATRIX_V1.md` and `schemas/zombie-invasion-persistence-record-catalog.v1.json`.
 
 ## 9. P-06 — HUD and contextual interaction
 
