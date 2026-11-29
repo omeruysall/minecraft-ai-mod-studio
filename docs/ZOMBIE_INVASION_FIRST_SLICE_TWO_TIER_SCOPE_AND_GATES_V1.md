@@ -288,3 +288,10 @@ The following is a recommended project-specific closure plan. It does **not** ch
 - Manifest dependency overrides/edge dispositions recorded: 0.
 
 Therefore, the dependency closure is **analyzed but not closed**. Before approval, each proposed disposition must be converted into a project-scoped manifest record with provenance, owner, target applicability, acceptance criteria, and Java/Bedrock test cases. If the user rejects a bounded treatment, the corresponding catalog feature ID must be promoted into the first-slice candidate set and the manifest revision/digest regenerated.
+
+
+## 12. Machine-readable scope map
+
+The same proposed partition and external dependency dispositions are represented in `schemas/zombie-invasion-first-slice-scope-map.v1.json`. It binds the 84 feature IDs and their traceability records to Tier A/Tier B, preserves the source manifest revision 1 digest, and records all 25 external incoming edges with proposed dispositions.
+
+The JSON map is a review artifact, not a replacement manifest and not an approval record. It does not alter the manifest digest or global feature matrix.
