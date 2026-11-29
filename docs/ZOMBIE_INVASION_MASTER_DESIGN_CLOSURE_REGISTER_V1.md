@@ -173,11 +173,13 @@ The register does not narrow the overall game vision. It only identifies what mu
 
 ### DEC-016 — Persistence schema bounds, migration and corruption recovery
 
-**Required action:** Set record size limits, schema versions, migration source versions, rollback/backup behavior and corrupt-record isolation.
+**Required action:** Review the proposed durable/derived/ephemeral state classes, versioned record envelope, recoverable transaction model, snapshot/journal checkpoints, staged idempotent migration, last-known-good preservation and smallest-safe-unit corruption quarantine. Resolve measured record/storage bounds and prove Java and Bedrock adapter capabilities; do not invent limits.
 
-**Closure evidence:** Save/reload, upgrade, interrupted migration and malformed-record tests pass without unrelated data loss.
+**Closure evidence:** User-reviewed persistence contract; measured target-specific limits; Java and Bedrock save/reload, supported migration, interrupted migration before/after commit, duplicate transaction replay, multi-record atomicity, malformed/integrity-invalid record quarantine and recovery tests pass without unrelated data loss. All evidence is target/version/fixture-bound.
 
-**Blocks:** Persistence contract freeze
+**Design artifacts:** `docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md`; `schemas/zombie-invasion-persistence-design.v1.json`.
+
+**Blocks:** Persistence contract freeze. DEC-016 remains open; the proposal does not authorize implementation or claim a runtime proof.
 
 ### DEC-017 — Death/drop/restart policy
 
