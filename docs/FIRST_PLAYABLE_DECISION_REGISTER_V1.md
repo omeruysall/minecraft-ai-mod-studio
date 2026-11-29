@@ -582,3 +582,14 @@ The assessment maps all 84 candidate IDs (72 Tier A, 12 Tier B) to both target a
 Architecture rule: shared engine-agnostic gameplay contracts and state machines; separate Java and Bedrock implementations; parity measured by scenario outcomes, not shared source or pixel-identical UI.
 
 High-risk prototype gates: Bedrock backpack storage/UI, firearm aiming/recoil and hit behavior, custom HUD/map presentation, entity AI tuning, persistence/migration and clean package import. The assessment contains 8 proposed prototype gates; none has been run. The manifest remains unapproved, and no feature implementation or target evidence is claimed.
+
+
+## 57. Shared gameplay contracts and adapter interfaces (2026-11-29)
+
+Created:
+- `docs/ZOMBIE_INVASION_SHARED_GAMEPLAY_CONTRACTS_AND_PLATFORM_ADAPTER_INTERFACE_V1.md`
+- `schemas/zombie-invasion-shared-gameplay-contracts.v1.schema.json`
+
+The contracts cover zombie archetypes, weapons, items/storage policy, player survival state, world scenario state, POI records, normalized gameplay events and target evidence. They define server authority, deterministic event handling, idempotency, schema versioning, migration and semantic parity fixtures.
+
+This is a design/schema artifact only. No Java/TypeScript implementation, schema-validator run, package build or in-game test is claimed.
