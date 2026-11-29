@@ -650,3 +650,10 @@ The fixture catalog preserves unresolved values rather than inventing gameplay b
 Added `docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md` and feature-level `bedrock.platform_constraints` metadata in the decision register. The review excludes beta `playerItemAttackEntity` and `BlockRecipeProcessingComponent`, experimental entity storage, experimental container-title support and experimental collision-box syntax. It requires strict 26.60 entity/AI JSON validation before pack import.
 
 The resulting blockers are explicit: Bedrock backpack storage and combat input/hit validation need stable-API prototypes; UI must use a supported native alternative rather than assume arbitrary Java-like HUD/container behavior. Stable WorldClock APIs are a possible future candidate, not an approval of Tier B day/night. No runtime test or pack import was performed.
+
+
+## 65. Fabric 26.3 build-toolchain pinning follow-up
+
+The toolchain research now records the current official selector values (Loader 0.20.1, Loom 1.19-SNAPSHOT, Fabric API 0.166.0+26.3), the separately published stable Loom 1.19 release, and the correct modern plugin ID family `net.fabricmc.fabric-loom` for Minecraft 26.1+. Official Fabric documentation does not state one exact Gradle wrapper version for the current selector combination. Gradle therefore remains unresolved; the earlier unofficial 9.7.1 report was tied to an older Loom/API combination and is not accepted as a pin.
+
+A minimal isolated toolchain proof is required before production code entry. No production source was changed and no build was run.
