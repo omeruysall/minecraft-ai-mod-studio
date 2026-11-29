@@ -412,3 +412,10 @@ The draft has 18 project requirements, 9 proposed components, 8 unresolved compo
 The proposed first-slice feature IDs are partitioned in `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md`: Tier A contains 72 IDs for the minimum playable loop; Tier B contains 12 IDs for the expanded first release.
 
 The partition preserves the 84-ID candidate set without adding or dropping IDs. The matrix audit also identifies 25 incoming dependency edges from outside the candidate set. Those edges must be resolved by promotion or by explicitly bounded sub-capabilities before scope approval. The manifest remains revision 1 and `not_approved`; the partition is not an implementation authorization.
+
+
+## 26. Design closure register integration
+
+The remaining first-playable design work is consolidated in `docs/ZOMBIE_INVASION_MASTER_DESIGN_CLOSURE_REGISTER_V1.md` and `schemas/zombie-invasion-design-closure-register.v1.json`. The register contains 23 open decisions, including the 25 incoming dependency edges outside the 84 candidate IDs, per-platform proof obligations, minimum fixture values, persistence/parity contracts and manifest governance.
+
+Dependency sequencing must follow that register. A proposed implementation wave cannot begin while an upstream scope, stable-API, toolchain, runtime or data-contract blocker is unresolved. The existing L0–L12 map remains a logical dependency model; this closure register adds decision gates and does not claim implementation readiness.
