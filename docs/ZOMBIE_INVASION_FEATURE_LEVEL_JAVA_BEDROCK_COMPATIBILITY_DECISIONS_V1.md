@@ -228,3 +228,10 @@ A critical failure blocks that gate. A workaround that changes gameplay semantic
 ## 9. Next gate
 
 Before source implementation, create and review the exact prototype fixtures and expected normalized states for P-01 through P-08, resolve toolchain pinning, and update the manifest only after the feature scope and platform fallbacks are explicitly approved. The implementation entry gate remains closed.
+
+
+## 11. Bedrock 26.60 stable API constraints
+
+See `docs/ZOMBIE_INVASION_BEDROCK_STABLE_API_CONSTRAINT_AUDIT_V1.md` and the per-feature `bedrock.platform_constraints` fields in the machine-readable register. Beta `playerItemAttackEntity` and `BlockRecipeProcessingComponent` are excluded. Experimental entity storage, container-title and collision-box syntax are excluded. Entity/AI JSON validation is a load-blocking requirement under 26.60. Stable WorldClock APIs are a future candidate only; the Tier B day/night scope is not approved by this audit.
+
+Bedrock backpack and combat input remain blocked/unverified. Stable native UI alternatives must pass usability and gameplay-invariant tests. No target runtime evidence or parity proof exists.
