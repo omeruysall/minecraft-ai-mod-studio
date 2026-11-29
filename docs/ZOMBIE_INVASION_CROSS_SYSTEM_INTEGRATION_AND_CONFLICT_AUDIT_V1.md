@@ -378,3 +378,21 @@ No cases have been executed. A failed critical test blocks the gate; a documente
 The 62 prototype test cases have explicit mappings to their candidate features, requirement IDs, acceptance criteria IDs, existing catalog test-case IDs and primary specification documents. The mapping has been checked against the 84-ID two-tier candidate set: zero missing links and zero out-of-scope feature IDs.
 
 This improves auditability but does not upgrade target support status or create test evidence. All Java/Bedrock test executions remain pending.
+
+
+
+## 31. Automated test runner and evidence integrity constraints
+
+The test automation design is recorded in `docs/ZOMBIE_INVASION_AUTOMATED_TEST_EXECUTION_AND_EVIDENCE_PIPELINE_SPEC_V1.md`.
+
+Integration constraints:
+- shared fixtures and semantic assertions must not contain platform-specific gameplay authority;
+- Java and Bedrock adapters translate fixtures independently;
+- runtime state remains authoritative; test harnesses cannot forge a pass by directly editing expected state;
+- every retry is a separate immutable attempt;
+- artifact hashes and exact versions are mandatory;
+- missing runtime/evidence is blocked or not-run, never passed;
+- Bedrock stable API limitations remain explicit blockers, not hidden behind experimental APIs;
+- parity requires valid evidence from both targets using equivalent scenario intent.
+
+No runner or workflow exists yet. This update creates no runtime evidence and does not approve the manifest.
