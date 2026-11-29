@@ -1,0 +1,3538 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZOMBIE-INVASION-FEATURE-PLATFORM-DECISIONS",
+  "status": "technical_decision_register_not_approved",
+  "created_at": "2026-11-29",
+  "source_matrix": "schemas/zombie-invasion-java-bedrock-feasibility.v1.json",
+  "source_matrix_blob_sha": "b3400cb5ff2598dc07720f0578310bf9e9aec38f",
+  "target_profiles": [
+    {
+      "id": "java-26-3-fabric",
+      "edition": "java",
+      "minecraft_version": "26.3",
+      "loader": "fabric"
+    },
+    {
+      "id": "bedrock-26-60",
+      "edition": "bedrock",
+      "minecraft_version": "26.60",
+      "script_api": "@minecraft/server 2.11.0 when required",
+      "experimental_apis": false
+    }
+  ],
+  "decision_legend": {
+    "supported_candidate": "Dokümante edilmiş mekanizma adayı var; runtime kanıtı yoktur.",
+    "alternative_required": "Aynı kullanıcı deneyimi varsayılmaz; hedef sürümde desteklenen farklı yüzey/akış kullanılmalıdır.",
+    "blocked_unverified": "İlk dilim için kritik prototip kanıtı olmadan kapsam dondurulamaz.",
+    "not_in_first_slice": "Tier B; ilk oynanabilir dilim kapsamı dışında. Sonraki sürüm değerlendirmesi saklıdır."
+  },
+  "summary": {
+    "source_candidate_features": 84,
+    "tier_a": 72,
+    "tier_b": 12,
+    "java_supported_candidate": 67,
+    "java_blocked_unverified": 5,
+    "java_not_in_first_slice": 12,
+    "bedrock_supported_candidate": 55,
+    "bedrock_alternative_required": 4,
+    "bedrock_blocked_unverified": 13,
+    "bedrock_not_in_first_slice": 12,
+    "runtime_evidence_records": 0,
+    "parity_verified_features": 0
+  },
+  "constraints": [
+    "This register is a design assessment, not approval or implementation.",
+    "All Tier A/Tier B assignments remain proposed and unapproved.",
+    "supported_candidate is not verified support; evidence_status remains not_proven.",
+    "Do not use experimental Bedrock APIs or beta-only callbacks.",
+    "Do not promise Java-equivalent arbitrary HUD, inventory grid, aim or recoil on Bedrock.",
+    "Do not claim parity until both target editions pass the same normalized fixtures.",
+    "No source code, pack, world, build, import or runtime test is created by this register."
+  ],
+  "features": [
+    {
+      "feature_id": "BASE-001",
+      "name": "Edition selection: Java / Bedrock",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-BASE-001",
+      "acceptance_criteria_ids": [
+        "AC-BASE-001-01",
+        "AC-BASE-001-02",
+        "AC-BASE-001-03",
+        "AC-BASE-001-04",
+        "AC-BASE-001-05"
+      ],
+      "test_case_ids": [
+        "TC-BASE-001-01",
+        "TC-BASE-001-02",
+        "TC-BASE-001-03",
+        "TC-BASE-001-04"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Fabric mod metadata, registries, resource/data packs, config codecs, version gates; integrated logical server is authoritative.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior/resource pack manifests, stable module dependencies, pack metadata/config via world dynamic properties; validate target engine/API versions.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-002",
+      "name": "Minecraft version and supported version range",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-BASE-002",
+      "acceptance_criteria_ids": [
+        "AC-BASE-002-01",
+        "AC-BASE-002-02",
+        "AC-BASE-002-03",
+        "AC-BASE-002-04",
+        "AC-BASE-002-05"
+      ],
+      "test_case_ids": [
+        "TC-BASE-002-01",
+        "TC-BASE-002-02",
+        "TC-BASE-002-03",
+        "TC-BASE-002-04",
+        "TC-BASE-002-05"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Fabric mod metadata, registries, resource/data packs, config codecs, version gates; integrated logical server is authoritative.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior/resource pack manifests, stable module dependencies, pack metadata/config via world dynamic properties; validate target engine/API versions.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-004",
+      "name": "Loader/platform selection: NeoForge, Forge, Fabric, Paper, Spigot, Bukkit, Bedrock Add-on, datapack-only, or vanilla",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-BASE-004",
+      "acceptance_criteria_ids": [
+        "AC-BASE-004-01",
+        "AC-BASE-004-02",
+        "AC-BASE-004-03",
+        "AC-BASE-004-04"
+      ],
+      "test_case_ids": [
+        "TC-BASE-004-01",
+        "TC-BASE-004-02",
+        "TC-BASE-004-03",
+        "TC-BASE-004-04"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Fabric mod metadata, registries, resource/data packs, config codecs, version gates; integrated logical server is authoritative.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior/resource pack manifests, stable module dependencies, pack metadata/config via world dynamic properties; validate target engine/API versions.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-007",
+      "name": "Project namespace, identifiers, naming rules",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-BASE-007",
+      "acceptance_criteria_ids": [
+        "AC-BASE-007-01",
+        "AC-BASE-007-02",
+        "AC-BASE-007-03",
+        "AC-BASE-007-04"
+      ],
+      "test_case_ids": [
+        "TC-BASE-007-01",
+        "TC-BASE-007-02",
+        "TC-BASE-007-03",
+        "TC-BASE-007-04"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Fabric mod metadata, registries, resource/data packs, config codecs, version gates; integrated logical server is authoritative.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior/resource pack manifests, stable module dependencies, pack metadata/config via world dynamic properties; validate target engine/API versions.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-008",
+      "name": "Configuration format, defaults, validation, migration",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-BASE-008",
+      "acceptance_criteria_ids": [
+        "AC-BASE-008-01",
+        "AC-BASE-008-02",
+        "AC-BASE-008-03",
+        "AC-BASE-008-04",
+        "AC-BASE-008-05"
+      ],
+      "test_case_ids": [
+        "TC-BASE-008-01",
+        "TC-BASE-008-02",
+        "TC-BASE-008-03",
+        "TC-BASE-008-04",
+        "TC-BASE-008-05"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Fabric mod metadata, registries, resource/data packs, config codecs, version gates; integrated logical server is authoritative.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior/resource pack manifests, stable module dependencies, pack metadata/config via world dynamic properties; validate target engine/API versions.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-009",
+      "name": "Save compatibility, upgrades, downgrade policy",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-BASE-009",
+      "acceptance_criteria_ids": [
+        "AC-BASE-009-01",
+        "AC-BASE-009-02",
+        "AC-BASE-009-03",
+        "AC-BASE-009-04",
+        "AC-BASE-009-05"
+      ],
+      "test_case_ids": [
+        "TC-BASE-009-01",
+        "TC-BASE-009-02",
+        "TC-BASE-009-03",
+        "TC-BASE-009-04",
+        "TC-BASE-009-05"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Fabric mod metadata, registries, resource/data packs, config codecs, version gates; integrated logical server is authoritative.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior/resource pack manifests, stable module dependencies, pack metadata/config via world dynamic properties; validate target engine/API versions.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-011",
+      "name": "Environment detection and unsupported-platform warnings",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-BASE-011",
+      "acceptance_criteria_ids": [
+        "AC-BASE-011-01",
+        "AC-BASE-011-02",
+        "AC-BASE-011-03",
+        "AC-BASE-011-04"
+      ],
+      "test_case_ids": [
+        "TC-BASE-011-01",
+        "TC-BASE-011-02",
+        "TC-BASE-011-03",
+        "TC-BASE-011-04"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Fabric mod metadata, registries, resource/data packs, config codecs, version gates; integrated logical server is authoritative.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior/resource pack manifests, stable module dependencies, pack metadata/config via world dynamic properties; validate target engine/API versions.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "BASE-012",
+      "name": "Licensing, attribution, third-party asset register",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-BASE-012",
+      "acceptance_criteria_ids": [
+        "AC-BASE-012-01",
+        "AC-BASE-012-02",
+        "AC-BASE-012-03",
+        "AC-BASE-012-04",
+        "AC-BASE-012-05"
+      ],
+      "test_case_ids": [
+        "TC-BASE-012-01",
+        "TC-BASE-012-02",
+        "TC-BASE-012-03",
+        "TC-BASE-012-04"
+      ],
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Fabric mod metadata, registries, resource/data packs, config codecs, version gates; integrated logical server is authoritative.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior/resource pack manifests, stable module dependencies, pack metadata/config via world dynamic properties; validate target engine/API versions.",
+        "proof_required": "Create clean worlds, load each target, reject an unsupported version, save/reopen, and verify metadata/migration.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Release/version lifecycle differs; verify clean load, upgrade and unsupported-version rejection."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "PLY-001",
+      "name": "Player attributes and attribute modifiers",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-PLY-001",
+      "acceptance_criteria_ids": [
+        "AC-PLY-001-01",
+        "AC-PLY-001-02"
+      ],
+      "test_case_ids": [
+        "TC-PLY-001-01",
+        "TC-PLY-001-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Server-authoritative player attributes/effects and persistent player attachment data; client HUD receives bounded sync.",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Stable Player/Entity components, effects and player/world dynamic properties; custom state updates through server-side scripts.",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Custom stamina and player-owned persistence may differ in lifecycle and synchronization.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Custom stamina and player-owned persistence may differ in lifecycle and synchronization."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "PLY-002",
+      "name": "Health, absorption, regeneration, damage resistance",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-PLY-002",
+      "acceptance_criteria_ids": [
+        "AC-PLY-002-01",
+        "AC-PLY-002-02"
+      ],
+      "test_case_ids": [
+        "TC-PLY-002-01",
+        "TC-PLY-002-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Server-authoritative player attributes/effects and persistent player attachment data; client HUD receives bounded sync.",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Stable Player/Entity components, effects and player/world dynamic properties; custom state updates through server-side scripts.",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Custom stamina and player-owned persistence may differ in lifecycle and synchronization.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Custom stamina and player-owned persistence may differ in lifecycle and synchronization."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "PLY-003",
+      "name": "Stamina/energy and recovery",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-PLY-003",
+      "acceptance_criteria_ids": [
+        "AC-PLY-003-01",
+        "AC-PLY-003-02"
+      ],
+      "test_case_ids": [
+        "TC-PLY-003-01",
+        "TC-PLY-003-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Server-authoritative player attributes/effects and persistent player attachment data; client HUD receives bounded sync.",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Stable Player/Entity components, effects and player/world dynamic properties; custom state updates through server-side scripts.",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Custom stamina and player-owned persistence may differ in lifecycle and synchronization.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Custom stamina and player-owned persistence may differ in lifecycle and synchronization."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ITEM-001",
+      "name": "Item registry, identifiers, rarity, stack limits",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ITEM-001",
+      "acceptance_criteria_ids": [
+        "AC-ITEM-001-01",
+        "AC-ITEM-001-02"
+      ],
+      "test_case_ids": [
+        "TC-ITEM-001-01",
+        "TC-ITEM-001-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered Item/ItemStack, 26.3 data components, item use hooks and persistent item metadata; dedicated menu/container for custom storage.",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item JSON components plus stable item-use/custom-component events; ItemStack dynamic properties where supported; attachables for worn visuals.",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Per-stack metadata, backpack storage, container UI and item transfer atomicity.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Per-stack metadata, backpack storage, container UI and item transfer atomicity."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ITEM-003",
+      "name": "Food, drinks, consumables, medicine",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ITEM-003",
+      "acceptance_criteria_ids": [
+        "AC-ITEM-003-01",
+        "AC-ITEM-003-02"
+      ],
+      "test_case_ids": [
+        "TC-ITEM-003-01",
+        "TC-ITEM-003-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered Item/ItemStack, 26.3 data components, item use hooks and persistent item metadata; dedicated menu/container for custom storage.",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item JSON components plus stable item-use/custom-component events; ItemStack dynamic properties where supported; attachables for worn visuals.",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Per-stack metadata, backpack storage, container UI and item transfer atomicity.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Per-stack metadata, backpack storage, container UI and item transfer atomicity."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ITEM-005",
+      "name": "Weapons and ammunition",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ITEM-005",
+      "acceptance_criteria_ids": [
+        "AC-ITEM-005-01",
+        "AC-ITEM-005-02"
+      ],
+      "test_case_ids": [
+        "TC-ITEM-005-01",
+        "TC-ITEM-005-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered Item/ItemStack, 26.3 data components, item use hooks and persistent item metadata; dedicated menu/container for custom storage.",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item JSON components plus stable item-use/custom-component events; ItemStack dynamic properties where supported; attachables for worn visuals.",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Per-stack metadata, backpack storage, container UI and item transfer atomicity.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Per-stack metadata, backpack storage, container UI and item transfer atomicity."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ITEM-007",
+      "name": "Backpacks, containers, storage items",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ITEM-007",
+      "acceptance_criteria_ids": [
+        "AC-ITEM-007-01",
+        "AC-ITEM-007-02"
+      ],
+      "test_case_ids": [
+        "TC-ITEM-007-01",
+        "TC-ITEM-007-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered Item/ItemStack, 26.3 data components, item use hooks and persistent item metadata; dedicated menu/container for custom storage.",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item JSON components plus stable item-use/custom-component events; ItemStack dynamic properties where supported; attachables for worn visuals.",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Per-stack metadata, backpack storage, container UI and item transfer atomicity.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Per-stack metadata, backpack storage, container UI and item transfer atomicity."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ITEM-009",
+      "name": "Durability, repair, degradation, quality",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ITEM-009",
+      "acceptance_criteria_ids": [
+        "AC-ITEM-009-01",
+        "AC-ITEM-009-02"
+      ],
+      "test_case_ids": [
+        "TC-ITEM-009-01",
+        "TC-ITEM-009-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered Item/ItemStack, 26.3 data components, item use hooks and persistent item metadata; dedicated menu/container for custom storage.",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item JSON components plus stable item-use/custom-component events; ItemStack dynamic properties where supported; attachables for worn visuals.",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Per-stack metadata, backpack storage, container UI and item transfer atomicity.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Per-stack metadata, backpack storage, container UI and item transfer atomicity."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ITEM-016",
+      "name": "Item/block model, texture, sound, localization references",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ITEM-016",
+      "acceptance_criteria_ids": [
+        "AC-ITEM-016-01",
+        "AC-ITEM-016-02"
+      ],
+      "test_case_ids": [
+        "TC-ITEM-016-01",
+        "TC-ITEM-016-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered Item/ItemStack, 26.3 data components, item use hooks and persistent item metadata; dedicated menu/container for custom storage.",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item JSON components plus stable item-use/custom-component events; ItemStack dynamic properties where supported; attachables for worn visuals.",
+        "proof_required": "Create/move/split/merge/store/retrieve items; test stack identity, capacity, save/reload and duplication/loss.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Per-stack metadata, backpack storage, container UI and item transfer atomicity.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Per-stack metadata, backpack storage, container UI and item transfer atomicity."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "CRAFT-001",
+      "name": "Crafting recipes and recipe categories",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-CRAFT-001",
+      "acceptance_criteria_ids": [
+        "AC-CRAFT-001-01",
+        "AC-CRAFT-001-02"
+      ],
+      "test_case_ids": [
+        "TC-CRAFT-001-01",
+        "TC-CRAFT-001-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Vanilla recipe/data-driven recipe registry; custom recipe serializers only where required; workstation BlockEntity/menu for specialist stations.",
+        "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Recipe JSON and supported custom block components; Script API for bounded interactions. Custom station UI and recipe parity require prototype.",
+        "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Recipe category, station UI and interaction parity; avoid beta-only APIs.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Recipe category, station UI and interaction parity; avoid beta-only APIs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "CRAFT-010",
+      "name": "Loot tables, drops, rewards, weighted outcomes",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-CRAFT-010",
+      "acceptance_criteria_ids": [
+        "AC-CRAFT-010-01",
+        "AC-CRAFT-010-02"
+      ],
+      "test_case_ids": [
+        "TC-CRAFT-010-01",
+        "TC-CRAFT-010-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Vanilla recipe/data-driven recipe registry; custom recipe serializers only where required; workstation BlockEntity/menu for specialist stations.",
+        "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Recipe JSON and supported custom block components; Script API for bounded interactions. Custom station UI and recipe parity require prototype.",
+        "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Recipe category, station UI and interaction parity; avoid beta-only APIs.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Recipe category, station UI and interaction parity; avoid beta-only APIs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-001",
+      "name": "Custom entity registration and attributes",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ENT-001",
+      "acceptance_criteria_ids": [
+        "AC-ENT-001-01",
+        "AC-ENT-001-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-001-01",
+        "TC-ENT-001-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered PathfinderMob entities, attributes, prioritized goals/navigation, server AI and client renderer/model/animation.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-003",
+      "name": "Hostile mobs and enemy archetypes",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ENT-003",
+      "acceptance_criteria_ids": [
+        "AC-ENT-003-01",
+        "AC-ENT-003-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-003-01",
+        "TC-ENT-003-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered PathfinderMob entities, attributes, prioritized goals/navigation, server AI and client renderer/model/animation.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-006",
+      "name": "Entity health, armor, damage, resistances",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ENT-006",
+      "acceptance_criteria_ids": [
+        "AC-ENT-006-01",
+        "AC-ENT-006-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-006-01",
+        "TC-ENT-006-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered PathfinderMob entities, attributes, prioritized goals/navigation, server AI and client renderer/model/animation.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-007",
+      "name": "Navigation, pathfinding, obstacle handling",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ENT-007",
+      "acceptance_criteria_ids": [
+        "AC-ENT-007-01",
+        "AC-ENT-007-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-007-01",
+        "TC-ENT-007-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered PathfinderMob entities, attributes, prioritized goals/navigation, server AI and client renderer/model/animation.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-008",
+      "name": "Target selection, threat, aggro, retreat",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ENT-008",
+      "acceptance_criteria_ids": [
+        "AC-ENT-008-01",
+        "AC-ENT-008-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-008-01",
+        "TC-ENT-008-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered PathfinderMob entities, attributes, prioritized goals/navigation, server AI and client renderer/model/animation.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-012",
+      "name": "Spawning rules, caps, density, despawning",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ENT-012",
+      "acceptance_criteria_ids": [
+        "AC-ENT-012-01",
+        "AC-ENT-012-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-012-01",
+        "TC-ENT-012-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered PathfinderMob entities, attributes, prioritized goals/navigation, server AI and client renderer/model/animation.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-016",
+      "name": "Entity animation, sounds, particles, hitboxes",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ENT-016",
+      "acceptance_criteria_ids": [
+        "AC-ENT-016-01",
+        "AC-ENT-016-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-016-01",
+        "TC-ENT-016-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered PathfinderMob entities, attributes, prioritized goals/navigation, server AI and client renderer/model/animation.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-017",
+      "name": "Persistence, chunk unload/reload, entity data",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ENT-017",
+      "acceptance_criteria_ids": [
+        "AC-ENT-017-01",
+        "AC-ENT-017-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-017-01",
+        "TC-ENT-017-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered PathfinderMob entities, attributes, prioritized goals/navigation, server AI and client renderer/model/animation.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-001",
+      "name": "Damage types and damage calculation",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-COM-001",
+      "acceptance_criteria_ids": [
+        "AC-COM-001-01",
+        "AC-COM-001-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-001-01",
+        "TC-COM-001-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "java": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Server-authoritative hit validation, damage sources, melee/item use, projectile entities, ammo/reload/durability state; custom payloads for client intent/feedback.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item components/events, supported shooter/projectile patterns, Entity.applyDamage and event subscriptions; script-managed ammo/reload. Advanced aim/recoil/animation fidelity is a prototype risk.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Critical: Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-002",
+      "name": "Melee weapons, reach, attack speed, combos",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-COM-002",
+      "acceptance_criteria_ids": [
+        "AC-COM-002-01",
+        "AC-COM-002-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-002-01",
+        "TC-COM-002-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "java": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Server-authoritative hit validation, damage sources, melee/item use, projectile entities, ammo/reload/durability state; custom payloads for client intent/feedback.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item components/events, supported shooter/projectile patterns, Entity.applyDamage and event subscriptions; script-managed ammo/reload. Advanced aim/recoil/animation fidelity is a prototype risk.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Critical: Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-003",
+      "name": "Ranged weapons, projectiles, trajectory",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-COM-003",
+      "acceptance_criteria_ids": [
+        "AC-COM-003-01",
+        "AC-COM-003-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-003-01",
+        "TC-COM-003-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "java": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Server-authoritative hit validation, damage sources, melee/item use, projectile entities, ammo/reload/durability state; custom payloads for client intent/feedback.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item components/events, supported shooter/projectile patterns, Entity.applyDamage and event subscriptions; script-managed ammo/reload. Advanced aim/recoil/animation fidelity is a prototype risk.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Critical: Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-004",
+      "name": "Firearms, ammunition, reload, recoil (if in scope)",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-COM-004",
+      "acceptance_criteria_ids": [
+        "AC-COM-004-01",
+        "AC-COM-004-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-004-01",
+        "TC-COM-004-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "java": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Server-authoritative hit validation, damage sources, melee/item use, projectile entities, ammo/reload/durability state; custom payloads for client intent/feedback.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item components/events, supported shooter/projectile patterns, Entity.applyDamage and event subscriptions; script-managed ammo/reload. Advanced aim/recoil/animation fidelity is a prototype risk.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Critical: Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-010",
+      "name": "Combat feedback, indicators, logs",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-COM-010",
+      "acceptance_criteria_ids": [
+        "AC-COM-010-01",
+        "AC-COM-010-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-010-01",
+        "TC-COM-010-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "java": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Server-authoritative hit validation, damage sources, melee/item use, projectile entities, ammo/reload/durability state; custom payloads for client intent/feedback.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "blocked_unverified",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item components/events, supported shooter/projectile patterns, Entity.applyDamage and event subscriptions; script-managed ammo/reload. Advanced aim/recoil/animation fidelity is a prototype risk.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Critical: Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "WORLD-012",
+      "name": "World border, safe zones, protected areas",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-WORLD-012",
+      "acceptance_criteria_ids": [
+        "AC-WORLD-012-01",
+        "AC-WORLD-012-02"
+      ],
+      "test_case_ids": [
+        "TC-WORLD-012-01",
+        "TC-WORLD-012-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Overworld world data/time, saved level/chunk data, structure templates and spawn/safe-zone registries.",
+        "proof_required": "Load authored map, validate boundaries/safe zones/spawn, advance/pause clock and reset/reopen.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "World/Dimension APIs, world time and dynamic properties, world template plus structure files; avoid custom dimensions.",
+        "proof_required": "Load authored map, validate boundaries/safe zones/spawn, advance/pause clock and reset/reopen.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Clock ownership, spawn safety and reset semantics must survive save/reload on both editions.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Clock ownership, spawn safety and reset semantics must survive save/reload on both editions."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "WORLD-013",
+      "name": "Prepared map integration and spawn placement",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-WORLD-013",
+      "acceptance_criteria_ids": [
+        "AC-WORLD-013-01",
+        "AC-WORLD-013-02"
+      ],
+      "test_case_ids": [
+        "TC-WORLD-013-01",
+        "TC-WORLD-013-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Overworld world data/time, saved level/chunk data, structure templates and spawn/safe-zone registries.",
+        "proof_required": "Load authored map, validate boundaries/safe zones/spawn, advance/pause clock and reset/reopen.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "World/Dimension APIs, world time and dynamic properties, world template plus structure files; avoid custom dimensions.",
+        "proof_required": "Load authored map, validate boundaries/safe zones/spawn, advance/pause clock and reset/reopen.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Clock ownership, spawn safety and reset semantics must survive save/reload on both editions.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Clock ownership, spawn safety and reset semantics must survive save/reload on both editions."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "STRUCT-001",
+      "name": "Structure templates and placement rules",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-STRUCT-001",
+      "acceptance_criteria_ids": [
+        "AC-STRUCT-001-01",
+        "AC-STRUCT-001-02"
+      ],
+      "test_case_ids": [
+        "TC-STRUCT-001-01",
+        "TC-STRUCT-001-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Structure templates and placement pipeline; POI registry in saved level data; native blocks preferred.",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "World template/.mcworld plus .mcstructure/vanilla blocks; POI discovery through script state, tags and in-world signs/markers if custom map UI unavailable.",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Custom map/HUD presentation and POI persistence; three buildings must be genuinely functional.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Custom map/HUD presentation and POI persistence; three buildings must be genuinely functional."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "STRUCT-003",
+      "name": "Houses, shops, workshops, public buildings",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-STRUCT-003",
+      "acceptance_criteria_ids": [
+        "AC-STRUCT-003-01",
+        "AC-STRUCT-003-02"
+      ],
+      "test_case_ids": [
+        "TC-STRUCT-003-01",
+        "TC-STRUCT-003-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Structure templates and placement pipeline; POI registry in saved level data; native blocks preferred.",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "World template/.mcworld plus .mcstructure/vanilla blocks; POI discovery through script state, tags and in-world signs/markers if custom map UI unavailable.",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Custom map/HUD presentation and POI persistence; three buildings must be genuinely functional.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Custom map/HUD presentation and POI persistence; three buildings must be genuinely functional."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "STRUCT-008",
+      "name": "Loot, spawners, traps, secrets",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-STRUCT-008",
+      "acceptance_criteria_ids": [
+        "AC-STRUCT-008-01",
+        "AC-STRUCT-008-02"
+      ],
+      "test_case_ids": [
+        "TC-STRUCT-008-01",
+        "TC-STRUCT-008-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Structure templates and placement pipeline; POI registry in saved level data; native blocks preferred.",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "World template/.mcworld plus .mcstructure/vanilla blocks; POI discovery through script state, tags and in-world signs/markers if custom map UI unavailable.",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Custom map/HUD presentation and POI persistence; three buildings must be genuinely functional.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Custom map/HUD presentation and POI persistence; three buildings must be genuinely functional."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "STRUCT-010",
+      "name": "POI discovery, map markers, exploration rewards",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-STRUCT-010",
+      "acceptance_criteria_ids": [
+        "AC-STRUCT-010-01",
+        "AC-STRUCT-010-02"
+      ],
+      "test_case_ids": [
+        "TC-STRUCT-010-01",
+        "TC-STRUCT-010-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Structure templates and placement pipeline; POI registry in saved level data; native blocks preferred.",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "World template/.mcworld plus .mcstructure/vanilla blocks; POI discovery through script state, tags and in-world signs/markers if custom map UI unavailable.",
+        "proof_required": "Enter and loot Market/Hospital/Police Station; each POI discovered once; save/reopen preserves state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Custom map/HUD presentation and POI persistence; three buildings must be genuinely functional.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Custom map/HUD presentation and POI persistence; three buildings must be genuinely functional."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-001",
+      "name": "HUD layout and information hierarchy",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-UI-001",
+      "acceptance_criteria_ids": [
+        "AC-UI-001-01",
+        "AC-UI-001-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-001-01",
+        "TC-UI-001-02"
+      ],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "supported_with_surface_limits",
+        "mechanism": "Client HUD overlay, Screen/Menu/AbstractContainerMenu, synced server containers, keybinds and localization.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "alternative_required",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Stable server-ui forms and native actionbar/title/chat/scoreboard surfaces; no assumption of arbitrary custom HUD or Java-like inventory grid under stable API.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-002",
+      "name": "Menus, screens, tabs, navigation",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-UI-002",
+      "acceptance_criteria_ids": [
+        "AC-UI-002-01",
+        "AC-UI-002-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-002-01",
+        "TC-UI-002-02"
+      ],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "supported_with_surface_limits",
+        "mechanism": "Client HUD overlay, Screen/Menu/AbstractContainerMenu, synced server containers, keybinds and localization.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "alternative_required",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Stable server-ui forms and native actionbar/title/chat/scoreboard surfaces; no assumption of arbitrary custom HUD or Java-like inventory grid under stable API.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-003",
+      "name": "Inventory and container interfaces",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-UI-003",
+      "acceptance_criteria_ids": [
+        "AC-UI-003-01",
+        "AC-UI-003-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-003-01",
+        "TC-UI-003-02"
+      ],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "supported_with_surface_limits",
+        "mechanism": "Client HUD overlay, Screen/Menu/AbstractContainerMenu, synced server containers, keybinds and localization.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "alternative_required",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Stable server-ui forms and native actionbar/title/chat/scoreboard surfaces; no assumption of arbitrary custom HUD or Java-like inventory grid under stable API.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-008",
+      "name": "Tooltips, prompts, contextual help",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-UI-008",
+      "acceptance_criteria_ids": [
+        "AC-UI-008-01",
+        "AC-UI-008-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-008-01",
+        "TC-UI-008-02"
+      ],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "supported_with_surface_limits",
+        "mechanism": "Client HUD overlay, Screen/Menu/AbstractContainerMenu, synced server containers, keybinds and localization.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "alternative_required",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Stable server-ui forms and native actionbar/title/chat/scoreboard surfaces; no assumption of arbitrary custom HUD or Java-like inventory grid under stable API.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested_high_risk",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-001",
+      "name": "Art direction and visual style guide",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ASSET-001",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-001-01",
+        "AC-ASSET-001-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-001-01",
+        "TC-ASSET-001-02"
+      ],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Java item/entity model, texture, animation/render pipeline and sound assets packaged in mod/resource assets.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Resource-pack item textures, attachables, entity geometry, animation/render controllers, sounds and localization.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-002",
+      "name": "Item and block textures/models",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ASSET-002",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-002-01",
+        "AC-ASSET-002-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-002-01",
+        "TC-ASSET-002-02"
+      ],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Java item/entity model, texture, animation/render pipeline and sound assets packaged in mod/resource assets.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Resource-pack item textures, attachables, entity geometry, animation/render controllers, sounds and localization.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-003",
+      "name": "Entity models, rigs, animations",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ASSET-003",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-003-01",
+        "AC-ASSET-003-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-003-01",
+        "TC-ASSET-003-02"
+      ],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Java item/entity model, texture, animation/render pipeline and sound assets packaged in mod/resource assets.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Resource-pack item textures, attachables, entity geometry, animation/render controllers, sounds and localization.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-005",
+      "name": "GUI textures, icons, fonts",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ASSET-005",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-005-01",
+        "AC-ASSET-005-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-005-01",
+        "TC-ASSET-005-02"
+      ],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Java item/entity model, texture, animation/render pipeline and sound assets packaged in mod/resource assets.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Resource-pack item textures, attachables, entity geometry, animation/render controllers, sounds and localization.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-008",
+      "name": "Item, block, entity, weapon, vehicle sounds",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ASSET-008",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-008-01",
+        "AC-ASSET-008-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-008-01",
+        "TC-ASSET-008-02"
+      ],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Java item/entity model, texture, animation/render pipeline and sound assets packaged in mod/resource assets.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Resource-pack item textures, attachables, entity geometry, animation/render controllers, sounds and localization.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-011",
+      "name": "Asset attribution, formats, optimization",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ASSET-011",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-011-01",
+        "AC-ASSET-011-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-011-01",
+        "TC-ASSET-011-02"
+      ],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Java item/entity model, texture, animation/render pipeline and sound assets packaged in mod/resource assets.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Resource-pack item textures, attachables, entity geometry, animation/render controllers, sounds and localization.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ASSET-012",
+      "name": "Resource-pack compatibility and fallback",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-ASSET-012",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-012-01",
+        "AC-ASSET-012-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-012-01",
+        "TC-ASSET-012-02"
+      ],
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Java item/entity model, texture, animation/render pipeline and sound assets packaged in mod/resource assets.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Resource-pack item textures, attachables, entity geometry, animation/render controllers, sounds and localization.",
+        "proof_required": "Import clean packs/mod, render all required zombie/item assets, verify sound/localization and missing-asset fallback.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Separate rig/model formats and animation capabilities; visual equivalence is not source equivalence."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-001",
+      "name": "Schema and manifest validation",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-001",
+      "acceptance_criteria_ids": [
+        "AC-QA-001-01",
+        "AC-QA-001-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-001-01",
+        "TC-QA-001-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-002",
+      "name": "Identifier, registry, and reference validation",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-002",
+      "acceptance_criteria_ids": [
+        "AC-QA-002-01",
+        "AC-QA-002-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-002-01",
+        "TC-QA-002-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-003",
+      "name": "Dependency graph and cycle detection",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-003",
+      "acceptance_criteria_ids": [
+        "AC-QA-003-01",
+        "AC-QA-003-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-003-01",
+        "TC-QA-003-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-004",
+      "name": "Version and loader compatibility checks",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-004",
+      "acceptance_criteria_ids": [
+        "AC-QA-004-01",
+        "AC-QA-004-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-004-01",
+        "TC-QA-004-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-005",
+      "name": "Static analysis and code quality",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-005",
+      "acceptance_criteria_ids": [
+        "AC-QA-005-01",
+        "AC-QA-005-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-005-01",
+        "TC-QA-005-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-006",
+      "name": "Unit tests for isolated logic",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-006",
+      "acceptance_criteria_ids": [
+        "AC-QA-006-01",
+        "AC-QA-006-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-006-01",
+        "TC-QA-006-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-007",
+      "name": "Integration tests across components",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-007",
+      "acceptance_criteria_ids": [
+        "AC-QA-007-01",
+        "AC-QA-007-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-007-01",
+        "TC-QA-007-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-008",
+      "name": "Build tests for each deliverable",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-008",
+      "acceptance_criteria_ids": [
+        "AC-QA-008-01",
+        "AC-QA-008-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-008-01",
+        "TC-QA-008-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-010",
+      "name": "World creation/load test",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-010",
+      "acceptance_criteria_ids": [
+        "AC-QA-010-01",
+        "AC-QA-010-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-010-01",
+        "TC-QA-010-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-011",
+      "name": "In-game feature acceptance tests",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-011",
+      "acceptance_criteria_ids": [
+        "AC-QA-011-01",
+        "AC-QA-011-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-011-01",
+        "TC-QA-011-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-013",
+      "name": "Save/reload and migration tests",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-013",
+      "acceptance_criteria_ids": [
+        "AC-QA-013-01",
+        "AC-QA-013-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-013-01",
+        "TC-QA-013-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-017",
+      "name": "Test evidence, logs, reproducibility",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-017",
+      "acceptance_criteria_ids": [
+        "AC-QA-017-01",
+        "AC-QA-017-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-017-01",
+        "TC-QA-017-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-018",
+      "name": "Known limitations and untested areas register",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-QA-018",
+      "acceptance_criteria_ids": [
+        "AC-QA-018-01",
+        "AC-QA-018-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-018-01",
+        "TC-QA-018-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-001",
+      "name": "Source project folder structure",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-SHIP-001",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-001-01",
+        "AC-SHIP-001-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-001-01",
+        "TC-SHIP-001-02"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Reproducible Gradle build; JAR plus optional datapack/resource/world/source bundle; dependency/install metadata and hashes.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Separate behavior/resource packs and .mcaddon/.mcworld exports; UUID/dependency/version manifest validation and clean-import test.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Different install/package lifecycle; successful archive creation is not proof of playable installation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-002",
+      "name": "Reproducible build configuration",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-SHIP-002",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-002-01",
+        "AC-SHIP-002-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-002-01",
+        "TC-SHIP-002-02"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Reproducible Gradle build; JAR plus optional datapack/resource/world/source bundle; dependency/install metadata and hashes.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Separate behavior/resource packs and .mcaddon/.mcworld exports; UUID/dependency/version manifest validation and clean-import test.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Different install/package lifecycle; successful archive creation is not proof of playable installation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-003",
+      "name": "Mod JAR / plugin JAR / add-on package",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-SHIP-003",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-003-01",
+        "AC-SHIP-003-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-003-01",
+        "TC-SHIP-003-02"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Reproducible Gradle build; JAR plus optional datapack/resource/world/source bundle; dependency/install metadata and hashes.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Separate behavior/resource packs and .mcaddon/.mcworld exports; UUID/dependency/version manifest validation and clean-import test.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Different install/package lifecycle; successful archive creation is not proof of playable installation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-004",
+      "name": "Datapack and resource-pack exports",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-SHIP-004",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-004-01",
+        "AC-SHIP-004-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-004-01",
+        "TC-SHIP-004-02"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Reproducible Gradle build; JAR plus optional datapack/resource/world/source bundle; dependency/install metadata and hashes.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Separate behavior/resource packs and .mcaddon/.mcworld exports; UUID/dependency/version manifest validation and clean-import test.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Different install/package lifecycle; successful archive creation is not proof of playable installation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-005",
+      "name": "World/map export and required metadata",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-SHIP-005",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-005-01",
+        "AC-SHIP-005-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-005-01",
+        "TC-SHIP-005-02"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Reproducible Gradle build; JAR plus optional datapack/resource/world/source bundle; dependency/install metadata and hashes.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Separate behavior/resource packs and .mcaddon/.mcworld exports; UUID/dependency/version manifest validation and clean-import test.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Different install/package lifecycle; successful archive creation is not proof of playable installation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-006",
+      "name": "Dependency and installation instructions",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-SHIP-006",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-006-01",
+        "AC-SHIP-006-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-006-01",
+        "TC-SHIP-006-02"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Reproducible Gradle build; JAR plus optional datapack/resource/world/source bundle; dependency/install metadata and hashes.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Separate behavior/resource packs and .mcaddon/.mcworld exports; UUID/dependency/version manifest validation and clean-import test.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Different install/package lifecycle; successful archive creation is not proof of playable installation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-008",
+      "name": "ZIP bundle with editable sources",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-SHIP-008",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-008-01",
+        "AC-SHIP-008-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-008-01",
+        "TC-SHIP-008-02"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Reproducible Gradle build; JAR plus optional datapack/resource/world/source bundle; dependency/install metadata and hashes.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Separate behavior/resource packs and .mcaddon/.mcworld exports; UUID/dependency/version manifest validation and clean-import test.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Different install/package lifecycle; successful archive creation is not proof of playable installation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-010",
+      "name": "Checksums and artifact manifest",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-SHIP-010",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-010-01",
+        "AC-SHIP-010-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-010-01",
+        "TC-SHIP-010-02"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Reproducible Gradle build; JAR plus optional datapack/resource/world/source bundle; dependency/install metadata and hashes.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Separate behavior/resource packs and .mcaddon/.mcworld exports; UUID/dependency/version manifest validation and clean-import test.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Different install/package lifecycle; successful archive creation is not proof of playable installation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-011",
+      "name": "Clean-install verification",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-SHIP-011",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-011-01",
+        "AC-SHIP-011-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-011-01",
+        "TC-SHIP-011-02"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Reproducible Gradle build; JAR plus optional datapack/resource/world/source bundle; dependency/install metadata and hashes.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Separate behavior/resource packs and .mcaddon/.mcworld exports; UUID/dependency/version manifest validation and clean-import test.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Different install/package lifecycle; successful archive creation is not proof of playable installation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-012",
+      "name": "Final playable acceptance checklist",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "first_slice_scope": "candidate_tier_a_not_approved",
+      "requirement_id": "REQ-SHIP-012",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-012-01",
+        "AC-SHIP-012-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-012-01",
+        "TC-SHIP-012-02"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Reproducible Gradle build; JAR plus optional datapack/resource/world/source bundle; dependency/install metadata and hashes.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "supported_candidate",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Separate behavior/resource packs and .mcaddon/.mcworld exports; UUID/dependency/version manifest validation and clean-import test.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "not_tested",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Different install/package lifecycle; successful archive creation is not proof of playable installation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "PLY-004",
+      "name": "Hunger, thirst, temperature, fatigue, hygiene (optional survival modules)",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "first_slice_scope": "tier_b_expanded_release_not_in_first_playable",
+      "requirement_id": "REQ-PLY-004",
+      "acceptance_criteria_ids": [
+        "AC-PLY-004-01",
+        "AC-PLY-004-02"
+      ],
+      "test_case_ids": [
+        "TC-PLY-004-01",
+        "TC-PLY-004-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md",
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Server-authoritative player attributes/effects and persistent player attachment data; client HUD receives bounded sync.",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Stable Player/Entity components, effects and player/world dynamic properties; custom state updates through server-side scripts.",
+        "proof_required": "Apply damage/effects/stamina transitions, disconnect/rejoin, save/reopen, and compare normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "deferred",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Custom stamina and player-owned persistence may differ in lifecycle and synchronization.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Custom stamina and player-owned persistence may differ in lifecycle and synchronization."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "CRAFT-004",
+      "name": "Custom workstations and interfaces",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "first_slice_scope": "tier_b_expanded_release_not_in_first_playable",
+      "requirement_id": "REQ-CRAFT-004",
+      "acceptance_criteria_ids": [
+        "AC-CRAFT-004-01",
+        "AC-CRAFT-004-02"
+      ],
+      "test_case_ids": [
+        "TC-CRAFT-004-01",
+        "TC-CRAFT-004-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Vanilla recipe/data-driven recipe registry; custom recipe serializers only where required; workstation BlockEntity/menu for specialist stations.",
+        "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Recipe JSON and supported custom block components; Script API for bounded interactions. Custom station UI and recipe parity require prototype.",
+        "proof_required": "Craft vanilla-table recipe and specialist recipe, reject invalid ingredients, verify exact input/output conservation.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "deferred",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Recipe category, station UI and interaction parity; avoid beta-only APIs.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Recipe category, station UI and interaction parity; avoid beta-only APIs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "ENT-011",
+      "name": "Day/night, weather, biome, and event reactions",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "first_slice_scope": "tier_b_expanded_release_not_in_first_playable",
+      "requirement_id": "REQ-ENT-011",
+      "acceptance_criteria_ids": [
+        "AC-ENT-011-01",
+        "AC-ENT-011-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-011-01",
+        "TC-ENT-011-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Registered PathfinderMob entities, attributes, prioritized goals/navigation, server AI and client renderer/model/animation.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Behavior-pack entity JSON, built-in behavior/navigation components, component groups/events, resource-pack client entity/geometry/animations; Script API for encounter orchestration.",
+        "proof_required": "Run wall/door navigation, target acquisition, sound attraction, attack cooldown, despawn and chunk reload fixtures.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "deferred",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Navigation/targeting tuning and AI behavior can differ despite shared archetype IDs."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-011",
+      "name": "Loot, death drops, durability and repair rules",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "first_slice_scope": "tier_b_expanded_release_not_in_first_playable",
+      "requirement_id": "REQ-COM-011",
+      "acceptance_criteria_ids": [
+        "AC-COM-011-01",
+        "AC-COM-011-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-011-01",
+        "TC-COM-011-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Server-authoritative hit validation, damage sources, melee/item use, projectile entities, ammo/reload/durability state; custom payloads for client intent/feedback.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item components/events, supported shooter/projectile patterns, Entity.applyDamage and event subscriptions; script-managed ammo/reload. Advanced aim/recoil/animation fidelity is a prototype risk.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "deferred",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Critical: Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "COM-012",
+      "name": "Balance configuration and difficulty scaling",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "first_slice_scope": "tier_b_expanded_release_not_in_first_playable",
+      "requirement_id": "REQ-COM-012",
+      "acceptance_criteria_ids": [
+        "AC-COM-012-01",
+        "AC-COM-012-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-012-01",
+        "TC-COM-012-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Server-authoritative hit validation, damage sources, melee/item use, projectile entities, ammo/reload/durability state; custom payloads for client intent/feedback.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Custom item components/events, supported shooter/projectile patterns, Entity.applyDamage and event subscriptions; script-managed ammo/reload. Advanced aim/recoil/animation fidelity is a prototype risk.",
+        "proof_required": "Test melee reach, shot direction/range/LOS, ammo atomicity, duplicate requests, durability, noise event and reload.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "deferred",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Critical: Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock aim input, recoil/camera control, hit validation, projectile trajectory and weapon animation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "WORLD-010",
+      "name": "Day/night cycle and time rules",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "first_slice_scope": "tier_b_expanded_release_not_in_first_playable",
+      "requirement_id": "REQ-WORLD-010",
+      "acceptance_criteria_ids": [
+        "AC-WORLD-010-01",
+        "AC-WORLD-010-02"
+      ],
+      "test_case_ids": [
+        "TC-WORLD-010-01",
+        "TC-WORLD-010-02"
+      ],
+      "primary_specification": "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Overworld world data/time, saved level/chunk data, structure templates and spawn/safe-zone registries.",
+        "proof_required": "Load authored map, validate boundaries/safe zones/spawn, advance/pause clock and reset/reopen.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "World/Dimension APIs, world time and dynamic properties, world template plus structure files; avoid custom dimensions.",
+        "proof_required": "Load authored map, validate boundaries/safe zones/spawn, advance/pause clock and reset/reopen.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "deferred",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Clock ownership, spawn safety and reset semantics must survive save/reload on both editions.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Clock ownership, spawn safety and reset semantics must survive save/reload on both editions."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-004",
+      "name": "Crafting, machine, vehicle interfaces",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "first_slice_scope": "tier_b_expanded_release_not_in_first_playable",
+      "requirement_id": "REQ-UI-004",
+      "acceptance_criteria_ids": [
+        "AC-UI-004-01",
+        "AC-UI-004-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-004-01",
+        "TC-UI-004-02"
+      ],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "supported_with_surface_limits",
+        "mechanism": "Client HUD overlay, Screen/Menu/AbstractContainerMenu, synced server containers, keybinds and localization.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Stable server-ui forms and native actionbar/title/chat/scoreboard surfaces; no assumption of arbitrary custom HUD or Java-like inventory grid under stable API.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "deferred",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-006",
+      "name": "Settings and configuration screens",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "first_slice_scope": "tier_b_expanded_release_not_in_first_playable",
+      "requirement_id": "REQ-UI-006",
+      "acceptance_criteria_ids": [
+        "AC-UI-006-01",
+        "AC-UI-006-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-006-01",
+        "TC-UI-006-02"
+      ],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "supported_with_surface_limits",
+        "mechanism": "Client HUD overlay, Screen/Menu/AbstractContainerMenu, synced server containers, keybinds and localization.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Stable server-ui forms and native actionbar/title/chat/scoreboard surfaces; no assumption of arbitrary custom HUD or Java-like inventory grid under stable API.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "deferred",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "UI-012",
+      "name": "Localization and language fallback",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "first_slice_scope": "tier_b_expanded_release_not_in_first_playable",
+      "requirement_id": "REQ-UI-012",
+      "acceptance_criteria_ids": [
+        "AC-UI-012-01",
+        "AC-UI-012-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-012-01",
+        "TC-UI-012-02"
+      ],
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "supported_with_surface_limits",
+        "mechanism": "Client HUD overlay, Screen/Menu/AbstractContainerMenu, synced server containers, keybinds and localization.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "conditional_prototype_required",
+        "mechanism": "Stable server-ui forms and native actionbar/title/chat/scoreboard surfaces; no assumption of arbitrary custom HUD or Java-like inventory grid under stable API.",
+        "proof_required": "Validate readable survival status, prompts, backpack interaction and station flow on supported devices.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "deferred",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "High: Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Bedrock cannot be assumed to reproduce Java custom HUD, inventory grid or input behavior."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-014",
+      "name": "Performance profiling and memory tests",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "first_slice_scope": "tier_b_expanded_release_not_in_first_playable",
+      "requirement_id": "REQ-QA-014",
+      "acceptance_criteria_ids": [
+        "AC-QA-014-01",
+        "AC-QA-014-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-014-01",
+        "TC-QA-014-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "deferred",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "QA-015",
+      "name": "Crash, exploit, duplication, and abuse tests",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "first_slice_scope": "tier_b_expanded_release_not_in_first_playable",
+      "requirement_id": "REQ-QA-015",
+      "acceptance_criteria_ids": [
+        "AC-QA-015-01",
+        "AC-QA-015-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-015-01",
+        "TC-QA-015-02"
+      ],
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Gradle/Fabric compile, unit/integration tests, GameTests where supported, headless/server launch and in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "JSON/schema validation, TypeScript compile against exact 2.11.0 typings, pack import/load, scripted assertions and manual in-game evidence.",
+        "proof_required": "Execute all mapped cases on target runtimes and retain logs, versions, artifact hashes and normalized state.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "deferred",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Automation depth differs; Bedrock runtime harness availability remains unresolved.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Automation depth differs; Bedrock runtime harness availability remains unresolved."
+      ],
+      "implementation_state": "not_implemented_verified"
+    },
+    {
+      "feature_id": "SHIP-009",
+      "name": "Versioning, changelog, release notes",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "first_slice_scope": "tier_b_expanded_release_not_in_first_playable",
+      "requirement_id": "REQ-SHIP-009",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-009-01",
+        "AC-SHIP-009-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-009-01",
+        "TC-SHIP-009-02"
+      ],
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "java": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Reproducible Gradle build; JAR plus optional datapack/resource/world/source bundle; dependency/install metadata and hashes.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "bedrock": {
+        "decision_status": "not_in_first_slice",
+        "source_assessment": "documented_pattern_candidate",
+        "mechanism": "Separate behavior/resource packs and .mcaddon/.mcworld exports; UUID/dependency/version manifest validation and clean-import test.",
+        "proof_required": "Build from clean checkout, verify hashes, install into clean target profile/world and load without manual repair.",
+        "evidence_status": "not_proven"
+      },
+      "parity": {
+        "status": "deferred",
+        "normalized_contract": "shared gameplay contract; platform-specific implementation and presentation permitted",
+        "proof_required": "Run the same feature fixture independently on Java and Bedrock; compare authoritative normalized outcomes and retain both evidence records."
+      },
+      "risk": "Medium: Different install/package lifecycle; successful archive creation is not proof of playable installation.",
+      "dependencies": [],
+      "unresolved_decisions": [
+        "Different install/package lifecycle; successful archive creation is not proof of playable installation."
+      ],
+      "implementation_state": "not_implemented_verified"
+    }
+  ]
+}
