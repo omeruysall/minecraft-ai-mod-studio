@@ -205,3 +205,8 @@ The 84 proposed IDs are now sequenced in `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_T
 - Tier B — Expanded first release: 12 IDs.
 
 This is a proposed partition, not a scope approval. Food/thirst and day/night remain project-confirmed requirements; their full gameplay modules are placed in Tier B pending explicit first-slice approval. The new review also identifies 25 proposed incoming dependency edges from feature IDs outside the 84-candidate set. Those dependency-closure gaps must be resolved before scope freeze.
+
+
+## 7. Machine-readable tier map
+
+The exact 84-ID partition and dependency closure recommendations are encoded in `schemas/zombie-invasion-first-slice-scope-map.v1.json`. The readable two-tier acceptance and gate specification remains `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md`. Both remain proposals pending user approval.
