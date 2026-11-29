@@ -310,3 +310,12 @@ Current documentation research is recorded in `docs/ZOMBIE_INVASION_TARGET_TOOLC
 - The manifest records these candidates and keeps build verification false. Java and Bedrock runtime tests remain separate and not run.
 
 No implementation or compatibility pass is claimed.
+
+
+## 25. Two-tier first-slice integration audit
+
+The proposed Tier A/Tier B partition is recorded in `docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md`. It statically partitions all 84 candidate IDs into 72 Tier A and 12 Tier B IDs with no duplicate, missing, extra, or Tier A-to-Tier B dependency edge.
+
+The more important integration finding is the 25 proposed incoming dependency edges from outside the candidate set. These include compatibility/runtime foundations, material and item definitions, world/structure foundations, UI dependencies, and vehicle-linked asset/UI edges. The latter must be marked non-applicable or separated rather than silently introducing vehicles into the first slice. Scope closure remains blocked until every incoming edge is resolved through explicit feature promotion or a bounded sub-capability with acceptance criteria and tests.
+
+This is a static design audit against matrix v1.3.0, not runtime evidence. No feature has been implemented or tested by this audit.
