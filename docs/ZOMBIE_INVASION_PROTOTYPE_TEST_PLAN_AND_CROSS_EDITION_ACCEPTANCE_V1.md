@@ -538,3 +538,15 @@ Each evidence entry must include:
 | Cross-edition parity evidence | 0 |
 
 **No implementation claim:** this document and JSON are test designs only. They do not indicate that code, builds, imports, or in-game tests exist or have succeeded. Manifest revision 1 remains unapproved.
+
+
+## 16. Case-level traceability closure
+
+The machine-readable test plan now maps each of the 62 prototype cases to:
+- one or more candidate feature IDs;
+- requirement IDs;
+- acceptance-criteria IDs;
+- existing catalog test-case IDs (kept distinct from the new prototype case ID);
+- primary specification paths.
+
+All 62 cases have mappings, and the mapped feature IDs remain inside the 84-ID candidate set. This closes the **case-to-feature/requirement/acceptance reference mapping** for this test-plan revision. It does not mean the catalog's target-specific acceptance criteria have been executed or that Java/Bedrock coverage status has changed.
