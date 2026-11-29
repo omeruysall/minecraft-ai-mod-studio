@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/omeruysall/minecraft-ai-mod-studio/blob/main/schemas/zombie-invasion-test-execution-evidence.v1.schema.json",
+  "title": "Zombie Invasion Test Execution Evidence Record",
+  "description": "Draft schema for one immutable test-case attempt on one Minecraft target. A valid record is evidence metadata, not proof that its assertions are truthful.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "suite_id",
+    "suite_revision",
+    "case_id",
+    "attempt",
+    "target_edition",
+    "result",
+    "project_revision",
+    "manifest_revision",
+    "fixture_id",
+    "seed",
+    "runtime",
+    "started_at",
+    "ended_at",
+    "assertions",
+    "artifacts",
+    "evidence_integrity"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "suite_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "suite_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^P-0[1-8]-[A-Z0-9-]+$"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "target_edition": {
+      "enum": [
+        "java",
+        "bedrock"
+      ]
+    },
+    "result": {
+      "enum": [
+        "queued",
+        "running",
+        "passed",
+        "failed",
+        "blocked",
+        "skipped",
+        "not_run"
+      ]
+    },
+    "project_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manifest_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "manifest_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "fixture_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minecraft_version",
+        "platform_toolchain"
+      ],
+      "properties": {
+        "minecraft_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platform_toolchain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "loader_or_api_version": {
+          "type": "string"
+        },
+        "jdk_version": {
+          "type": "string"
+        },
+        "gradle_version": {
+          "type": "string"
+        },
+        "node_version": {
+          "type": "string"
+        },
+        "typescript_version": {
+          "type": "string"
+        },
+        "experimental_apis_enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runner_id",
+        "runner_version"
+      ],
+      "properties": {
+        "runner_id": {
+          "type": "string"
+        },
+        "runner_version": {
+          "type": "string"
+        },
+        "environment_profile": {
+          "type": "string"
+        }
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "assertion_id",
+          "result"
+        ],
+        "properties": {
+          "assertion_id": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "passed",
+              "failed",
+              "blocked",
+              "not_evaluated"
+            ]
+          },
+          "expected": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "object",
+              "array",
+              "null"
+            ]
+          },
+          "actual": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "object",
+              "array",
+              "null"
+            ]
+          },
+          "details": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "normalized_initial_state": {
+      "type": "object"
+    },
+    "normalized_final_state": {
+      "type": "object"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "kind",
+          "filename",
+          "sha256"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "build",
+              "log",
+              "crash_report",
+              "content_log",
+              "screenshot",
+              "video",
+              "state_snapshot",
+              "test_report",
+              "other"
+            ]
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "BUILD",
+            "DEPENDENCY",
+            "SCHEMA",
+            "API_UNSUPPORTED",
+            "IMPORT_LOAD",
+            "RUNTIME_CRASH",
+            "ASSERTION",
+            "STATE_CORRUPTION",
+            "DUPLICATION",
+            "LOSS",
+            "PARITY",
+            "PERFORMANCE",
+            "INFRASTRUCTURE",
+            "EVIDENCE_INTEGRITY"
+          ]
+        },
+        "stage": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "reproduction_steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocks_gate": {
+          "type": "boolean"
+        }
+      }
+    },
+    "retry_of_run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "evidence_integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_hashes_verified",
+        "runtime_versions_recorded",
+        "fixture_recorded"
+      ],
+      "properties": {
+        "artifact_hashes_verified": {
+          "type": "boolean"
+        },
+        "runtime_versions_recorded": {
+          "type": "boolean"
+        },
+        "fixture_recorded": {
+          "type": "boolean"
+        },
+        "evidence_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
