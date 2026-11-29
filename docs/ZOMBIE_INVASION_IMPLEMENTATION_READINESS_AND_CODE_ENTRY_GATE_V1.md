@@ -269,3 +269,13 @@ Code entry remains blocked until scope and dependency dispositions are approved,
 The prototype test plan's 62 cases now each link to candidate feature IDs, requirement IDs, acceptance-criteria IDs, existing catalog test-case IDs and primary specification paths. All linked feature IDs are within the 84-ID two-tier candidate set.
 
 This closes the reference mapping for the test-plan cases only. It does not change the feature catalog's Java/Bedrock target coverage from `not_assessed`, does not create runtime evidence, and does not approve the manifest. All test cases remain `not_run`.
+
+
+
+## 20. Automated test runner architecture gate
+
+The automation architecture is specified in `docs/ZOMBIE_INVASION_AUTOMATED_TEST_EXECUTION_AND_EVIDENCE_PIPELINE_SPEC_V1.md`.
+
+Before implementation, pin the exact Java build/test toolchain, prove the Fabric 26.3 integration-test mechanism, select an automatable licensed Bedrock runtime, resolve the in-world harness, approve evidence retention and reference hardware budgets, and close the Bedrock backpack/UI and firearm input feasibility gates. Java and Bedrock runners must remain independent and emit the same normalized evidence contract.
+
+This document is architecture only. No runner, CI workflow, fixture engine, evidence store, build or game test has been implemented or executed. The code-entry gate remains closed.
