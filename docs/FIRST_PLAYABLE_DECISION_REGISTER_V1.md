@@ -627,3 +627,12 @@ The design requires immutable per-attempt evidence, artifact hashes, exact toolc
 Created `schemas/zombie-invasion-test-execution-evidence.v1.schema.json` and linked it from the automation pipeline specification. It defines one target-specific test attempt with run/case identity, fixture and seed, runtime versions, assertion outcomes, normalized state, artifact SHA-256 values, failure category, retry linkage and evidence-integrity flags.
 
 The file parses as JSON. A formal JSON Schema validator has not been run, and no real test evidence record has been produced. This schema is a draft, not proof of execution.
+
+
+## 62. Feature-level Java/Bedrock compatibility decisions (2026-11-29)
+
+Created `docs/ZOMBIE_INVASION_FEATURE_LEVEL_JAVA_BEDROCK_COMPATIBILITY_DECISIONS_V1.md` and its machine-readable companion `schemas/zombie-invasion-feature-platform-decisions.v1.json`.
+
+The register classifies all 84 candidate feature IDs individually against Java 26.3 + Fabric and Bedrock 26.60 + stable Script API 2.11.0. Current design counts: Java 67 supported candidates, 5 blocked/unverified, 12 Tier B deferred; Bedrock 55 supported candidates, 4 requiring a platform-native alternative, 13 blocked/unverified, 12 Tier B deferred. These are design dispositions, not runtime support claims. Every feature remains `not_proven`; zero features have verified parity.
+
+Highest-risk gates include Bedrock backpack/container storage, Bedrock combat input/aim/recoil, custom UI parity, specialist crafting interfaces, persistence and runtime automation. Tier A/Tier B assignments remain proposed and unapproved. The feature catalog's broad target coverage remains `not_assessed`; this register does not silently upgrade catalog status or approve the manifest. No source implementation or runtime test was performed.
