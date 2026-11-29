@@ -228,3 +228,8 @@ Status remains blocked:
 - 0 Java/Bedrock acceptance evidence.
 
 Convert approved dispositions into revision-bound manifest records, or promote the corresponding feature IDs. Until then, do not declare dependency closure complete or enter code generation.
+
+
+## 15. Machine-readable scope map
+
+The 72/12 proposed tier partition and 25 external dependency edges are also recorded in `schemas/zombie-invasion-first-slice-scope-map.v1.json`. It is a review artifact linked to manifest revision 1; it does not approve scope or close dependencies. All 13 external prerequisite dispositions remain proposed and require explicit approval plus target-specific acceptance evidence.
