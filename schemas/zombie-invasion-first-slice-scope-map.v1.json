@@ -1,0 +1,2181 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZOMBIE-INVASION-FIRST-SLICE-SCOPE-MAP",
+  "status": "proposed_not_approved",
+  "created_at": "2026-11-29",
+  "source_manifest": {
+    "path": "schemas/zombie-invasion.project-manifest.v2.draft.json",
+    "revision": 1,
+    "digest": "99d8165b07479f502c770d863a6bca89bd667544e5088fc199475a03f11fedf6",
+    "approval_state": "not_approved"
+  },
+  "source_feature_matrix": {
+    "path": "catalogs/feature-traceability-matrix.v1.json",
+    "version": "1.3.0"
+  },
+  "source_scope_spec": "docs/ZOMBIE_INVASION_FIRST_SLICE_TWO_TIER_SCOPE_AND_GATES_V1.md",
+  "target_profiles": [
+    {
+      "id": "java-26-3-fabric",
+      "edition": "java",
+      "minecraft_version": "26.3",
+      "loader": "fabric"
+    },
+    {
+      "id": "bedrock-26-60",
+      "edition": "bedrock",
+      "minecraft_version": "26.60",
+      "script_api": "@minecraft/server 2.11.0 when required",
+      "experimental_apis": false
+    }
+  ],
+  "summary": {
+    "candidate_feature_count": 84,
+    "tier_a_count": 72,
+    "tier_b_count": 12,
+    "external_incoming_dependency_edge_count": 25,
+    "external_prerequisite_feature_count": 13,
+    "user_approved_dispositions": 0,
+    "target_evidence_records": 0
+  },
+  "tiers": {
+    "tier_a": {
+      "id": "A_MINIMUM_PLAYABLE",
+      "purpose": "Complete single-player scavenging/combat/safehouse/save-reload loop in the authored town.",
+      "feature_ids": [
+        "BASE-001",
+        "BASE-002",
+        "BASE-004",
+        "BASE-007",
+        "BASE-008",
+        "BASE-009",
+        "BASE-011",
+        "BASE-012",
+        "PLY-001",
+        "PLY-002",
+        "PLY-003",
+        "ITEM-001",
+        "ITEM-003",
+        "ITEM-005",
+        "ITEM-007",
+        "ITEM-009",
+        "ITEM-016",
+        "CRAFT-001",
+        "CRAFT-010",
+        "ENT-001",
+        "ENT-003",
+        "ENT-006",
+        "ENT-007",
+        "ENT-008",
+        "ENT-012",
+        "ENT-016",
+        "ENT-017",
+        "COM-001",
+        "COM-002",
+        "COM-003",
+        "COM-004",
+        "COM-010",
+        "WORLD-012",
+        "WORLD-013",
+        "STRUCT-001",
+        "STRUCT-003",
+        "STRUCT-008",
+        "STRUCT-010",
+        "UI-001",
+        "UI-002",
+        "UI-003",
+        "UI-008",
+        "ASSET-001",
+        "ASSET-002",
+        "ASSET-003",
+        "ASSET-005",
+        "ASSET-008",
+        "ASSET-011",
+        "ASSET-012",
+        "QA-001",
+        "QA-002",
+        "QA-003",
+        "QA-004",
+        "QA-005",
+        "QA-006",
+        "QA-007",
+        "QA-008",
+        "QA-010",
+        "QA-011",
+        "QA-013",
+        "QA-017",
+        "QA-018",
+        "SHIP-001",
+        "SHIP-002",
+        "SHIP-003",
+        "SHIP-004",
+        "SHIP-005",
+        "SHIP-006",
+        "SHIP-008",
+        "SHIP-010",
+        "SHIP-011",
+        "SHIP-012"
+      ]
+    },
+    "tier_b": {
+      "id": "B_EXPANDED_FIRST_RELEASE",
+      "purpose": "Full hunger/thirst and day/night, specialist stations, balance/UX additions, release hardening.",
+      "feature_ids": [
+        "PLY-004",
+        "CRAFT-004",
+        "ENT-011",
+        "COM-011",
+        "COM-012",
+        "WORLD-010",
+        "UI-004",
+        "UI-006",
+        "UI-012",
+        "QA-014",
+        "QA-015",
+        "SHIP-009"
+      ]
+    }
+  },
+  "features": [
+    {
+      "feature_id": "BASE-001",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Edition selection: Java / Bedrock",
+      "logical_owner": "Minecraft Compatibility Engine",
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "requirement_id": "REQ-BASE-001",
+      "acceptance_criteria_ids": [
+        "AC-BASE-001-01",
+        "AC-BASE-001-02",
+        "AC-BASE-001-03",
+        "AC-BASE-001-04",
+        "AC-BASE-001-05"
+      ],
+      "test_case_ids": [
+        "TC-BASE-001-01",
+        "TC-BASE-001-02",
+        "TC-BASE-001-03",
+        "TC-BASE-001-04"
+      ],
+      "dependency_edge_ids": []
+    },
+    {
+      "feature_id": "BASE-002",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Minecraft version and supported version range",
+      "logical_owner": "Minecraft Compatibility Engine",
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "requirement_id": "REQ-BASE-002",
+      "acceptance_criteria_ids": [
+        "AC-BASE-002-01",
+        "AC-BASE-002-02",
+        "AC-BASE-002-03",
+        "AC-BASE-002-04",
+        "AC-BASE-002-05"
+      ],
+      "test_case_ids": [
+        "TC-BASE-002-01",
+        "TC-BASE-002-02",
+        "TC-BASE-002-03",
+        "TC-BASE-002-04",
+        "TC-BASE-002-05"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-001-002"
+      ]
+    },
+    {
+      "feature_id": "BASE-004",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Loader/platform selection: NeoForge, Forge, Fabric, Paper, Spigot, Bukkit, Bedrock Add-on, datapack-only, or vanilla",
+      "logical_owner": "Minecraft Compatibility Engine",
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "requirement_id": "REQ-BASE-004",
+      "acceptance_criteria_ids": [
+        "AC-BASE-004-01",
+        "AC-BASE-004-02",
+        "AC-BASE-004-03",
+        "AC-BASE-004-04"
+      ],
+      "test_case_ids": [
+        "TC-BASE-004-01",
+        "TC-BASE-004-02",
+        "TC-BASE-004-03",
+        "TC-BASE-004-04"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-001-004",
+        "DEP-BASE-002-004"
+      ]
+    },
+    {
+      "feature_id": "BASE-007",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Project namespace, identifiers, naming rules",
+      "logical_owner": "Minecraft Compatibility Engine",
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "requirement_id": "REQ-BASE-007",
+      "acceptance_criteria_ids": [
+        "AC-BASE-007-01",
+        "AC-BASE-007-02",
+        "AC-BASE-007-03",
+        "AC-BASE-007-04"
+      ],
+      "test_case_ids": [
+        "TC-BASE-007-01",
+        "TC-BASE-007-02",
+        "TC-BASE-007-03",
+        "TC-BASE-007-04"
+      ],
+      "dependency_edge_ids": []
+    },
+    {
+      "feature_id": "BASE-008",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Configuration format, defaults, validation, migration",
+      "logical_owner": "Minecraft Compatibility Engine",
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "requirement_id": "REQ-BASE-008",
+      "acceptance_criteria_ids": [
+        "AC-BASE-008-01",
+        "AC-BASE-008-02",
+        "AC-BASE-008-03",
+        "AC-BASE-008-04",
+        "AC-BASE-008-05"
+      ],
+      "test_case_ids": [
+        "TC-BASE-008-01",
+        "TC-BASE-008-02",
+        "TC-BASE-008-03",
+        "TC-BASE-008-04",
+        "TC-BASE-008-05"
+      ],
+      "dependency_edge_ids": []
+    },
+    {
+      "feature_id": "BASE-009",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Save compatibility, upgrades, downgrade policy",
+      "logical_owner": "Minecraft Compatibility Engine",
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "requirement_id": "REQ-BASE-009",
+      "acceptance_criteria_ids": [
+        "AC-BASE-009-01",
+        "AC-BASE-009-02",
+        "AC-BASE-009-03",
+        "AC-BASE-009-04",
+        "AC-BASE-009-05"
+      ],
+      "test_case_ids": [
+        "TC-BASE-009-01",
+        "TC-BASE-009-02",
+        "TC-BASE-009-03",
+        "TC-BASE-009-04",
+        "TC-BASE-009-05"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-008-009"
+      ]
+    },
+    {
+      "feature_id": "BASE-011",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Environment detection and unsupported-platform warnings",
+      "logical_owner": "Minecraft Compatibility Engine",
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "requirement_id": "REQ-BASE-011",
+      "acceptance_criteria_ids": [
+        "AC-BASE-011-01",
+        "AC-BASE-011-02",
+        "AC-BASE-011-03",
+        "AC-BASE-011-04"
+      ],
+      "test_case_ids": [
+        "TC-BASE-011-01",
+        "TC-BASE-011-02",
+        "TC-BASE-011-03",
+        "TC-BASE-011-04"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-002-011",
+        "DEP-BASE-003-011"
+      ]
+    },
+    {
+      "feature_id": "BASE-012",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Licensing, attribution, third-party asset register",
+      "logical_owner": "Minecraft Compatibility Engine",
+      "primary_specification": "docs/MINECRAFT_VERSION_COMPATIBILITY_ENGINE_SPEC.md",
+      "requirement_id": "REQ-BASE-012",
+      "acceptance_criteria_ids": [
+        "AC-BASE-012-01",
+        "AC-BASE-012-02",
+        "AC-BASE-012-03",
+        "AC-BASE-012-04",
+        "AC-BASE-012-05"
+      ],
+      "test_case_ids": [
+        "TC-BASE-012-01",
+        "TC-BASE-012-02",
+        "TC-BASE-012-03",
+        "TC-BASE-012-04"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-005-012"
+      ]
+    },
+    {
+      "feature_id": "PLY-001",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Player attributes and attribute modifiers",
+      "logical_owner": "Professions & Player Progression Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md",
+      "requirement_id": "REQ-PLY-001",
+      "acceptance_criteria_ids": [
+        "AC-PLY-001-01",
+        "AC-PLY-001-02"
+      ],
+      "test_case_ids": [
+        "TC-PLY-001-01",
+        "TC-PLY-001-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-007-TO-PLY-001",
+        "DEP-BASE-008-TO-PLY-001"
+      ]
+    },
+    {
+      "feature_id": "PLY-002",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Health, absorption, regeneration, damage resistance",
+      "logical_owner": "Professions & Player Progression Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md",
+      "requirement_id": "REQ-PLY-002",
+      "acceptance_criteria_ids": [
+        "AC-PLY-002-01",
+        "AC-PLY-002-02"
+      ],
+      "test_case_ids": [
+        "TC-PLY-002-01",
+        "TC-PLY-002-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-009-TO-PLY-002"
+      ]
+    },
+    {
+      "feature_id": "PLY-003",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Stamina/energy and recovery",
+      "logical_owner": "Professions & Player Progression Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md",
+      "requirement_id": "REQ-PLY-003",
+      "acceptance_criteria_ids": [
+        "AC-PLY-003-01",
+        "AC-PLY-003-02"
+      ],
+      "test_case_ids": [
+        "TC-PLY-003-01",
+        "TC-PLY-003-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-PLY-001-TO-PLY-003",
+        "DEP-PLY-002-TO-PLY-003"
+      ]
+    },
+    {
+      "feature_id": "PLY-004",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "name": "Hunger, thirst, temperature, fatigue, hygiene (optional survival modules)",
+      "logical_owner": "Professions & Player Progression Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_PLAYER_JOURNEY_CAMPAIGN_AND_LONG_TERM_PROGRESSION_DESIGN_V1.md",
+      "requirement_id": "REQ-PLY-004",
+      "acceptance_criteria_ids": [
+        "AC-PLY-004-01",
+        "AC-PLY-004-02"
+      ],
+      "test_case_ids": [
+        "TC-PLY-004-01",
+        "TC-PLY-004-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-PLY-002-TO-PLY-004",
+        "DEP-PLY-003-TO-PLY-004",
+        "DEP-ITEM-003-TO-PLY-004"
+      ]
+    },
+    {
+      "feature_id": "ITEM-001",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Item registry, identifiers, rarity, stack limits",
+      "logical_owner": "Items, Equipment & Loot Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "requirement_id": "REQ-ITEM-001",
+      "acceptance_criteria_ids": [
+        "AC-ITEM-001-01",
+        "AC-ITEM-001-02"
+      ],
+      "test_case_ids": [
+        "TC-ITEM-001-01",
+        "TC-ITEM-001-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-007-TO-ITEM-001"
+      ]
+    },
+    {
+      "feature_id": "ITEM-003",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Food, drinks, consumables, medicine",
+      "logical_owner": "Items, Equipment & Loot Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "requirement_id": "REQ-ITEM-003",
+      "acceptance_criteria_ids": [
+        "AC-ITEM-003-01",
+        "AC-ITEM-003-02"
+      ],
+      "test_case_ids": [
+        "TC-ITEM-003-01",
+        "TC-ITEM-003-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-001-TO-ITEM-003",
+        "DEP-CRAFT-001-TO-ITEM-003"
+      ]
+    },
+    {
+      "feature_id": "ITEM-005",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Weapons and ammunition",
+      "logical_owner": "Items, Equipment & Loot Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "requirement_id": "REQ-ITEM-005",
+      "acceptance_criteria_ids": [
+        "AC-ITEM-005-01",
+        "AC-ITEM-005-02"
+      ],
+      "test_case_ids": [
+        "TC-ITEM-005-01",
+        "TC-ITEM-005-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-001-TO-ITEM-005",
+        "DEP-CRAFT-001-TO-ITEM-005"
+      ]
+    },
+    {
+      "feature_id": "ITEM-007",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Backpacks, containers, storage items",
+      "logical_owner": "Items, Equipment & Loot Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "requirement_id": "REQ-ITEM-007",
+      "acceptance_criteria_ids": [
+        "AC-ITEM-007-01",
+        "AC-ITEM-007-02"
+      ],
+      "test_case_ids": [
+        "TC-ITEM-007-01",
+        "TC-ITEM-007-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-001-TO-ITEM-007"
+      ]
+    },
+    {
+      "feature_id": "ITEM-009",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Durability, repair, degradation, quality",
+      "logical_owner": "Items, Equipment & Loot Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "requirement_id": "REQ-ITEM-009",
+      "acceptance_criteria_ids": [
+        "AC-ITEM-009-01",
+        "AC-ITEM-009-02"
+      ],
+      "test_case_ids": [
+        "TC-ITEM-009-01",
+        "TC-ITEM-009-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-001-TO-ITEM-009"
+      ]
+    },
+    {
+      "feature_id": "ITEM-016",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Item/block model, texture, sound, localization references",
+      "logical_owner": "Items, Equipment & Loot Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_INVENTORY_SCAVENGING_AND_LOOT_DESIGN_V1.md",
+      "requirement_id": "REQ-ITEM-016",
+      "acceptance_criteria_ids": [
+        "AC-ITEM-016-01",
+        "AC-ITEM-016-02"
+      ],
+      "test_case_ids": [
+        "TC-ITEM-016-01",
+        "TC-ITEM-016-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-012-TO-ITEM-016",
+        "DEP-SHIP-004-TO-ITEM-016"
+      ]
+    },
+    {
+      "feature_id": "CRAFT-001",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Crafting recipes and recipe categories",
+      "logical_owner": "Crafting & Resource Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+      "requirement_id": "REQ-CRAFT-001",
+      "acceptance_criteria_ids": [
+        "AC-CRAFT-001-01",
+        "AC-CRAFT-001-02"
+      ],
+      "test_case_ids": [
+        "TC-CRAFT-001-01",
+        "TC-CRAFT-001-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-001-TO-CRAFT-001",
+        "DEP-ITEM-002-TO-CRAFT-001",
+        "DEP-BASE-007-TO-CRAFT-001"
+      ]
+    },
+    {
+      "feature_id": "CRAFT-004",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "name": "Custom workstations and interfaces",
+      "logical_owner": "Crafting & Resource Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+      "requirement_id": "REQ-CRAFT-004",
+      "acceptance_criteria_ids": [
+        "AC-CRAFT-004-01",
+        "AC-CRAFT-004-02"
+      ],
+      "test_case_ids": [
+        "TC-CRAFT-004-01",
+        "TC-CRAFT-004-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-CRAFT-001-TO-CRAFT-004",
+        "DEP-ITEM-013-TO-CRAFT-004"
+      ]
+    },
+    {
+      "feature_id": "CRAFT-010",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Loot tables, drops, rewards, weighted outcomes",
+      "logical_owner": "Crafting & Resource Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_CRAFTING_AND_WORKSTATION_PROGRESSION_DESIGN_V1.md",
+      "requirement_id": "REQ-CRAFT-010",
+      "acceptance_criteria_ids": [
+        "AC-CRAFT-010-01",
+        "AC-CRAFT-010-02"
+      ],
+      "test_case_ids": [
+        "TC-CRAFT-010-01",
+        "TC-CRAFT-010-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-001-TO-CRAFT-010",
+        "DEP-ITEM-002-TO-CRAFT-010",
+        "DEP-ITEM-003-TO-CRAFT-010"
+      ]
+    },
+    {
+      "feature_id": "ENT-001",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Custom entity registration and attributes",
+      "logical_owner": "NPC & Character Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "requirement_id": "REQ-ENT-001",
+      "acceptance_criteria_ids": [
+        "AC-ENT-001-01",
+        "AC-ENT-001-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-001-01",
+        "TC-ENT-001-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-001-TO-ENT-001",
+        "DEP-BASE-007-TO-ENT-001"
+      ]
+    },
+    {
+      "feature_id": "ENT-003",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Hostile mobs and enemy archetypes",
+      "logical_owner": "NPC & Character Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "requirement_id": "REQ-ENT-003",
+      "acceptance_criteria_ids": [
+        "AC-ENT-003-01",
+        "AC-ENT-003-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-003-01",
+        "TC-ENT-003-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-COM-001-TO-ENT-003",
+        "DEP-ENT-001-TO-ENT-003"
+      ]
+    },
+    {
+      "feature_id": "ENT-006",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Entity health, armor, damage, resistances",
+      "logical_owner": "NPC & Character Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "requirement_id": "REQ-ENT-006",
+      "acceptance_criteria_ids": [
+        "AC-ENT-006-01",
+        "AC-ENT-006-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-006-01",
+        "TC-ENT-006-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-COM-001-TO-ENT-006"
+      ]
+    },
+    {
+      "feature_id": "ENT-007",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Navigation, pathfinding, obstacle handling",
+      "logical_owner": "NPC & Character Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "requirement_id": "REQ-ENT-007",
+      "acceptance_criteria_ids": [
+        "AC-ENT-007-01",
+        "AC-ENT-007-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-007-01",
+        "TC-ENT-007-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ENT-001-TO-ENT-007",
+        "DEP-BASE-003-TO-ENT-007"
+      ]
+    },
+    {
+      "feature_id": "ENT-008",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Target selection, threat, aggro, retreat",
+      "logical_owner": "NPC & Character Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "requirement_id": "REQ-ENT-008",
+      "acceptance_criteria_ids": [
+        "AC-ENT-008-01",
+        "AC-ENT-008-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-008-01",
+        "TC-ENT-008-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ENT-007-TO-ENT-008",
+        "DEP-COM-001-TO-ENT-008"
+      ]
+    },
+    {
+      "feature_id": "ENT-011",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "name": "Day/night, weather, biome, and event reactions",
+      "logical_owner": "NPC & Character Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "requirement_id": "REQ-ENT-011",
+      "acceptance_criteria_ids": [
+        "AC-ENT-011-01",
+        "AC-ENT-011-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-011-01",
+        "TC-ENT-011-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-PLY-004-TO-ENT-011"
+      ]
+    },
+    {
+      "feature_id": "ENT-012",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Spawning rules, caps, density, despawning",
+      "logical_owner": "NPC & Character Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "requirement_id": "REQ-ENT-012",
+      "acceptance_criteria_ids": [
+        "AC-ENT-012-01",
+        "AC-ENT-012-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-012-01",
+        "TC-ENT-012-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ENT-001-TO-ENT-012",
+        "DEP-ENT-003-TO-ENT-012"
+      ]
+    },
+    {
+      "feature_id": "ENT-016",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Entity animation, sounds, particles, hitboxes",
+      "logical_owner": "NPC & Character Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "requirement_id": "REQ-ENT-016",
+      "acceptance_criteria_ids": [
+        "AC-ENT-016-01",
+        "AC-ENT-016-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-016-01",
+        "TC-ENT-016-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ENT-001-TO-ENT-016",
+        "DEP-ITEM-016-TO-ENT-016"
+      ]
+    },
+    {
+      "feature_id": "ENT-017",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Persistence, chunk unload/reload, entity data",
+      "logical_owner": "NPC & Character Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_SURVIVOR_NPC_FACTIONS_AND_SETTLEMENT_DESIGN_V1.md",
+      "requirement_id": "REQ-ENT-017",
+      "acceptance_criteria_ids": [
+        "AC-ENT-017-01",
+        "AC-ENT-017-02"
+      ],
+      "test_case_ids": [
+        "TC-ENT-017-01",
+        "TC-ENT-017-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-009-TO-ENT-017",
+        "DEP-QA-013-TO-ENT-017"
+      ]
+    },
+    {
+      "feature_id": "COM-001",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Damage types and damage calculation",
+      "logical_owner": "Combat & AI Behavior Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "requirement_id": "REQ-COM-001",
+      "acceptance_criteria_ids": [
+        "AC-COM-001-01",
+        "AC-COM-001-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-001-01",
+        "TC-COM-001-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-PLY-002-TO-COM-001",
+        "DEP-ITEM-001-TO-COM-001"
+      ]
+    },
+    {
+      "feature_id": "COM-002",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Melee weapons, reach, attack speed, combos",
+      "logical_owner": "Combat & AI Behavior Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "requirement_id": "REQ-COM-002",
+      "acceptance_criteria_ids": [
+        "AC-COM-002-01",
+        "AC-COM-002-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-002-01",
+        "TC-COM-002-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-005-TO-COM-002",
+        "DEP-PLY-003-TO-COM-002"
+      ]
+    },
+    {
+      "feature_id": "COM-003",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Ranged weapons, projectiles, trajectory",
+      "logical_owner": "Combat & AI Behavior Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "requirement_id": "REQ-COM-003",
+      "acceptance_criteria_ids": [
+        "AC-COM-003-01",
+        "AC-COM-003-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-003-01",
+        "TC-COM-003-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-005-TO-COM-003",
+        "DEP-ITEM-001-TO-COM-003"
+      ]
+    },
+    {
+      "feature_id": "COM-004",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Firearms, ammunition, reload, recoil (if in scope)",
+      "logical_owner": "Combat & AI Behavior Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "requirement_id": "REQ-COM-004",
+      "acceptance_criteria_ids": [
+        "AC-COM-004-01",
+        "AC-COM-004-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-004-01",
+        "TC-COM-004-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-005-TO-COM-004",
+        "DEP-ITEM-009-TO-COM-004",
+        "DEP-CRAFT-001-TO-COM-004"
+      ]
+    },
+    {
+      "feature_id": "COM-010",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Combat feedback, indicators, logs",
+      "logical_owner": "Combat & AI Behavior Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "requirement_id": "REQ-COM-010",
+      "acceptance_criteria_ids": [
+        "AC-COM-010-01",
+        "AC-COM-010-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-010-01",
+        "TC-COM-010-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-PLY-002-TO-COM-010",
+        "DEP-QA-017-TO-COM-010"
+      ]
+    },
+    {
+      "feature_id": "COM-011",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "name": "Loot, death drops, durability and repair rules",
+      "logical_owner": "Combat & AI Behavior Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "requirement_id": "REQ-COM-011",
+      "acceptance_criteria_ids": [
+        "AC-COM-011-01",
+        "AC-COM-011-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-011-01",
+        "TC-COM-011-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-009-TO-COM-011",
+        "DEP-ITEM-001-TO-COM-011",
+        "DEP-QA-015-TO-COM-011"
+      ]
+    },
+    {
+      "feature_id": "COM-012",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "name": "Balance configuration and difficulty scaling",
+      "logical_owner": "Combat & AI Behavior Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_COMBAT_AND_WEAPON_SYSTEM_DESIGN_V1.md",
+      "requirement_id": "REQ-COM-012",
+      "acceptance_criteria_ids": [
+        "AC-COM-012-01",
+        "AC-COM-012-02"
+      ],
+      "test_case_ids": [
+        "TC-COM-012-01",
+        "TC-COM-012-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-PLY-008-TO-COM-012",
+        "DEP-QA-014-TO-COM-012",
+        "DEP-QA-011-TO-COM-012"
+      ]
+    },
+    {
+      "feature_id": "WORLD-010",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "name": "Day/night cycle and time rules",
+      "logical_owner": "Map / World Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+      "requirement_id": "REQ-WORLD-010",
+      "acceptance_criteria_ids": [
+        "AC-WORLD-010-01",
+        "AC-WORLD-010-02"
+      ],
+      "test_case_ids": [
+        "TC-WORLD-010-01",
+        "TC-WORLD-010-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-WORLD-001-TO-WORLD-010"
+      ]
+    },
+    {
+      "feature_id": "WORLD-012",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "World border, safe zones, protected areas",
+      "logical_owner": "Map / World Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+      "requirement_id": "REQ-WORLD-012",
+      "acceptance_criteria_ids": [
+        "AC-WORLD-012-01",
+        "AC-WORLD-012-02"
+      ],
+      "test_case_ids": [
+        "TC-WORLD-012-01",
+        "TC-WORLD-012-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-WORLD-001-TO-WORLD-012"
+      ]
+    },
+    {
+      "feature_id": "WORLD-013",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Prepared map integration and spawn placement",
+      "logical_owner": "Map / World Production Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+      "requirement_id": "REQ-WORLD-013",
+      "acceptance_criteria_ids": [
+        "AC-WORLD-013-01",
+        "AC-WORLD-013-02"
+      ],
+      "test_case_ids": [
+        "TC-WORLD-013-01",
+        "TC-WORLD-013-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-WORLD-001-TO-WORLD-013",
+        "DEP-STRUCT-001-TO-WORLD-013"
+      ]
+    },
+    {
+      "feature_id": "STRUCT-001",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Structure templates and placement rules",
+      "logical_owner": "Structure & Building Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+      "requirement_id": "REQ-STRUCT-001",
+      "acceptance_criteria_ids": [
+        "AC-STRUCT-001-01",
+        "AC-STRUCT-001-02"
+      ],
+      "test_case_ids": [
+        "TC-STRUCT-001-01",
+        "TC-STRUCT-001-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-WORLD-001-TO-STRUCT-001",
+        "DEP-ITEM-011-TO-STRUCT-001"
+      ]
+    },
+    {
+      "feature_id": "STRUCT-003",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Houses, shops, workshops, public buildings",
+      "logical_owner": "Structure & Building Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+      "requirement_id": "REQ-STRUCT-003",
+      "acceptance_criteria_ids": [
+        "AC-STRUCT-003-01",
+        "AC-STRUCT-003-02"
+      ],
+      "test_case_ids": [
+        "TC-STRUCT-003-01",
+        "TC-STRUCT-003-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-STRUCT-001-TO-STRUCT-003",
+        "DEP-ITEM-011-TO-STRUCT-003"
+      ]
+    },
+    {
+      "feature_id": "STRUCT-008",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Loot, spawners, traps, secrets",
+      "logical_owner": "Structure & Building Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+      "requirement_id": "REQ-STRUCT-008",
+      "acceptance_criteria_ids": [
+        "AC-STRUCT-008-01",
+        "AC-STRUCT-008-02"
+      ],
+      "test_case_ids": [
+        "TC-STRUCT-008-01",
+        "TC-STRUCT-008-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-STRUCT-001-TO-STRUCT-008",
+        "DEP-CRAFT-010-TO-STRUCT-008",
+        "DEP-ENT-012-TO-STRUCT-008"
+      ]
+    },
+    {
+      "feature_id": "STRUCT-010",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "POI discovery, map markers, exploration rewards",
+      "logical_owner": "Structure & Building Engine",
+      "primary_specification": "docs/ZOMBIE_INVASION_MAP_DESIGN_V1.md",
+      "requirement_id": "REQ-STRUCT-010",
+      "acceptance_criteria_ids": [
+        "AC-STRUCT-010-01",
+        "AC-STRUCT-010-02"
+      ],
+      "test_case_ids": [
+        "TC-STRUCT-010-01",
+        "TC-STRUCT-010-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-STRUCT-002-TO-STRUCT-010",
+        "DEP-WORLD-013-TO-STRUCT-010"
+      ]
+    },
+    {
+      "feature_id": "UI-001",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "HUD layout and information hierarchy",
+      "logical_owner": "Studio Interface & Client Workspace",
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "requirement_id": "REQ-UI-001",
+      "acceptance_criteria_ids": [
+        "AC-UI-001-01",
+        "AC-UI-001-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-001-01",
+        "TC-UI-001-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-008-TO-UI-001"
+      ]
+    },
+    {
+      "feature_id": "UI-002",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Menus, screens, tabs, navigation",
+      "logical_owner": "Studio Interface & Client Workspace",
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "requirement_id": "REQ-UI-002",
+      "acceptance_criteria_ids": [
+        "AC-UI-002-01",
+        "AC-UI-002-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-002-01",
+        "TC-UI-002-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-UI-001-TO-UI-002"
+      ]
+    },
+    {
+      "feature_id": "UI-003",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Inventory and container interfaces",
+      "logical_owner": "Studio Interface & Client Workspace",
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "requirement_id": "REQ-UI-003",
+      "acceptance_criteria_ids": [
+        "AC-UI-003-01",
+        "AC-UI-003-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-003-01",
+        "TC-UI-003-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-007-TO-UI-003",
+        "DEP-ITEM-013-TO-UI-003",
+        "DEP-BASE-010-TO-UI-003"
+      ]
+    },
+    {
+      "feature_id": "UI-004",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "name": "Crafting, machine, vehicle interfaces",
+      "logical_owner": "Studio Interface & Client Workspace",
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "requirement_id": "REQ-UI-004",
+      "acceptance_criteria_ids": [
+        "AC-UI-004-01",
+        "AC-UI-004-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-004-01",
+        "TC-UI-004-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-CRAFT-004-TO-UI-004",
+        "DEP-VEH-006-TO-UI-004"
+      ]
+    },
+    {
+      "feature_id": "UI-006",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "name": "Settings and configuration screens",
+      "logical_owner": "Studio Interface & Client Workspace",
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "requirement_id": "REQ-UI-006",
+      "acceptance_criteria_ids": [
+        "AC-UI-006-01",
+        "AC-UI-006-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-006-01",
+        "TC-UI-006-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-008-TO-UI-006"
+      ]
+    },
+    {
+      "feature_id": "UI-008",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Tooltips, prompts, contextual help",
+      "logical_owner": "Studio Interface & Client Workspace",
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "requirement_id": "REQ-UI-008",
+      "acceptance_criteria_ids": [
+        "AC-UI-008-01",
+        "AC-UI-008-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-008-01",
+        "TC-UI-008-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-UI-001-TO-UI-008",
+        "DEP-ENT-014-TO-UI-008"
+      ]
+    },
+    {
+      "feature_id": "UI-012",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "name": "Localization and language fallback",
+      "logical_owner": "Studio Interface & Client Workspace",
+      "primary_specification": "docs/STUDIO_INTERFACE_AND_COMMUNITY_SPEC.md",
+      "requirement_id": "REQ-UI-012",
+      "acceptance_criteria_ids": [
+        "AC-UI-012-01",
+        "AC-UI-012-02"
+      ],
+      "test_case_ids": [
+        "TC-UI-012-01",
+        "TC-UI-012-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-008-TO-UI-012",
+        "DEP-ASSET-005-TO-UI-012"
+      ]
+    },
+    {
+      "feature_id": "ASSET-001",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Art direction and visual style guide",
+      "logical_owner": "AI Asset Generation Pipeline",
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "requirement_id": "REQ-ASSET-001",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-001-01",
+        "AC-ASSET-001-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-001-01",
+        "TC-ASSET-001-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-012-TO-ASSET-001",
+        "DEP-UI-001-TO-ASSET-001"
+      ]
+    },
+    {
+      "feature_id": "ASSET-002",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Item and block textures/models",
+      "logical_owner": "AI Asset Generation Pipeline",
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "requirement_id": "REQ-ASSET-002",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-002-01",
+        "AC-ASSET-002-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-002-01",
+        "TC-ASSET-002-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-011-TO-ASSET-002",
+        "DEP-ITEM-016-TO-ASSET-002"
+      ]
+    },
+    {
+      "feature_id": "ASSET-003",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Entity models, rigs, animations",
+      "logical_owner": "AI Asset Generation Pipeline",
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "requirement_id": "REQ-ASSET-003",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-003-01",
+        "AC-ASSET-003-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-003-01",
+        "TC-ASSET-003-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ENT-001-TO-ASSET-003",
+        "DEP-ENT-016-TO-ASSET-003"
+      ]
+    },
+    {
+      "feature_id": "ASSET-005",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "GUI textures, icons, fonts",
+      "logical_owner": "AI Asset Generation Pipeline",
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "requirement_id": "REQ-ASSET-005",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-005-01",
+        "AC-ASSET-005-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-005-01",
+        "TC-ASSET-005-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-UI-001-TO-ASSET-005",
+        "DEP-BASE-012-TO-ASSET-005"
+      ]
+    },
+    {
+      "feature_id": "ASSET-008",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Item, block, entity, weapon, vehicle sounds",
+      "logical_owner": "AI Asset Generation Pipeline",
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "requirement_id": "REQ-ASSET-008",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-008-01",
+        "AC-ASSET-008-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-008-01",
+        "TC-ASSET-008-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-ITEM-016-TO-ASSET-008",
+        "DEP-COM-004-TO-ASSET-008",
+        "DEP-VEH-001-TO-ASSET-008"
+      ]
+    },
+    {
+      "feature_id": "ASSET-011",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Asset attribution, formats, optimization",
+      "logical_owner": "AI Asset Generation Pipeline",
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "requirement_id": "REQ-ASSET-011",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-011-01",
+        "AC-ASSET-011-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-011-01",
+        "TC-ASSET-011-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-012-TO-ASSET-011",
+        "DEP-SHIP-010-TO-ASSET-011"
+      ]
+    },
+    {
+      "feature_id": "ASSET-012",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Resource-pack compatibility and fallback",
+      "logical_owner": "AI Asset Generation Pipeline",
+      "primary_specification": "docs/AI_ASSET_GENERATION_PIPELINE_SPEC.md",
+      "requirement_id": "REQ-ASSET-012",
+      "acceptance_criteria_ids": [
+        "AC-ASSET-012-01",
+        "AC-ASSET-012-02"
+      ],
+      "test_case_ids": [
+        "TC-ASSET-012-01",
+        "TC-ASSET-012-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-004-TO-ASSET-012",
+        "DEP-SHIP-004-TO-ASSET-012",
+        "DEP-QA-004-TO-ASSET-012"
+      ]
+    },
+    {
+      "feature_id": "QA-001",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Schema and manifest validation",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-001",
+      "acceptance_criteria_ids": [
+        "AC-QA-001-01",
+        "AC-QA-001-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-001-01",
+        "TC-QA-001-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-001-TO-QA-001",
+        "DEP-BASE-008-TO-QA-001"
+      ]
+    },
+    {
+      "feature_id": "QA-002",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Identifier, registry, and reference validation",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-002",
+      "acceptance_criteria_ids": [
+        "AC-QA-002-01",
+        "AC-QA-002-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-002-01",
+        "TC-QA-002-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-007-TO-QA-002"
+      ]
+    },
+    {
+      "feature_id": "QA-003",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Dependency graph and cycle detection",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-003",
+      "acceptance_criteria_ids": [
+        "AC-QA-003-01",
+        "AC-QA-003-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-003-01",
+        "TC-QA-003-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-005-TO-QA-003",
+        "DEP-BASE-006-TO-QA-003"
+      ]
+    },
+    {
+      "feature_id": "QA-004",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Version and loader compatibility checks",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-004",
+      "acceptance_criteria_ids": [
+        "AC-QA-004-01",
+        "AC-QA-004-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-004-01",
+        "TC-QA-004-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-002-TO-QA-004",
+        "DEP-BASE-004-TO-QA-004",
+        "DEP-BASE-006-TO-QA-004"
+      ]
+    },
+    {
+      "feature_id": "QA-005",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Static analysis and code quality",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-005",
+      "acceptance_criteria_ids": [
+        "AC-QA-005-01",
+        "AC-QA-005-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-005-01",
+        "TC-QA-005-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-010-TO-QA-005",
+        "DEP-BASE-012-TO-QA-005"
+      ]
+    },
+    {
+      "feature_id": "QA-006",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Unit tests for isolated logic",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-006",
+      "acceptance_criteria_ids": [
+        "AC-QA-006-01",
+        "AC-QA-006-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-006-01",
+        "TC-QA-006-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-QA-001-TO-QA-006"
+      ]
+    },
+    {
+      "feature_id": "QA-007",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Integration tests across components",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-007",
+      "acceptance_criteria_ids": [
+        "AC-QA-007-01",
+        "AC-QA-007-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-007-01",
+        "TC-QA-007-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-QA-006-TO-QA-007"
+      ]
+    },
+    {
+      "feature_id": "QA-008",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Build tests for each deliverable",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-008",
+      "acceptance_criteria_ids": [
+        "AC-QA-008-01",
+        "AC-QA-008-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-008-01",
+        "TC-QA-008-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-QA-004-TO-QA-008",
+        "DEP-QA-005-TO-QA-008",
+        "DEP-QA-007-TO-QA-008"
+      ]
+    },
+    {
+      "feature_id": "QA-010",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "World creation/load test",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-010",
+      "acceptance_criteria_ids": [
+        "AC-QA-010-01",
+        "AC-QA-010-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-010-01",
+        "TC-QA-010-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-009-TO-QA-010",
+        "DEP-QA-008-TO-QA-010"
+      ]
+    },
+    {
+      "feature_id": "QA-011",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "In-game feature acceptance tests",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-011",
+      "acceptance_criteria_ids": [
+        "AC-QA-011-01",
+        "AC-QA-011-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-011-01",
+        "TC-QA-011-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-QA-007-TO-QA-011",
+        "DEP-QA-010-TO-QA-011"
+      ]
+    },
+    {
+      "feature_id": "QA-013",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Save/reload and migration tests",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-013",
+      "acceptance_criteria_ids": [
+        "AC-QA-013-01",
+        "AC-QA-013-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-013-01",
+        "TC-QA-013-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-009-TO-QA-013",
+        "DEP-QA-010-TO-QA-013"
+      ]
+    },
+    {
+      "feature_id": "QA-014",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "name": "Performance profiling and memory tests",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-014",
+      "acceptance_criteria_ids": [
+        "AC-QA-014-01",
+        "AC-QA-014-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-014-01",
+        "TC-QA-014-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-QA-010-TO-QA-014",
+        "DEP-QA-011-TO-QA-014"
+      ]
+    },
+    {
+      "feature_id": "QA-015",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "name": "Crash, exploit, duplication, and abuse tests",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-015",
+      "acceptance_criteria_ids": [
+        "AC-QA-015-01",
+        "AC-QA-015-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-015-01",
+        "TC-QA-015-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-QA-011-TO-QA-015",
+        "DEP-QA-013-TO-QA-015"
+      ]
+    },
+    {
+      "feature_id": "QA-017",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Test evidence, logs, reproducibility",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-017",
+      "acceptance_criteria_ids": [
+        "AC-QA-017-01",
+        "AC-QA-017-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-017-01",
+        "TC-QA-017-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-QA-001-TO-QA-017",
+        "DEP-QA-008-TO-QA-017",
+        "DEP-QA-011-TO-QA-017"
+      ]
+    },
+    {
+      "feature_id": "QA-018",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Known limitations and untested areas register",
+      "logical_owner": "Validation & Test Evidence System",
+      "primary_specification": "docs/MASTER_INTEGRATION_AUDIT_V1.md",
+      "requirement_id": "REQ-QA-018",
+      "acceptance_criteria_ids": [
+        "AC-QA-018-01",
+        "AC-QA-018-02"
+      ],
+      "test_case_ids": [
+        "TC-QA-018-01",
+        "TC-QA-018-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-QA-017-TO-QA-018"
+      ]
+    },
+    {
+      "feature_id": "SHIP-001",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Source project folder structure",
+      "logical_owner": "Publishing & Versioning Engine",
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "requirement_id": "REQ-SHIP-001",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-001-01",
+        "AC-SHIP-001-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-001-01",
+        "TC-SHIP-001-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-004-TO-SHIP-001",
+        "DEP-BASE-007-TO-SHIP-001"
+      ]
+    },
+    {
+      "feature_id": "SHIP-002",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Reproducible build configuration",
+      "logical_owner": "Publishing & Versioning Engine",
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "requirement_id": "REQ-SHIP-002",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-002-01",
+        "AC-SHIP-002-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-002-01",
+        "TC-SHIP-002-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-QA-004-TO-SHIP-002",
+        "DEP-QA-005-TO-SHIP-002"
+      ]
+    },
+    {
+      "feature_id": "SHIP-003",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Mod JAR / plugin JAR / add-on package",
+      "logical_owner": "Publishing & Versioning Engine",
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "requirement_id": "REQ-SHIP-003",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-003-01",
+        "AC-SHIP-003-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-003-01",
+        "TC-SHIP-003-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-004-TO-SHIP-003",
+        "DEP-QA-008-TO-SHIP-003"
+      ]
+    },
+    {
+      "feature_id": "SHIP-004",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Datapack and resource-pack exports",
+      "logical_owner": "Publishing & Versioning Engine",
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "requirement_id": "REQ-SHIP-004",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-004-01",
+        "AC-SHIP-004-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-004-01",
+        "TC-SHIP-004-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-004-TO-SHIP-004",
+        "DEP-QA-008-TO-SHIP-004"
+      ]
+    },
+    {
+      "feature_id": "SHIP-005",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "World/map export and required metadata",
+      "logical_owner": "Publishing & Versioning Engine",
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "requirement_id": "REQ-SHIP-005",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-005-01",
+        "AC-SHIP-005-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-005-01",
+        "TC-SHIP-005-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-009-TO-SHIP-005",
+        "DEP-QA-010-TO-SHIP-005"
+      ]
+    },
+    {
+      "feature_id": "SHIP-006",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Dependency and installation instructions",
+      "logical_owner": "Publishing & Versioning Engine",
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "requirement_id": "REQ-SHIP-006",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-006-01",
+        "AC-SHIP-006-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-006-01",
+        "TC-SHIP-006-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-BASE-005-TO-SHIP-006",
+        "DEP-BASE-012-TO-SHIP-006",
+        "DEP-SHIP-003-TO-SHIP-006",
+        "DEP-SHIP-004-TO-SHIP-006",
+        "DEP-SHIP-005-TO-SHIP-006"
+      ]
+    },
+    {
+      "feature_id": "SHIP-008",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "ZIP bundle with editable sources",
+      "logical_owner": "Publishing & Versioning Engine",
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "requirement_id": "REQ-SHIP-008",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-008-01",
+        "AC-SHIP-008-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-008-01",
+        "TC-SHIP-008-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-SHIP-001-TO-SHIP-008",
+        "DEP-SHIP-002-TO-SHIP-008",
+        "DEP-SHIP-003-TO-SHIP-008",
+        "DEP-SHIP-004-TO-SHIP-008",
+        "DEP-SHIP-005-TO-SHIP-008",
+        "DEP-BASE-012-TO-SHIP-008"
+      ]
+    },
+    {
+      "feature_id": "SHIP-009",
+      "tier": "B_EXPANDED_FIRST_RELEASE",
+      "name": "Versioning, changelog, release notes",
+      "logical_owner": "Publishing & Versioning Engine",
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "requirement_id": "REQ-SHIP-009",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-009-01",
+        "AC-SHIP-009-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-009-01",
+        "TC-SHIP-009-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-SHIP-003-TO-SHIP-009",
+        "DEP-SHIP-004-TO-SHIP-009",
+        "DEP-SHIP-005-TO-SHIP-009"
+      ]
+    },
+    {
+      "feature_id": "SHIP-010",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Checksums and artifact manifest",
+      "logical_owner": "Publishing & Versioning Engine",
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "requirement_id": "REQ-SHIP-010",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-010-01",
+        "AC-SHIP-010-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-010-01",
+        "TC-SHIP-010-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-SHIP-003-TO-SHIP-010",
+        "DEP-SHIP-004-TO-SHIP-010",
+        "DEP-SHIP-005-TO-SHIP-010",
+        "DEP-SHIP-008-TO-SHIP-010"
+      ]
+    },
+    {
+      "feature_id": "SHIP-011",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Clean-install verification",
+      "logical_owner": "Publishing & Versioning Engine",
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "requirement_id": "REQ-SHIP-011",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-011-01",
+        "AC-SHIP-011-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-011-01",
+        "TC-SHIP-011-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-QA-008-TO-SHIP-011",
+        "DEP-SHIP-006-TO-SHIP-011",
+        "DEP-SHIP-010-TO-SHIP-011"
+      ]
+    },
+    {
+      "feature_id": "SHIP-012",
+      "tier": "A_MINIMUM_PLAYABLE",
+      "name": "Final playable acceptance checklist",
+      "logical_owner": "Publishing & Versioning Engine",
+      "primary_specification": "docs/PUBLISHING_VERSIONING_UPDATE_ENGINE_SPEC.md",
+      "requirement_id": "REQ-SHIP-012",
+      "acceptance_criteria_ids": [
+        "AC-SHIP-012-01",
+        "AC-SHIP-012-02"
+      ],
+      "test_case_ids": [
+        "TC-SHIP-012-01",
+        "TC-SHIP-012-02"
+      ],
+      "dependency_edge_ids": [
+        "DEP-QA-011-TO-SHIP-012",
+        "DEP-QA-017-TO-SHIP-012",
+        "DEP-QA-018-TO-SHIP-012",
+        "DEP-SHIP-003-TO-SHIP-012",
+        "DEP-SHIP-004-TO-SHIP-012",
+        "DEP-SHIP-005-TO-SHIP-012",
+        "DEP-SHIP-006-TO-SHIP-012",
+        "DEP-SHIP-010-TO-SHIP-012",
+        "DEP-SHIP-011-TO-SHIP-012"
+      ]
+    }
+  ],
+  "external_dependency_dispositions": [
+    {
+      "feature_id": "BASE-003",
+      "feature_name": "Runtime platform: client, dedicated server, integrated server, Realm, or hosted server",
+      "treatment": "bounded_sub_capability",
+      "scope": "single_player_client_with_integrated_server_only; dedicated_server_realm_hosted_server_out_of_scope",
+      "acceptance": "Launch and exercise single-player loop on both targets; unsupported runtime roles are explicitly rejected.",
+      "status": "proposed_not_approved"
+    },
+    {
+      "feature_id": "BASE-005",
+      "feature_name": "Required and optional dependencies",
+      "treatment": "bounded_sub_capability",
+      "scope": "pinned target-specific dependency declarations only",
+      "acceptance": "Validate dependency id/version/source/license/install instructions and reject missing or incompatible required dependencies.",
+      "status": "proposed_not_approved"
+    },
+    {
+      "feature_id": "BASE-006",
+      "feature_name": "Dependency version resolution and conflict detection",
+      "treatment": "bounded_sub_capability",
+      "scope": "compatibility checking for pinned Java and Bedrock target profiles; no general multi-loader resolver",
+      "acceptance": "Test valid pinned set, missing dependency, version mismatch, and deliberate conflict per target.",
+      "status": "proposed_not_approved"
+    },
+    {
+      "feature_id": "BASE-010",
+      "feature_name": "Client/server feature split and distribution",
+      "treatment": "bounded_sub_capability",
+      "scope": "client UI plus integrated-server gameplay responsibilities; no dedicated-server distribution",
+      "acceptance": "Verify UI and authoritative state boundaries and ensure packages contain no unsupported server artifact.",
+      "status": "proposed_not_approved"
+    },
+    {
+      "feature_id": "ITEM-002",
+      "feature_name": "Raw materials, ores, drops, processed materials",
+      "treatment": "bounded_sub_capability",
+      "scope": "only raw/processed materials required by Tier A recipes and loot tables",
+      "acceptance": "All baseline recipes and loot resolve to registered items; no missing or free materials.",
+      "status": "proposed_not_approved"
+    },
+    {
+      "feature_id": "ITEM-011",
+      "feature_name": "Custom block families and block states",
+      "treatment": "non_applicable_unless_required",
+      "scope": "prefer vanilla block families; custom item models remain under ITEM-016/ASSET-002; promote bounded custom block IDs only if landmark functionality requires them",
+      "acceptance": "Clean-load authored town with vanilla palette and audit for dangling custom-block references.",
+      "status": "proposed_not_approved"
+    },
+    {
+      "feature_id": "ITEM-013",
+      "feature_name": "Functional blocks with inventories or interfaces",
+      "treatment": "split_bounded_sub_capability",
+      "scope": "Tier A backpack UI uses item-backed storage/vanilla containers; Tier B specialist stations get only required functional inventory interfaces",
+      "acceptance": "Test backpack storage without custom blocks and test each Tier B station inventory/recipe UI.",
+      "status": "proposed_not_approved"
+    },
+    {
+      "feature_id": "PLY-008",
+      "feature_name": "Skills, levels, experience, skill trees",
+      "treatment": "non_applicable_unless_skill_scaling_selected",
+      "scope": "COM-012 balance remains configuration-driven and does not require skill trees",
+      "acceptance": "Verify balance settings work without player skill/level progression.",
+      "status": "proposed_not_approved"
+    },
+    {
+      "feature_id": "WORLD-001",
+      "feature_name": "World type and dimension plan",
+      "treatment": "bounded_sub_capability",
+      "scope": "one Overworld, one dimension, authored bounded map; no custom dimension or multi-world campaign",
+      "acceptance": "Create/import/reload same Overworld and verify spawn, safe zone, landmarks, and boundaries.",
+      "status": "proposed_not_approved"
+    },
+    {
+      "feature_id": "STRUCT-002",
+      "feature_name": "Villages, settlements, towns, cities",
+      "treatment": "bounded_sub_capability",
+      "scope": "one authored abandoned town; no settlement/city generator or population simulation",
+      "acceptance": "Discover/mark the three landmarks without a settlement generator.",
+      "status": "proposed_not_approved"
+    },
+    {
+      "feature_id": "ENT-014",
+      "feature_name": "NPC dialogue, schedules, relationships, reputation",
+      "treatment": "non_applicable_for_first_slice",
+      "scope": "NPC dialogue/schedules/relationships/reputation deferred; UI-008 limited to generic prompts and combat/context messages",
+      "acceptance": "All prompts are driven by game state and do not depend on NPC dialogue or reputation.",
+      "status": "proposed_not_approved"
+    },
+    {
+      "feature_id": "VEH-001",
+      "feature_name": "Vehicle base framework and ownership",
+      "treatment": "non_applicable_for_first_slice",
+      "scope": "vehicles excluded; remove vehicle audio dependency from first-release ASSET-008 subset",
+      "acceptance": "No vehicle entity, ownership record, or vehicle asset dependency is packaged.",
+      "status": "proposed_not_approved"
+    },
+    {
+      "feature_id": "VEH-006",
+      "feature_name": "Seats, passengers, driver controls",
+      "treatment": "non_applicable_for_first_slice",
+      "scope": "vehicles excluded; UI-004 restricted to crafting/workstation interfaces",
+      "acceptance": "No seat/passenger/driver control UI appears in the package.",
+      "status": "proposed_not_approved"
+    }
+  ],
+  "external_dependency_edges": [
+    {
+      "edge_id": "DEP-BASE-003-011",
+      "source_feature_id": "BASE-003",
+      "target_feature_id": "BASE-011",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-BASE-005-012",
+      "source_feature_id": "BASE-005",
+      "target_feature_id": "BASE-012",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-BASE-005-TO-QA-003",
+      "source_feature_id": "BASE-005",
+      "target_feature_id": "QA-003",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-BASE-006-TO-QA-003",
+      "source_feature_id": "BASE-006",
+      "target_feature_id": "QA-003",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-BASE-006-TO-QA-004",
+      "source_feature_id": "BASE-006",
+      "target_feature_id": "QA-004",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-BASE-010-TO-QA-005",
+      "source_feature_id": "BASE-010",
+      "target_feature_id": "QA-005",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-BASE-005-TO-SHIP-006",
+      "source_feature_id": "BASE-005",
+      "target_feature_id": "SHIP-006",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-ITEM-002-TO-CRAFT-001",
+      "source_feature_id": "ITEM-002",
+      "target_feature_id": "CRAFT-001",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-ITEM-013-TO-CRAFT-004",
+      "source_feature_id": "ITEM-013",
+      "target_feature_id": "CRAFT-004",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "split_bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-ITEM-002-TO-CRAFT-010",
+      "source_feature_id": "ITEM-002",
+      "target_feature_id": "CRAFT-010",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-BASE-003-TO-ENT-007",
+      "source_feature_id": "BASE-003",
+      "target_feature_id": "ENT-007",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-PLY-008-TO-COM-012",
+      "source_feature_id": "PLY-008",
+      "target_feature_id": "COM-012",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "non_applicable_unless_skill_scaling_selected"
+    },
+    {
+      "edge_id": "DEP-WORLD-001-TO-WORLD-010",
+      "source_feature_id": "WORLD-001",
+      "target_feature_id": "WORLD-010",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-WORLD-001-TO-WORLD-012",
+      "source_feature_id": "WORLD-001",
+      "target_feature_id": "WORLD-012",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-WORLD-001-TO-WORLD-013",
+      "source_feature_id": "WORLD-001",
+      "target_feature_id": "WORLD-013",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-WORLD-001-TO-STRUCT-001",
+      "source_feature_id": "WORLD-001",
+      "target_feature_id": "STRUCT-001",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-ITEM-011-TO-STRUCT-001",
+      "source_feature_id": "ITEM-011",
+      "target_feature_id": "STRUCT-001",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "non_applicable_unless_required"
+    },
+    {
+      "edge_id": "DEP-ITEM-011-TO-STRUCT-003",
+      "source_feature_id": "ITEM-011",
+      "target_feature_id": "STRUCT-003",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "non_applicable_unless_required"
+    },
+    {
+      "edge_id": "DEP-STRUCT-002-TO-STRUCT-010",
+      "source_feature_id": "STRUCT-002",
+      "target_feature_id": "STRUCT-010",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-ITEM-013-TO-UI-003",
+      "source_feature_id": "ITEM-013",
+      "target_feature_id": "UI-003",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "split_bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-BASE-010-TO-UI-003",
+      "source_feature_id": "BASE-010",
+      "target_feature_id": "UI-003",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "bounded_sub_capability"
+    },
+    {
+      "edge_id": "DEP-VEH-006-TO-UI-004",
+      "source_feature_id": "VEH-006",
+      "target_feature_id": "UI-004",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "non_applicable_for_first_slice"
+    },
+    {
+      "edge_id": "DEP-ENT-014-TO-UI-008",
+      "source_feature_id": "ENT-014",
+      "target_feature_id": "UI-008",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "non_applicable_for_first_slice"
+    },
+    {
+      "edge_id": "DEP-ITEM-011-TO-ASSET-002",
+      "source_feature_id": "ITEM-011",
+      "target_feature_id": "ASSET-002",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "non_applicable_unless_required"
+    },
+    {
+      "edge_id": "DEP-VEH-001-TO-ASSET-008",
+      "source_feature_id": "VEH-001",
+      "target_feature_id": "ASSET-008",
+      "relationship": "requires",
+      "status": "proposed",
+      "recommended_disposition": "non_applicable_for_first_slice"
+    }
+  ],
+  "invariants": {
+    "all_candidate_ids_partitioned_once": true,
+    "no_candidate_ids_added_or_removed": true,
+    "tier_a_to_tier_b_dependency_edges": 0,
+    "global_catalog_edges_modified": false,
+    "implementation_claim": false,
+    "build_or_runtime_evidence_claim": false
+  }
+}
