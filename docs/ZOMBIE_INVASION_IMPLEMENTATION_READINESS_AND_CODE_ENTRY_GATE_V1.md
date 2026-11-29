@@ -262,3 +262,10 @@ The detailed test specification is:
 It defines 8 gates and 62 test cases (42 critical, 19 major, 1 minor), independently executed on both target editions. Critical invariants include server-authoritative combat, item conservation, idempotency, persistent save state, no experimental Bedrock APIs and per-target artifact/log evidence.
 
 Code entry remains blocked until scope and dependency dispositions are approved, shared contracts reviewed, exact toolchains pinned, and prototype execution is scheduled. No test has run; all statuses remain `not_run`.
+
+
+## 19. Case-level test traceability closure
+
+The prototype test plan's 62 cases now each link to candidate feature IDs, requirement IDs, acceptance-criteria IDs, existing catalog test-case IDs and primary specification paths. All linked feature IDs are within the 84-ID two-tier candidate set.
+
+This closes the reference mapping for the test-plan cases only. It does not change the feature catalog's Java/Bedrock target coverage from `not_assessed`, does not create runtime evidence, and does not approve the manifest. All test cases remain `not_run`.
