@@ -268,3 +268,10 @@ A passed static JSON validation, a successful package build, or a documentation 
 - No target game tests have passed.
 - No Java/Bedrock semantic parity is proven.
 - The overall feature catalog remains 232 planned records; this register does not upgrade implementation or platform status.
+
+
+## 67. External dependency closure proposal
+
+The 25 incoming dependency edges have now been individually reviewed in `docs/ZOMBIE_INVASION_EXTERNAL_DEPENDENCY_CLOSURE_REVIEW_V1.md` and `schemas/zombie-invasion-external-dependency-closure.v1.json`. Proposed dispositions: 4 Studio pipeline requirements, 12 bounded sub-capabilities, 3 split/bounded sub-capabilities and 6 conditional/non-applicable first-slice edges.
+
+This is not approval. DEC-002 remains open until the user approves/revises the exact scope and each edge is recorded in a revised scope map. Manifest revision 1 is unchanged and unapproved.
