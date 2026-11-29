@@ -560,3 +560,10 @@ Roadmap consequence: retain Bedrock P-02 combat, P-03 backpack and P-06 UI as ex
 The current official Fabric selector recommends Loader 0.20.1, Loom 1.19-SNAPSHOT and Fabric API 0.166.0+26.3. Official Loom documentation specifies `net.fabricmc.fabric-loom` for non-obfuscated Minecraft 26.1+. A stable Loom 1.19 release is also published, but the official 26.3 porting guide does not give an exact Gradle wrapper for the current selector combination.
 
 The roadmap therefore requires an isolated minimal toolchain proof comparing stable Loom 1.19 with 1.19-SNAPSHOT and verifying the exact Gradle wrapper before production implementation. The unofficial Gradle 9.7.1 recommendation associated with an older Loom/API combination is not accepted as current evidence. No build has been run.
+
+
+## 45. Master design closure register
+
+Added the consolidated closure register at `docs/ZOMBIE_INVASION_MASTER_DESIGN_CLOSURE_REGISTER_V1.md` with machine-readable companion `schemas/zombie-invasion-design-closure-register.v1.json`. It contains 23 open decisions (12 user decisions, 7 technical proof obligations, 4 design resolutions), each with required action, closure evidence and blocking gate.
+
+Roadmap order: close exact scope and the 25 incoming dependency edges; prove stable Bedrock backpack/combat/UI and reproducible Java/Bedrock toolchains/runners; lock only the minimum P-01–P-08 fixture values; freeze persistence/schema/parity contracts; then approve the exact manifest digest. No decision is closed, no manifest is approved and production code remains unauthorized.
