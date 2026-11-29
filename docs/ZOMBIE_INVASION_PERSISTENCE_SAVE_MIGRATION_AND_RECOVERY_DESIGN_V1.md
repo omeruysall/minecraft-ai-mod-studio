@@ -333,3 +333,8 @@ No manifest revision, first-slice feature tier, catalog status or implementation
 ## 15. No-claim boundary
 
 No Java or TypeScript source, save adapter, migration runner, journal, snapshot writer, recovery UI or automated test has been implemented by this design update. No build, world import, save/reload, corruption recovery or parity test has been run. All target-specific persistence guarantees remain unproven.
+
+
+## 16. Record catalog and fault-injection companion
+
+The logical record families, consistency groups, first-playable candidate subset and 16 fault-injection boundaries are enumerated in `docs/ZOMBIE_INVASION_PERSISTENCE_RECORD_CATALOG_AND_FAULT_INJECTION_MATRIX_V1.md` and `schemas/zombie-invasion-persistence-record-catalog.v1.json`. This companion refines the persistence proposal without selecting physical storage layouts or changing any target proof status. All fault-injection evidence remains `not_run`.
