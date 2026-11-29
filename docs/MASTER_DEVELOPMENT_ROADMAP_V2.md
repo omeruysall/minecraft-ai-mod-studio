@@ -471,3 +471,8 @@ The dependency audit finds 25 proposed incoming edges from feature IDs outside t
 The two-tier scope document now includes a proposed treatment for all 25 incoming dependency edges from outside the 84-ID candidate set. It recommends bounded sub-capabilities for single-player integrated runtime, pinned dependencies, baseline materials, one Overworld, one authored town, and limited workstation interfaces; it marks skill trees, NPC dialogue/reputation, and vehicle systems non-applicable unless the scope changes.
 
 These are not approvals. The closure status is analyzed but not closed: no manifest overrides, user approvals, or Java/Bedrock test evidence exist. Scope freeze remains blocked until each disposition is approved and recorded or its source feature ID is promoted.
+
+
+## 34. Machine-readable scope map (2026-11-29)
+
+The proposed 84-ID first-slice partition and external dependency closure recommendations are encoded in `schemas/zombie-invasion-first-slice-scope-map.v1.json`. It records 72 Tier A IDs, 12 Tier B IDs, 25 incoming edges, and 13 external prerequisite feature dispositions. This map is not an approval and does not modify the manifest's revision 1 digest.
