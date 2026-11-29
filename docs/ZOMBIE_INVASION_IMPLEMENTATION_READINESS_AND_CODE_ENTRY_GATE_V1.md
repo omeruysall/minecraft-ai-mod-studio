@@ -233,3 +233,12 @@ Convert approved dispositions into revision-bound manifest records, or promote t
 ## 15. Machine-readable scope map
 
 The 72/12 proposed tier partition and 25 external dependency edges are also recorded in `schemas/zombie-invasion-first-slice-scope-map.v1.json`. It is a review artifact linked to manifest revision 1; it does not approve scope or close dependencies. All 13 external prerequisite dispositions remain proposed and require explicit approval plus target-specific acceptance evidence.
+
+
+## 16. Java/Bedrock feasibility gate
+
+The full 84-ID target mapping is documented in:
+- `docs/ZOMBIE_INVASION_JAVA_BEDROCK_TECHNICAL_FEASIBILITY_MATRIX_V1.md`
+- `schemas/zombie-invasion-java-bedrock-feasibility.v1.json`
+
+Both targets are mapped, but mapping is not proof of implementation. The design uses shared gameplay contracts and separate target adapters. Eight prototype gates remain unrun, especially Bedrock backpack storage/UI, firearm input/recoil, HUD/POI UI, zombie AI and save migration. Experimental Bedrock APIs remain prohibited. Do not authorize source generation until these blockers, scope approval and dependency closure are resolved.
