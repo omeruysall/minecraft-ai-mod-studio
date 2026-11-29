@@ -494,3 +494,14 @@ The next architecture layer is defined in `docs/ZOMBIE_INVASION_SHARED_GAMEPLAY_
 This establishes canonical records and state transitions for zombie archetypes, weapons, items, player/world state, POIs, gameplay events and test evidence. It also defines server-authoritative mutation, idempotency, schema migration and semantic parity fixtures.
 
 These are design artifacts only. The schema has not yet been run through a formal validator; no runtime code or build is claimed.
+
+
+## 37. Prototype validation and acceptance test plan
+
+Added the 8-gate / 62-case validation plan:
+- `docs/ZOMBIE_INVASION_PROTOTYPE_TEST_PLAN_AND_CROSS_EDITION_ACCEPTANCE_V1.md`
+- `schemas/zombie-invasion-prototype-test-plan.v1.json`
+
+The cases establish explicit setup, action and expected result for each target. The most stringent invariants are no item duplication/loss, no duplicate damage/ammo/loot, server-authoritative mutations, stable POI persistence, clean package import and no experimental Bedrock APIs.
+
+All tests are design-only and remain unrun. Test evidence must be stored separately for Java and Bedrock before any parity claim.
