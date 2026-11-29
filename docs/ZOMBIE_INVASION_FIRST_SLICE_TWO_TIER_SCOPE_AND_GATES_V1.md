@@ -258,3 +258,34 @@ No mod source code has been generated or changed by this scope decomposition. No
 - `docs/ZOMBIE_INVASION_IMPLEMENTATION_READINESS_AND_CODE_ENTRY_GATE_V1.md`
 - `docs/FIRST_PLAYABLE_DECISION_REGISTER_V1.md`
 - `docs/MASTER_DEVELOPMENT_ROADMAP_V2.md`
+
+
+## 11. Proposed disposition for the 25 external dependency edges
+
+The following is a recommended project-specific closure plan. It does **not** change the global feature catalog, approve a feature, or modify the manifest. Every disposition remains proposed until its acceptance criteria and target tests are linked and the user approves the final scope.
+
+| External feature | Candidate-facing edges | Recommended first-slice treatment | Required bounded acceptance / test |
+|---|---|---|---|
+| `BASE-003` Runtime platform | `BASE-003→BASE-011`, `BASE-003→ENT-007` | Cover a single-player client with integrated-server execution under the selected target profiles. Dedicated server, Realm, and hosted-server support remain out of scope. | Launch and exercise the same single-player loop on each target; verify unsupported runtime roles are reported rather than implied supported. |
+| `BASE-005` Required/optional dependencies | `BASE-005→BASE-012`, `BASE-005→QA-003`, `BASE-005→SHIP-006` | Bounded dependency declarations for only the pinned Java/Bedrock first-slice packages and required libraries. | Validate every declared dependency, version, source, license, and install instruction; reject missing or incompatible required dependencies. |
+| `BASE-006` Dependency version resolution/conflict detection | `BASE-006→QA-003`, `BASE-006→QA-004` | Bounded resolution/checking for the pinned target profiles; no general-purpose multi-loader resolver is implied. | Test a valid pinned set, a missing dependency, a version mismatch, and a deliberate conflict for each target. |
+| `BASE-010` Client/server split and distribution | `BASE-010→QA-005`, `BASE-010→UI-003` | Client UI plus integrated-server gameplay responsibilities for single-player; no dedicated-server distribution. | Verify UI actions are client-facing while authoritative inventory/gameplay state is validated by the target runtime; package contains no unsupported server artifact. |
+| `ITEM-002` Raw materials/ores/drops/processed materials | `ITEM-002→CRAFT-001`, `ITEM-002→CRAFT-010` | Include only the finite ingredient/material subset required by Tier A recipes and loot tables under `ITEM-001`, `CRAFT-001`, and `CRAFT-010`. Full ore/refining/supply-chain breadth is deferred. | Every baseline recipe and loot entry resolves to a registered item; no free, missing, or untracked material is created. |
+| `ITEM-011` Custom block families/states | `ITEM-011→STRUCT-001`, `ITEM-011→STRUCT-003`, `ITEM-011→ASSET-002` | Prefer vanilla block families for the authored town. Custom item models remain covered by `ITEM-016`/`ASSET-002`; custom block families are non-applicable unless a required landmark interaction cannot be built from supported vanilla blocks. | Clean-load the town with the vanilla block palette; audit asset references for dangling custom-block IDs. Any required custom block promotes a bounded `ITEM-011` scope item before approval. |
+| `ITEM-013` Functional blocks with inventories/interfaces | `ITEM-013→CRAFT-004`, `ITEM-013→UI-003` | For Tier A backpack/container UI, use item-backed storage and supported vanilla container behavior. For Tier B specialist workstations, include only the functional inventory/interface behavior required by `CRAFT-004`. | Test backpack open/store/retrieve/persistence without a custom block; test each Tier B station inventory and recipe UI. Do not infer broad machine interfaces. |
+| `PLY-008` Skills/levels/experience/skill trees | `PLY-008→COM-012` | Treat as non-applicable to first-release balance unless skill-based scaling is explicitly selected. Balance remains configuration-driven. | Demonstrate that difficulty and combat balance settings resolve without a skill tree or skill-level dependency. |
+| `WORLD-001` World type/dimension plan | `WORLD-001→WORLD-010`, `WORLD-001→WORLD-012`, `WORLD-001→WORLD-013`, `WORLD-001→STRUCT-001` | Bounded one-Overworld, one-dimension authored map profile. No custom dimension, multi-world campaign, or world-type framework. | Create/import and reload the same Overworld map; verify spawn, safe-zone, landmark coordinates, and world-boundary behavior. |
+| `STRUCT-002` Villages/settlements/towns/cities | `STRUCT-002→STRUCT-010` | One authored abandoned town only. POI discovery/markers operate on its known landmarks; settlement/city generation and population simulation are deferred. | Discover and mark the Market, Hospital, and Police Station in the authored map; verify no settlement generator is required. |
+| `ENT-014` NPC dialogue/schedules/relationships/reputation | `ENT-014→UI-008` | NPC dialogue and relationship systems are not required for this slice. Limit `UI-008` to generic gameplay prompts, item/tooltips, and combat/context messages. | Verify every Tier A prompt is driven by real game state and has no dependency on NPC dialogue, schedule, or reputation data. |
+| `VEH-001` Vehicle framework/ownership | `VEH-001→ASSET-008` | Non-applicable: vehicles are not part of the first slice. Exclude vehicle audio from the Tier A asset subset. | Asset manifest contains no vehicle dependency; no vehicle entity or ownership record is generated. |
+| `VEH-006` Seats/passengers/driver controls | `VEH-006→UI-004` | Non-applicable: vehicles are not part of the first slice. If `UI-004` is built for Tier B, restrict it to crafting/workstation interfaces. | Verify no seat, passenger, driver, or vehicle-control UI is included in the first-release build. |
+
+### 11.1 Closure status
+
+- Proposed external incoming edges: 25.
+- Edges with a recommended bounded-scope or non-applicable disposition above: 25.
+- User-approved dispositions: 0.
+- Target-specific acceptance evidence: 0.
+- Manifest dependency overrides/edge dispositions recorded: 0.
+
+Therefore, the dependency closure is **analyzed but not closed**. Before approval, each proposed disposition must be converted into a project-scoped manifest record with provenance, owner, target applicability, acceptance criteria, and Java/Bedrock test cases. If the user rejects a bounded treatment, the corresponding catalog feature ID must be promoted into the first-slice candidate set and the manifest revision/digest regenerated.
