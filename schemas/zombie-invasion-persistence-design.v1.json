@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZI-PERSISTENCE-001",
+  "version": "1.0",
+  "date": "2026-11-29",
+  "status": "proposal_not_approved",
+  "decision_id": "DEC-016",
+  "targets": {
+    "java": {
+      "minecraft": "26.3",
+      "loader": "Fabric",
+      "status": "technical_proof_required"
+    },
+    "bedrock": {
+      "minecraft": "26.60",
+      "script_api": "@minecraft/server 2.11.0 stable",
+      "experimental_apis": false,
+      "status": "technical_proof_required"
+    }
+  },
+  "invariants": [
+    "no_silent_reset",
+    "no_unrelated_data_loss",
+    "stable_canonical_identity",
+    "versioned_records",
+    "recoverable_atomic_mutations",
+    "idempotent_replay",
+    "explicit_migration_chain",
+    "preserve_last_known_good_until_commit",
+    "fail_closed",
+    "semantic_cross_edition_parity"
+  ],
+  "state_classes": [
+    "authoritative_durable",
+    "authoritative_checkpointed",
+    "derived_cache",
+    "ephemeral",
+    "diagnostic_evidence"
+  ],
+  "record_envelope_required_fields": [
+    "record_type",
+    "record_id",
+    "schema_version",
+    "world_id",
+    "created_at",
+    "updated_at",
+    "revision",
+    "payload",
+    "integrity"
+  ],
+  "stable_identity_types": [
+    "world_id",
+    "map_id",
+    "region_id",
+    "poi_id",
+    "player_id",
+    "npc_id",
+    "faction_id",
+    "structure_id",
+    "claim_id",
+    "vehicle_id",
+    "item_instance_id",
+    "transaction_id",
+    "event_id",
+    "checkpoint_id"
+  ],
+  "transaction_model": {
+    "proposed_pattern": "prepare_validate_apply_commit_publish_finalize",
+    "idempotency_required": true,
+    "multi_record_atomicity_required": true,
+    "native_wal_required": false,
+    "equivalent_recoverable_protocol_required": true
+  },
+  "snapshot_journal": {
+    "status": "proposed",
+    "snapshots": true,
+    "append_only_committed_journal": true,
+    "checkpoint_sequence": true,
+    "replay_committed_transactions_only": true,
+    "compaction_after_validated_checkpoint": true
+  },
+  "migration": {
+    "explicit_directed_chain": true,
+    "unknown_newer_schema": "reject_or_read_only",
+    "staged_output": true,
+    "idempotent": true,
+    "source_preserved_until_commit": true,
+    "rollback_requires_explicit_choice": true
+  },
+  "corruption_policy": {
+    "smallest_safe_quarantine_unit": "record",
+    "preserve_raw_source_when_possible": true,
+    "continue_independent_valid_records_only_when_safe": true,
+    "automatic_world_reset": false,
+    "fabricate_missing_gameplay_state": false
+  },
+  "recovery_precedence": [
+    "latest_valid_committed_checkpoint",
+    "replayable_committed_journal",
+    "previous_known_good_checkpoint",
+    "quarantined_records_with_diagnostics"
+  ],
+  "platform_proof_requirements": {
+    "java": [
+      "save_lifecycle",
+      "crash_interruption",
+      "serialization_bounds",
+      "backup_restore",
+      "unload_shutdown",
+      "migration",
+      "quarantine"
+    ],
+    "bedrock": [
+      "stable_dynamic_property_types",
+      "key_namespace_rules",
+      "measured_value_and_aggregate_limits",
+      "close_reopen_disconnect_reload",
+      "write_ordering",
+      "migration_cleanup",
+      "snapshot_journal_feasibility"
+    ]
+  },
+  "tests": {
+    "existing_plan_case_count": 62,
+    "add_new_case_ids": false,
+    "primary_gates": [
+      "P-03",
+      "P-05"
+    ],
+    "required_scenarios": [
+      "save_reload",
+      "supported_schema_migration",
+      "interrupted_migration_pre_commit",
+      "interrupted_migration_post_commit",
+      "malformed_record_quarantine",
+      "integrity_mismatch",
+      "duplicate_transaction_replay",
+      "incomplete_multi_record_transaction",
+      "one_time_loot_nonduplication",
+      "backpack_transfer_conservation",
+      "capacity_rejection_no_mutation",
+      "independent_backpack_isolation",
+      "nested_backpack_rejection_after_reload",
+      "backup_restore",
+      "recovery_export"
+    ],
+    "all_evidence_status": "not_run"
+  },
+  "unresolved": [
+    "java_storage_mechanism",
+    "bedrock_stable_storage_limits",
+    "atomicity_equivalent",
+    "canonical_serialization_and_integrity",
+    "measured_record_and_snapshot_bounds",
+    "checkpoint_and_compaction_thresholds",
+    "backup_retention_and_recovery_ux",
+    "fault_injection_capability"
+  ],
+  "approval": {
+    "user_approved": false,
+    "decision_status": "design_resolution_required",
+    "manifest_changed": false,
+    "feature_tiers_changed": false,
+    "implementation_status": "not_implemented_verified"
+  },
+  "no_claims": [
+    "no_source_implemented",
+    "no_build_run",
+    "no_world_import_run",
+    "no_save_reload_test_run",
+    "no_corruption_recovery_test_run",
+    "no_parity_test_run"
+  ]
+}
