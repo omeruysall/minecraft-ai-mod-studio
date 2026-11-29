@@ -161,22 +161,25 @@ The following external prerequisites are present in dependency edges touching th
 
 - `BASE-003`, `BASE-005`, `BASE-006`, `BASE-010`
 - `ITEM-002`, `ITEM-011`, `ITEM-013`
+- `PLY-008`
 - `WORLD-001`
 - `STRUCT-002`
 - `ENT-014`
-- `VEH-001`
+- `VEH-001`, `VEH-006`
 
 The relevant candidate-facing dependency edges include:
 - `BASE-003 → BASE-011`, `BASE-003 → ENT-007`
 - `BASE-005 → BASE-012`, `BASE-005/BASE-006 → QA-003/QA-004`, `BASE-005 → SHIP-006`
 - `BASE-010 → QA-005/UI-003`
-- `ITEM-002 → CRAFT-001/CRAFT-010`
-- `WORLD-001 → WORLD-012/WORLD-013/STRUCT-001`
+- `ITEM-002 → CRAFT-001/CRAFT-010`; `ITEM-013 → CRAFT-004/UI-003`
+- `PLY-008 → COM-012`
+- `WORLD-001 → WORLD-010/WORLD-012/WORLD-013/STRUCT-001`
 - `ITEM-011 → STRUCT-001/STRUCT-003/ASSET-002`
 - `STRUCT-002 → STRUCT-010`
-- `ITEM-013 → UI-003`
-- `ENT-014 → UI-008`
+- `BASE-010 → QA-005/UI-003`
+- `VEH-006 → UI-004`; `ENT-014 → UI-008`
 - `VEH-001 → ASSET-008`
+- `BASE-003 → BASE-011/ENT-007`; `BASE-005 → BASE-012/QA-003/SHIP-006`; `BASE-006 → QA-003/QA-004`
 
 **Required closure action before scope approval:** for each external prerequisite, either (a) promote its exact feature ID into the revisioned first-slice scope, or (b) document and approve a bounded sub-capability under a selected candidate feature, with explicit ownership, acceptance criteria, tests, and no claim that the omitted catalog feature is fully delivered. The vehicle sound dependency must be shown as non-applicable to this slice or separated from the asset requirement; vehicles are not part of the first slice.
 
