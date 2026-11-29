@@ -2762,37 +2762,65 @@
   ],
   "parity_policy": {
     "required_fields": [
+      "edition",
+      "minecraft_version",
+      "loader_or_script_api_version",
+      "project_revision",
+      "fixture_id",
+      "fixture_version",
+      "seed",
+      "artifact_sha256",
       "normalized_state_before",
       "normalized_state_after",
-      "events",
+      "normalized_events",
       "item_delta",
       "health_delta",
       "world_state_version",
-      "artifact_sha256"
+      "logs_reference"
     ],
     "exact_match": [
-      "canonical IDs",
-      "item counts",
-      "ammo counts",
-      "durability result",
-      "POI discovery state",
-      "loot award count",
-      "persistence schema version"
+      "canonical_entity_and_item_ids",
+      "item_counts_by_canonical_id",
+      "ammo_counts",
+      "durability_state",
+      "health_and_damage_outcome",
+      "loot_award_count_and_contents",
+      "poi_discovery_state",
+      "backpack_contents_and_capacity_result",
+      "persistence_schema_and_reloaded_state"
     ],
     "tunable_with_approved_profile": [
-      "native AI path timing",
-      "animation timing",
-      "presentation layout",
-      "sound attenuation implementation"
+      "position_or_distance_when_not_a_discrete_collision_result",
+      "derived_continuous_measurements",
+      "target_acquisition",
+      "navigation_completion",
+      "attack_cadence",
+      "spawn_and_despawn_response"
+    ],
+    "presentation_only": [
+      "hud_layout",
+      "menu_navigation",
+      "animation_blending",
+      "sound_engine_and_attenuation",
+      "native_prompt_style"
+    ],
+    "platform_capability": [
+      "touch_or_controller_input_surface",
+      "native_container_or_form_ui",
+      "camera_and_recoil_feedback"
     ],
     "forbidden_unexplained_differences": [
       "duplicate/missing items",
       "extra damage",
       "ammo duplication",
+      "durability mutation",
       "repeated loot rewards",
       "lost discovery state",
       "save corruption"
-    ]
+    ],
+    "policy_ref": "docs/ZOMBIE_INVASION_CROSS_EDITION_SEMANTIC_PARITY_POLICY_V1.md",
+    "machine_policy_ref": "schemas/zombie-invasion-cross-edition-semantic-parity-policy.v1.json",
+    "approval_status": "proposal_not_approved"
   },
   "severity_policy": {
     "critical": "Blocks prototype gate; no release workaround without explicit scope revision and approval.",
