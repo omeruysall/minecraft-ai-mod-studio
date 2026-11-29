@@ -476,3 +476,12 @@ These are not approvals. The closure status is analyzed but not closed: no manif
 ## 34. Machine-readable scope map (2026-11-29)
 
 The proposed 84-ID first-slice partition and external dependency closure recommendations are encoded in `schemas/zombie-invasion-first-slice-scope-map.v1.json`. It records 72 Tier A IDs, 12 Tier B IDs, 25 incoming edges, and 13 external prerequisite feature dispositions. This map is not an approval and does not modify the manifest's revision 1 digest.
+
+
+## 35. Java/Bedrock technical feasibility map (2026-11-29)
+
+Added a target-specific technical feasibility assessment for all 84 proposed first-slice feature IDs:
+- Human-readable: `docs/ZOMBIE_INVASION_JAVA_BEDROCK_TECHNICAL_FEASIBILITY_MATRIX_V1.md`
+- Machine-readable: `schemas/zombie-invasion-java-bedrock-feasibility.v1.json`
+
+Both target adapters are mapped, but runtime support remains unverified. The roadmap now requires shared gameplay contracts, separate edition implementations and scenario-based semantic parity evidence. Eight prototype gates are proposed and not run. Bedrock backpack UI/storage, firearm input/recoil, rich HUD/POI UI, AI behavior and persistence migration are explicit technical risks.
