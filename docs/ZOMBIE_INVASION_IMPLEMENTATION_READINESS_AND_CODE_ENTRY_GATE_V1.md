@@ -279,3 +279,11 @@ The automation architecture is specified in `docs/ZOMBIE_INVASION_AUTOMATED_TEST
 Before implementation, pin the exact Java build/test toolchain, prove the Fabric 26.3 integration-test mechanism, select an automatable licensed Bedrock runtime, resolve the in-world harness, approve evidence retention and reference hardware budgets, and close the Bedrock backpack/UI and firearm input feasibility gates. Java and Bedrock runners must remain independent and emit the same normalized evidence contract.
 
 This document is architecture only. No runner, CI workflow, fixture engine, evidence store, build or game test has been implemented or executed. The code-entry gate remains closed.
+
+
+
+## 21. Test evidence record schema gate
+
+The proposed per-attempt evidence schema is `schemas/zombie-invasion-test-execution-evidence.v1.schema.json`, linked from the automated test pipeline specification. It must undergo formal JSON Schema validation and sample-record contract tests before runner implementation. JSON parsing alone is insufficient.
+
+No actual execution evidence exists. The schema does not open the code-entry gate.
