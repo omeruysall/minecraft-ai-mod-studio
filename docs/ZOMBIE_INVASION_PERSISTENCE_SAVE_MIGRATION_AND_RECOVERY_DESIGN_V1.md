@@ -338,3 +338,12 @@ No Java or TypeScript source, save adapter, migration runner, journal, snapshot 
 ## 16. Record catalog and fault-injection companion
 
 The logical record families, consistency groups, first-playable candidate subset and 16 fault-injection boundaries are enumerated in `docs/ZOMBIE_INVASION_PERSISTENCE_RECORD_CATALOG_AND_FAULT_INJECTION_MATRIX_V1.md` and `schemas/zombie-invasion-persistence-record-catalog.v1.json`. This companion refines the persistence proposal without selecting physical storage layouts or changing any target proof status. All fault-injection evidence remains `not_run`.
+
+
+## 17. Target adapter technical review
+
+The current official-documentation review and isolated prototype sequence are recorded in `docs/ZOMBIE_INVASION_PERSISTENCE_JAVA_BEDROCK_ADAPTER_TECHNICAL_FEASIBILITY_REVIEW_V1.md` and `schemas/zombie-invasion-persistence-adapter-review.v1.json`.
+
+Candidate direction: Java 26.3 uses Minecraft Saved Data (NBT + Codec + dirty tracking) as the initial world-level store; Fabric persistent Data Attachments are reserved for entity/block/level/chunk-owned state only where lifecycle proof supports them. Bedrock 26.60 uses stable `@minecraft/server` 2.11.0 World Dynamic Properties as a candidate world-level store, with bounded versioned records. A staged-generation/manifest-pointer protocol is only a test hypothesis because the API documentation does not promise atomic multi-property writes or crash-flush ordering.
+
+The reviewed documentation establishes API availability and ordinary save/reload intent, not crash consistency, atomicity, numeric capacity or recovery. Java and Bedrock prototype gates remain `not_run`; no physical storage layout or numeric budget is approved. DEC-016 remains open.
