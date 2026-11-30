@@ -270,3 +270,8 @@ The API documentation establishes available interfaces and ordinary intended usa
 ## 10. No-claim boundary
 
 This document records a candidate technical architecture and an isolated proof plan. It does not implement a storage adapter, journal, checkpoint, migration engine, corruption recovery or tests. No 26.3 Fabric world or 26.60 Bedrock world was created or tested in this review. All eight gates above remain `not_run`; DEC-016 remains open.
+
+
+## 11. Detailed execution protocol
+
+The nine prototype gates are now expanded into exact setup, procedure, pass/fail/blocked criteria and evidence-bundle requirements in `docs/ZOMBIE_INVASION_PERSISTENCE_ADAPTER_PROTOTYPE_EXECUTION_PROTOCOL_V1.md` and `schemas/zombie-invasion-persistence-prototype-protocol.v1.json`. All nine gates remain `not_run`; this is a protocol definition, not an execution report.
