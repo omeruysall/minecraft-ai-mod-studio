@@ -332,3 +332,14 @@ Before a runner schedules a case, it must read `docs/ZOMBIE_INVASION_FEATURE_LEV
 The platform-neutral persistence proposal is defined in `docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md` with machine-readable companion `schemas/zombie-invasion-persistence-design.v1.json`. The logical record families, consistency groups and fault-injection boundaries are cataloged in `docs/ZOMBIE_INVASION_PERSISTENCE_RECORD_CATALOG_AND_FAULT_INJECTION_MATRIX_V1.md` and `schemas/zombie-invasion-persistence-record-catalog.v1.json`. The test runners must eventually support isolated failure injection at transaction prepare/apply/commit, snapshot write, journal compaction and migration staging/commit boundaries. They must verify all-or-nothing item/loot/POI mutations, duplicate replay rejection, preservation of the previous valid checkpoint, quarantine of the smallest safe corrupt record, and recovery without unrelated data loss.
 
 These are refinements of existing P-03/P-05 cases, not additional executed cases. The current 62-case count and all `not_run` statuses remain unchanged. Java and Bedrock storage behavior and fault-injection capabilities remain technical proof obligations under DEC-016; unavailable injection/runtime must be reported as `blocked` or `not_run`, never `passed`.
+
+
+## 15. Target persistence adapter proof sequence
+
+The target-specific candidate primitives and prototype plan are recorded in `docs/ZOMBIE_INVASION_PERSISTENCE_JAVA_BEDROCK_ADAPTER_TECHNICAL_FEASIBILITY_REVIEW_V1.md` and `schemas/zombie-invasion-persistence-adapter-review.v1.json`.
+
+- Java 26.3: prototype SavedData (NBT/Codec/dirty tracking); test persistent Data Attachments only for the entity/block/level/chunk ownership cases actually selected.
+- Bedrock 26.60: prototype stable World Dynamic Properties using bounded versioned records; measure `getDynamicPropertyTotalByteCount()` and property boundaries. Do not interpret `setDynamicProperties` as an atomic transaction without fault-injection proof.
+- Both: isolate disposable worlds, capture exact runtime and adapter versions, and retain original fixtures. Normal close/reopen is not a substitute for abrupt-interruption tests.
+
+Nine prototype gates JP-01..JP-04, BP-01..BP-04 and X-01 are currently `not_run`. Documentation review does not satisfy the persistence gate, and no production storage adapter may claim parity before both runtime evidence sets pass.
