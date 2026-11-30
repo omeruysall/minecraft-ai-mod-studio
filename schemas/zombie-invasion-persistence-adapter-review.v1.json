@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZI-PERSISTENCE-ADAPTER-REVIEW-001",
+  "version": "1.0",
+  "review_date": "2026-11-30",
+  "status": "official_documentation_review_prototype_plan_not_runtime_proven",
+  "decision_id": "DEC-016",
+  "targets": {
+    "java": {
+      "minecraft": "26.3",
+      "loader": "Fabric",
+      "candidate_primary_store": "Minecraft SavedData with NBT and Codec",
+      "candidate_scoped_store": "Fabric persistent Data Attachments with Codec",
+      "experimental": false
+    },
+    "bedrock": {
+      "minecraft": "26.60",
+      "script_api": "@minecraft/server 2.11.0 stable",
+      "candidate_primary_store": "World Dynamic Properties",
+      "experimental_apis": false
+    }
+  },
+  "java": {
+    "saved_data": {
+      "documented": true,
+      "scope": [
+        "server",
+        "level"
+      ],
+      "serialization": "NBT + Codec",
+      "dirty_tracking": "setDirty required after authoritative mutation",
+      "proves_restart_persistence_intent": true,
+      "proves_atomic_transactions": false,
+      "proves_crash_consistency": false,
+      "proves_multi_file_ordering": false
+    },
+    "persistent_attachments": {
+      "documented": true,
+      "scopes": [
+        "Entity",
+        "BlockEntity",
+        "Level",
+        "Chunk",
+        "GlobalAttachments"
+      ],
+      "codec_required": true,
+      "registration_must_load_during_mod_initialization": true,
+      "copy_on_death_requires_explicit_semantics": true,
+      "transaction_journal_substitute": false
+    },
+    "recommended_ownership": {
+      "world_metadata": "SavedData",
+      "poi_and_loot_ledger": "SavedData initially",
+      "transaction_and_checkpoint_metadata": "SavedData",
+      "entity_local_state": "persistent attachment only if needed and lifecycle-proven",
+      "block_entity_state": "persistent attachment only if needed",
+      "chunk_local_state": "persistent attachment only if needed"
+    }
+  },
+  "bedrock": {
+    "world_dynamic_properties": {
+      "documented": true,
+      "stable_api": true,
+      "read_types": [
+        "boolean",
+        "number",
+        "string",
+        "Vector3"
+      ],
+      "write_types": [
+        "boolean",
+        "number",
+        "string",
+        "Vector3"
+      ],
+      "methods": [
+        "getDynamicProperty",
+        "setDynamicProperty",
+        "setDynamicProperties",
+        "getDynamicPropertyIds",
+        "getDynamicPropertyTotalByteCount"
+      ],
+      "json_string_example_documented": true,
+      "total_byte_count_is_measurement_not_quota": true,
+      "per_value_limit_published_in_reviewed_reference": false,
+      "aggregate_limit_published_in_reviewed_reference": false,
+      "atomic_multi_property_transaction_documented": false,
+      "crash_flush_order_documented": false
+    },
+    "candidate_protocol": "staged_generation_with_manifest_pointer",
+    "protocol_status": "hypothesis_requires_interruption_and_reopen_proof",
+    "prohibited": [
+      "experimental minecraft:entity_storage",
+      "beta_or_preview_script_api",
+      "volatile_fallback_on_write_failure",
+      "unbounded_monolithic_json"
+    ]
+  },
+  "cross_edition": {
+    "shared_contract": "canonical_records_transactions_checkpoints_migrations_quarantine",
+    "same_physical_storage_required": false,
+    "semantic_parity_required": true,
+    "no_claims_from_documentation_only": true
+  },
+  "prototype_gates": [
+    {
+      "id": "JP-01",
+      "target": "java",
+      "purpose": "SavedData baseline close/reopen",
+      "status": "not_run"
+    },
+    {
+      "id": "JP-02",
+      "target": "java",
+      "purpose": "migration and corruption isolation",
+      "status": "not_run"
+    },
+    {
+      "id": "JP-03",
+      "target": "java",
+      "purpose": "persistent attachment lifecycle where selected",
+      "status": "not_run"
+    },
+    {
+      "id": "JP-04",
+      "target": "java",
+      "purpose": "multi-record transaction recovery",
+      "status": "not_run"
+    },
+    {
+      "id": "BP-01",
+      "target": "bedrock",
+      "purpose": "World Dynamic Property close/reopen baseline",
+      "status": "not_run"
+    },
+    {
+      "id": "BP-02",
+      "target": "bedrock",
+      "purpose": "measured per-value and aggregate bounds",
+      "status": "not_run"
+    },
+    {
+      "id": "BP-03",
+      "target": "bedrock",
+      "purpose": "staged generation interrupted commit recovery",
+      "status": "not_run"
+    },
+    {
+      "id": "BP-04",
+      "target": "bedrock",
+      "purpose": "multi-record transaction recovery",
+      "status": "not_run"
+    },
+    {
+      "id": "X-01",
+      "target": "cross_edition",
+      "purpose": "normalized fixture parity",
+      "status": "not_run"
+    }
+  ],
+  "measured_limits": {
+    "per_value": null,
+    "aggregate": null,
+    "property_count": null,
+    "write_latency": null,
+    "checkpoint_cadence": null,
+    "reason": "No target runtime measurement has been performed."
+  },
+  "open_items": [
+    "java_saved_data_crash_consistency",
+    "java_multi_file_ordering",
+    "java_attachment_lifecycle",
+    "bedrock_property_capacity",
+    "bedrock_write_ordering",
+    "bedrock_crash_durability",
+    "hard_termination_test_availability",
+    "record_chunk_size",
+    "checkpoint_cadence",
+    "cross_edition_recovery_parity"
+  ],
+  "approval": {
+    "user_approved": false,
+    "decision_status": "design_resolution_required",
+    "implementation_authorized": false
+  },
+  "no_claims": [
+    "no_storage_adapter_implemented",
+    "no_world_tested",
+    "no_capacity_measured",
+    "no_fault_injection_run",
+    "no_migration_run",
+    "no_corruption_recovery_run",
+    "no_parity_run"
+  ],
+  "sources": [
+    "https://docs.fabricmc.net/develop/serialization/saved-data",
+    "https://docs.fabricmc.net/develop/serialization/data-attachments",
+    "https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/world?view=minecraft-bedrock-stable",
+    "https://learn.microsoft.com/minecraft/creator/scriptapi/minecraft/server/minecraft-server?view=minecraft-bedrock-stable"
+  ]
+}
