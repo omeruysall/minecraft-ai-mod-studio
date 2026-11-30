@@ -282,3 +282,10 @@ This is not approval. DEC-002 remains open until the user approves/revises the e
 ## 5.1 DEC-021 — Semantic parity policy proposal
 
 A five-class policy has been drafted: exact authoritative, bounded numeric, temporal behavior, presentation-only and platform capability. It requires exact equality for canonical IDs, item/resource counts, combat outcomes, loot, POI state and persistence; timing/continuous tolerances must be explicitly fixture-defined; presentation can differ only without gameplay disadvantage. Missing evidence is blocked, not passed. See `docs/ZOMBIE_INVASION_CROSS_EDITION_SEMANTIC_PARITY_POLICY_V1.md` and `schemas/zombie-invasion-cross-edition-semantic-parity-policy.v1.json`. This is a proposal only; DEC-021 remains open pending explicit approval and no parity tests have run.
+
+
+## 68. DEC-016 — Persistence target adapter feasibility review
+
+Official documentation supports candidate primitives, not durability proof. Java 26.3 candidate: Minecraft Saved Data (NBT + Codec + dirty tracking) for world-level records; persistent Fabric Data Attachments only for narrowly scoped entity/block/level/chunk ownership. Bedrock 26.60 candidate: stable `@minecraft/server` 2.11.0 World Dynamic Properties; a staged-generation/manifest-pointer write protocol remains an unproven hypothesis because atomic multi-property writes and crash-flush ordering are not documented. See `docs/ZOMBIE_INVASION_PERSISTENCE_JAVA_BEDROCK_ADAPTER_TECHNICAL_FEASIBILITY_REVIEW_V1.md` and `schemas/zombie-invasion-persistence-adapter-review.v1.json`.
+
+Nine prototype gates are defined (JP-01..JP-04, BP-01..BP-04, X-01); all remain `not_run`. No numeric storage limit, atomicity guarantee or platform parity is asserted. DEC-016 remains `design_resolution_required`; no implementation or test authorization is implied.
