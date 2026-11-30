@@ -197,5 +197,7 @@
     "https://docs.fabricmc.net/develop/serialization/data-attachments",
     "https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/world?view=minecraft-bedrock-stable",
     "https://learn.microsoft.com/minecraft/creator/scriptapi/minecraft/server/minecraft-server?view=minecraft-bedrock-stable"
-  ]
+  ],
+  "prototype_protocol": "docs/ZOMBIE_INVASION_PERSISTENCE_ADAPTER_PROTOTYPE_EXECUTION_PROTOCOL_V1.md",
+  "prototype_protocol_schema": "schemas/zombie-invasion-persistence-prototype-protocol.v1.json"
 }
