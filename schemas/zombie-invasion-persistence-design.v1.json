@@ -173,6 +173,40 @@
   ],
   "related_artifacts": [
     "docs/ZOMBIE_INVASION_PERSISTENCE_RECORD_CATALOG_AND_FAULT_INJECTION_MATRIX_V1.md",
-    "schemas/zombie-invasion-persistence-record-catalog.v1.json"
-  ]
+    "schemas/zombie-invasion-persistence-record-catalog.v1.json",
+    "docs/ZOMBIE_INVASION_PERSISTENCE_JAVA_BEDROCK_ADAPTER_TECHNICAL_FEASIBILITY_REVIEW_V1.md",
+    "schemas/zombie-invasion-persistence-adapter-review.v1.json"
+  ],
+  "platform_adapter_candidates": {
+    "java": {
+      "primary": "Minecraft SavedData with NBT and Codec",
+      "scoped": "Fabric persistent Data Attachments with Codec only where ownership/lifecycle requires",
+      "status": "documentation_candidate_runtime_unproven"
+    },
+    "bedrock": {
+      "primary": "World Dynamic Properties via stable @minecraft/server 2.11.0",
+      "write_protocol": "staged generation plus manifest pointer prototype hypothesis",
+      "status": "documentation_candidate_runtime_unproven",
+      "atomic_multi_property_write": false,
+      "numeric_capacity": null
+    }
+  },
+  "prototype_gates": {
+    "java": [
+      "JP-01",
+      "JP-02",
+      "JP-03",
+      "JP-04"
+    ],
+    "bedrock": [
+      "BP-01",
+      "BP-02",
+      "BP-03",
+      "BP-04"
+    ],
+    "cross_edition": [
+      "X-01"
+    ],
+    "all_status": "not_run"
+  }
 }
