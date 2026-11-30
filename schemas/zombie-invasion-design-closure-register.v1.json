@@ -189,7 +189,9 @@
         "docs/ZOMBIE_INVASION_PERSISTENCE_RECORD_CATALOG_AND_FAULT_INJECTION_MATRIX_V1.md",
         "schemas/zombie-invasion-persistence-record-catalog.v1.json",
         "docs/ZOMBIE_INVASION_PERSISTENCE_JAVA_BEDROCK_ADAPTER_TECHNICAL_FEASIBILITY_REVIEW_V1.md",
-        "schemas/zombie-invasion-persistence-adapter-review.v1.json"
+        "schemas/zombie-invasion-persistence-adapter-review.v1.json",
+        "docs/ZOMBIE_INVASION_PERSISTENCE_ADAPTER_PROTOTYPE_EXECUTION_PROTOCOL_V1.md",
+        "schemas/zombie-invasion-persistence-prototype-protocol.v1.json"
       ]
     },
     {
