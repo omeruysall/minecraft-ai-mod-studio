@@ -343,3 +343,8 @@ The target-specific candidate primitives and prototype plan are recorded in `doc
 - Both: isolate disposable worlds, capture exact runtime and adapter versions, and retain original fixtures. Normal close/reopen is not a substitute for abrupt-interruption tests.
 
 Nine prototype gates JP-01..JP-04, BP-01..BP-04 and X-01 are currently `not_run`. Documentation review does not satisfy the persistence gate, and no production storage adapter may claim parity before both runtime evidence sets pass.
+
+
+## 16. Persistence prototype evidence contract
+
+The detailed JP-01..JP-04, BP-01..BP-04 and X-01 execution protocol is in `docs/ZOMBIE_INVASION_PERSISTENCE_ADAPTER_PROTOTYPE_EXECUTION_PROTOCOL_V1.md` and `schemas/zombie-invasion-persistence-prototype-protocol.v1.json`. It defines disposable-world preconditions, exact steps, normalized-state checks, failure injection boundaries and evidence bundles. All nine gates remain `not_run`; do not claim pass from ordinary close/reopen alone.
