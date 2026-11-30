@@ -289,3 +289,8 @@ A five-class policy has been drafted: exact authoritative, bounded numeric, temp
 Official documentation supports candidate primitives, not durability proof. Java 26.3 candidate: Minecraft Saved Data (NBT + Codec + dirty tracking) for world-level records; persistent Fabric Data Attachments only for narrowly scoped entity/block/level/chunk ownership. Bedrock 26.60 candidate: stable `@minecraft/server` 2.11.0 World Dynamic Properties; a staged-generation/manifest-pointer write protocol remains an unproven hypothesis because atomic multi-property writes and crash-flush ordering are not documented. See `docs/ZOMBIE_INVASION_PERSISTENCE_JAVA_BEDROCK_ADAPTER_TECHNICAL_FEASIBILITY_REVIEW_V1.md` and `schemas/zombie-invasion-persistence-adapter-review.v1.json`.
 
 Nine prototype gates are defined (JP-01..JP-04, BP-01..BP-04, X-01); all remain `not_run`. No numeric storage limit, atomicity guarantee or platform parity is asserted. DEC-016 remains `design_resolution_required`; no implementation or test authorization is implied.
+
+
+## 69. DEC-016 — Persistence prototype execution protocol
+
+The nine target-specific persistence prototype gates have exact preconditions, steps, pass/fail/blocked rules and evidence requirements in `docs/ZOMBIE_INVASION_PERSISTENCE_ADAPTER_PROTOTYPE_EXECUTION_PROTOCOL_V1.md` and `schemas/zombie-invasion-persistence-prototype-protocol.v1.json`. Every gate remains `not_run`. Normal close/reopen is explicitly not treated as crash-consistency proof; no user world may be used for destructive corruption testing. DEC-016 remains open.
