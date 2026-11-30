@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZI-PERSISTENCE-PROTOTYPE-PROTOCOL-001",
+  "version": "1.0",
+  "date": "2026-11-30",
+  "status": "proposal_not_executed",
+  "decision_id": "DEC-016",
+  "common_rules": [
+    "disposable_worlds_only",
+    "pin_all_runtime_versions",
+    "preserve_pristine_fixture",
+    "normal_reopen_not_crash_proof",
+    "setter_success_not_durability_proof",
+    "blocked_if_failure_boundary_unobservable",
+    "target_evidence_independent",
+    "no_manifest_or_tier_mutation"
+  ],
+  "common_fixture": [
+    "world_header",
+    "map_revision",
+    "player_fixture",
+    "three_pois",
+    "two_inventories",
+    "one_backpack",
+    "one_one_time_loot_source",
+    "weapon_ammo_fixture",
+    "migration_source_record",
+    "isolated_corruptible_record",
+    "known_good_checkpoint",
+    "committed_journal_prefix"
+  ],
+  "gates": [
+    {
+      "id": "JP-01",
+      "target": "java",
+      "purpose": "SavedData normal close/reopen baseline",
+      "steps": [
+        "write namespaced record with Codec",
+        "mutate and setDirty",
+        "normal close",
+        "reopen",
+        "compare canonical fields",
+        "repeat revision mutation"
+      ],
+      "pass": "exact record survives both reopen cycles",
+      "does_not_prove": [
+        "crash_consistency",
+        "multi_file_atomicity",
+        "capacity",
+        "corruption_recovery",
+        "migration"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "JP-02",
+      "target": "java",
+      "purpose": "supported migration and corruption isolation",
+      "steps": [
+        "load prior schema fixture",
+        "stage target schema",
+        "validate invariants",
+        "commit and reopen",
+        "verify idempotence",
+        "interrupt pre-commit",
+        "corrupt isolated record",
+        "verify quarantine and source preservation"
+      ],
+      "pass": "migration deterministic/idempotent; source preserved; unrelated records safe",
+      "status": "not_run"
+    },
+    {
+      "id": "JP-03",
+      "target": "java",
+      "purpose": "persistent Data Attachment lifecycle",
+      "steps": [
+        "register persistent Entity Attachment during init",
+        "normal reopen",
+        "death/respawn separately",
+        "optional BlockEntity Level Chunk scopes",
+        "chunk unload/reload",
+        "verify single source of truth"
+      ],
+      "pass": "only selected scoped lifecycle proven",
+      "status": "not_run"
+    },
+    {
+      "id": "JP-04",
+      "target": "java",
+      "purpose": "SavedData logical transaction recovery",
+      "steps": [
+        "seed inventory loot POI fixture",
+        "execute transaction",
+        "inject logical failure boundaries",
+        "reopen and recover",
+        "replay transaction ID",
+        "compare normalized state/events"
+      ],
+      "pass": "complete commit or abort; no duplicate/lost mutation",
+      "status": "not_run"
+    },
+    {
+      "id": "BP-01",
+      "target": "bedrock",
+      "purpose": "World Dynamic Property normal close/reopen baseline",
+      "steps": [
+        "write scalar and bounded JSON properties",
+        "read/type-check",
+        "enumerate IDs and total bytes",
+        "normal close/reopen",
+        "compare exact payload",
+        "verify namespace isolation"
+      ],
+      "pass": "exact values persist and namespace remains isolated",
+      "status": "not_run"
+    },
+    {
+      "id": "BP-02",
+      "target": "bedrock",
+      "purpose": "measure property and aggregate capacity",
+      "steps": [
+        "increment payload size deterministically",
+        "record bytes and errors",
+        "grow aggregate key set",
+        "repeat boundary on fresh world",
+        "measure enumeration/readback cost"
+      ],
+      "pass": "repeatable exact-runtime envelope and conservative budget",
+      "status": "not_run"
+    },
+    {
+      "id": "BP-03",
+      "target": "bedrock",
+      "purpose": "staged generation interrupted commit",
+      "steps": [
+        "write generation A and manifest",
+        "stage B immutable keys",
+        "readback validate B",
+        "update active pointer",
+        "interrupt at boundaries",
+        "reopen and classify generations",
+        "retain A until proven"
+      ],
+      "pass": "every interruption loads complete A or complete B only",
+      "status": "not_run"
+    },
+    {
+      "id": "BP-04",
+      "target": "bedrock",
+      "purpose": "dynamic-property transaction recovery",
+      "steps": [
+        "seed common fixture",
+        "execute transfer or loot claim",
+        "inject logical failure boundaries",
+        "reopen and recover",
+        "replay transaction ID",
+        "compare conservation and uniqueness"
+      ],
+      "pass": "complete commit or abort; no duplicate/lost mutation",
+      "status": "not_run"
+    },
+    {
+      "id": "X-01",
+      "target": "cross_edition",
+      "purpose": "normalized semantic parity",
+      "steps": [
+        "run same fixture revision/seed independently",
+        "capture normalized before/after state",
+        "compare exact authoritative invariants",
+        "apply only approved tolerances",
+        "attach both evidence bundles"
+      ],
+      "pass": "all exact invariants match and both target bundles complete",
+      "status": "not_run"
+    }
+  ],
+  "evidence_required": [
+    "run_id",
+    "gate_id",
+    "status",
+    "utc_timestamp",
+    "runtime_versions",
+    "source_commit",
+    "artifact_sha256",
+    "fixture_id",
+    "fixture_revision",
+    "seed",
+    "world_copy_id",
+    "pristine_fixture_hash",
+    "failure_boundary",
+    "raw_logs",
+    "record_inventory",
+    "measured_byte_counts",
+    "normalized_before_after_state",
+    "recovery_report",
+    "quarantine_references",
+    "status_rationale",
+    "repeat_run_link"
+  ],
+  "status_semantics": {
+    "passed": "all assertions have complete exact-target evidence",
+    "failed": "required invariant violated",
+    "blocked": "required assertion cannot be observed or executed",
+    "not_run": "no attempt",
+    "not_applicable": "outside approved scope with rationale"
+  },
+  "execution_summary": {
+    "gate_count": 9,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 0,
+    "not_run": 9
+  },
+  "no_claims": [
+    "no_source_created",
+    "no_harness_created",
+    "no_disposable_world_created",
+    "no_evidence_bundle_created",
+    "no_gate_executed"
+  ]
+}
