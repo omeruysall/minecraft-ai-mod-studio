@@ -18,10 +18,10 @@
     "Long-term systems remain in product requirements even if excluded from the first playable slice."
   ],
   "summary": {
-    "total_decisions": 23,
+    "total_decisions": 24,
     "user_decision_required": 12,
     "technical_proof_required": 7,
-    "design_resolution_required": 4,
+    "design_resolution_required": 5,
     "closed": 0,
     "manifest_approved": false,
     "production_code_authorized": false
@@ -260,6 +260,21 @@
       "required_action": "Confirm which broad systems (seasons, advanced vehicles, multiplayer, factions depth, trains/boats/helicopters, economy, campaign) remain later-phase.",
       "closure_evidence": "Explicit phase map prevents accidental Tier B/long-term scope creep.",
       "blocks": "First-slice scope freeze"
+    },
+    {
+      "decision_id": "DEC-024",
+      "title": "World clock, offline progression and unloaded-region simulation contract",
+      "status": "design_resolution_required",
+      "gate": "World simulation and persistence",
+      "required_action": "Review the proposed logical clock/calendar, region simulation tiers, offline progression policy, aggregate horde movement, NPC/settlement catch-up, resource interval transitions, deterministic event ordering and bounded resumable scheduler. Select an explicit offline progression policy and resolve exact calendar/region/rate/performance parameters only when supported by target prototypes. Preserve the user-requested broad systems; do not silently move long-term features into the first playable slice.",
+      "closure_evidence": "Approved versioned world-simulation contract; target-specific WS-01..WS-10 prototype evidence; interrupted interval replay without duplicate mutations; region unload/reload preservation; aggregate population and resource conservation; bounded catch-up performance on named hardware; Java/Bedrock canonical outcome comparison. Offline policy and first-slice applicability explicitly approved.",
+      "blocks": "World simulation contract freeze and dependent implementation",
+      "related_artifacts": [
+        "docs/ZOMBIE_INVASION_WORLD_SIMULATION_OFFLINE_REGION_PROGRESSION_DESIGN_V1.md",
+        "schemas/zombie-invasion-world-simulation.v1.json",
+        "docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md",
+        "docs/ZOMBIE_INVASION_PERSISTENCE_ADAPTER_PROTOTYPE_EXECUTION_PROTOCOL_V1.md"
+      ]
     }
   ]
 }
