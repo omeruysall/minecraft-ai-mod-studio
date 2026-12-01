@@ -435,3 +435,12 @@ Offline progression policy, calendar values, region thresholds, horde/NPC/resour
 The environmental succession subsystem is specified in `docs/ZOMBIE_INVASION_ENVIRONMENTAL_SUCCESSION_BUILDING_AGING_AND_WHOLE_TREE_FORESTRY_DESIGN_V1.md`, with machine-readable contract `schemas/zombie-invasion-environmental-succession.v1.json`.
 
 Dependencies: shared logical World Clock and region cursors; persistence transactions and stable structure/tree IDs; biome/climate/moisture/soil/light summaries; deterministic procedural generation; item/resource ledger for salvage and tree yields; navigation/collision updates for collapse and felling; Java/Bedrock adapters and performance evidence. It must not run per-tick global block scans, per-leaf/per-moss entities or unbounded tree physics. ES-01..ES-10 are proposed proof gates, all `not_run`. The detailed requirements do not alter first-playable scope or candidate feature tiers.
+
+
+## 8.1 Polar climate and living-ship dependencies
+
+`World Clock + Region Climate + Weather + Exposure Context → Cold Survival / Snow Cover / Freeze-Thaw → Clothing, Shelter, Heat, Water and Route Safety`
+
+`Water Route Graph + Ship Registry + Stable Ship/Compartment IDs + Persistence → Ship Movement / Docking / Interior State → Cargo, Occupants, Power, Water, Sanitation, Heating, Workshop and Crew Services`
+
+`Ship Systems → Shared Item/Power/Water/Sanitation Authorities`; ship subsystems must not own duplicate resource ledgers. Polar travel consumes finite fuel, food and potable water. Large moving interiors and ice navigation are high-risk proof gates, not assumed engine capabilities.
