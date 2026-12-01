@@ -18,10 +18,10 @@
     "Long-term systems remain in product requirements even if excluded from the first playable slice."
   ],
   "summary": {
-    "total_decisions": 24,
+    "total_decisions": 25,
     "user_decision_required": 12,
     "technical_proof_required": 7,
-    "design_resolution_required": 5,
+    "design_resolution_required": 6,
     "closed": 0,
     "manifest_approved": false,
     "production_code_authorized": false
@@ -276,6 +276,19 @@
         "docs/ZOMBIE_INVASION_PERSISTENCE_ADAPTER_PROTOTYPE_EXECUTION_PROTOCOL_V1.md",
         "docs/ZOMBIE_INVASION_WORLD_SIMULATION_PROTOTYPE_EXECUTION_PROTOCOL_V1.md",
         "schemas/zombie-invasion-world-simulation-prototype-protocol.v1.json"
+      ]
+    },
+    {
+      "decision_id": "DEC-025",
+      "title": "Environmental succession, building aging and whole-tree forestry",
+      "status": "design_resolution_required",
+      "gate": "Environmental simulation and forest interaction",
+      "required_action": "Review the design proposal for time-based building weathering/collapse, moss and overgrowth, species-specific large-tree growth, dense forest generation and one-action whole-tree felling. Preserve the explicit user requirements while resolving exact rates, species profiles, structural protection, felling presentation, yields, first-playable scope and target feasibility.",
+      "closure_evidence": "Approved versioned environmental succession contract; ES-01..ES-10 target-specific prototype evidence; no per-tick global scans; bounded block/entity/physics budgets; building/player-structure safety; tree identity and resource conservation; save/unload/reload and Java/Bedrock semantic outcome proof.",
+      "blocks": "Environmental succession and whole-tree forestry contract freeze and dependent implementation",
+      "related_artifacts": [
+        "docs/ZOMBIE_INVASION_ENVIRONMENTAL_SUCCESSION_BUILDING_AGING_AND_WHOLE_TREE_FORESTRY_DESIGN_V1.md",
+        "schemas/zombie-invasion-environmental-succession.v1.json"
       ]
     }
   ]
