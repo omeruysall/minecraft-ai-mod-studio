@@ -54,3 +54,8 @@ Fuel storage and generators use the common fuel registry. Convoys consume finite
 
 ## 9. Open decisions
 Exact vehicle roster per milestone, rail map extent, locomotive power model, watercraft physics, helicopter control complexity, NPC driving autonomy, convoy size and multiplayer synchronization remain open.
+
+
+## 10. Living ships and polar navigation extension
+
+The dedicated specification `docs/ZOMBIE_INVASION_POLAR_CLIMATE_SNOW_GLACIERS_AND_LIVING_SHIPS_DESIGN_V1.md` extends the existing watercraft architecture with persistent multi-compartment living ships and ice-capable expedition vessels. Large ships may provide finite bunks, galley, food/water stores, treatment, sanitation, power, batteries, heating, workshop, radio/navigation, medical and cargo systems. Compartments and player modifications use stable IDs and persist with the ship. All services reuse shared inventory, water, power, sanitation, crafting and persistence owners; no resource is infinite. Ship interiors, movement, collision, cross-region persistence and target feasibility remain proof-required. SHIP-01..SHIP-05 and PAR-01 are not_run.
