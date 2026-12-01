@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "status": "design_proposal_not_implemented",
+  "targets": [
+    "java_26_3_fabric",
+    "bedrock_26_60_stable_script_api_2_11_0"
+  ],
+  "climate_bands": [
+    {
+      "id": "temperate_cool",
+      "relative_severity": 1,
+      "identity": "Cool temperate climate; numeric temperature unresolved.",
+      "temperature_celsius": null
+    },
+    {
+      "id": "snow_biome",
+      "relative_severity": 4,
+      "identity": "Persistently cold snowy region with winter ecology.",
+      "temperature_celsius": null
+    },
+    {
+      "id": "alpine_high_mountain",
+      "relative_severity": 6,
+      "identity": "Cold elevated terrain with wind and snow hazards.",
+      "temperature_celsius": null
+    },
+    {
+      "id": "glacier_polar",
+      "relative_severity": 10,
+      "identity": "Extreme cold, exposed ice and scarce shelter.",
+      "temperature_celsius": null
+    },
+    {
+      "id": "subglacial_shelter",
+      "relative_severity": 5,
+      "identity": "Sheltered cave/under-ice zone with dampness and navigation risks.",
+      "temperature_celsius": null
+    }
+  ],
+  "exposure_stages": [
+    "comfortable",
+    "chilled",
+    "cold",
+    "hypothermia_risk",
+    "critical_exposure"
+  ],
+  "ship_classes": [
+    {
+      "id": "small_craft",
+      "role": "Small transport and limited cargo.",
+      "full_living_base": false
+    },
+    {
+      "id": "fishing_work_boat",
+      "role": "Sheltered work boat with modest cabin.",
+      "full_living_base": false
+    },
+    {
+      "id": "utility_expedition_vessel",
+      "role": "Enclosed expedition vessel with bunks and service systems.",
+      "full_living_base": true
+    },
+    {
+      "id": "large_living_ship",
+      "role": "Multi-room mobile base with finite living systems.",
+      "full_living_base": true
+    },
+    {
+      "id": "ice_capable_expedition_ship",
+      "role": "Specialized polar vessel with ice-capable systems.",
+      "full_living_base": true
+    }
+  ],
+  "ship_systems": [
+    "sleeping",
+    "galley",
+    "food_storage",
+    "potable_water",
+    "water_treatment",
+    "sanitation",
+    "power_generation",
+    "battery_storage",
+    "heating",
+    "lighting",
+    "workshop",
+    "radio_navigation",
+    "medical",
+    "cargo",
+    "crew_management"
+  ],
+  "proof_gates": [
+    {
+      "id": "POL-01",
+      "status": "not_run",
+      "description": "Climate bands and seasonal transitions resolve deterministically."
+    },
+    {
+      "id": "POL-02",
+      "status": "not_run",
+      "description": "Snow biome is cold and glacier is harsher under equal exposure conditions."
+    },
+    {
+      "id": "POL-03",
+      "status": "not_run",
+      "description": "Clothing, wetness, wind, shelter and heat sources affect exposure consistently."
+    },
+    {
+      "id": "POL-04",
+      "status": "not_run",
+      "description": "Blizzard and ice hazards are telegraphed; required routes remain navigable."
+    },
+    {
+      "id": "POL-05",
+      "status": "not_run",
+      "description": "Freeze/thaw and snow cover persist without global scans."
+    },
+    {
+      "id": "SHIP-01",
+      "status": "not_run",
+      "description": "Ship identity, ownership, movement and docking persist."
+    },
+    {
+      "id": "SHIP-02",
+      "status": "not_run",
+      "description": "Compartment interiors and player modifications survive movement and reload."
+    },
+    {
+      "id": "SHIP-03",
+      "status": "not_run",
+      "description": "Cargo, occupants, fuel, water and power remain conserved and idempotent."
+    },
+    {
+      "id": "SHIP-04",
+      "status": "not_run",
+      "description": "Living systems have finite capacities and valid input/output accounting."
+    },
+    {
+      "id": "SHIP-05",
+      "status": "not_run",
+      "description": "Active versus distant ship simulation stays within measured budgets."
+    },
+    {
+      "id": "PAR-01",
+      "status": "not_run",
+      "description": "Java and Bedrock produce equivalent canonical outcomes within approved tolerances."
+    }
+  ],
+  "open_decisions": [
+    "Exact regional temperature values and seasonal curves",
+    "Exposure rates and cold injury policy",
+    "Snow accumulation and glacier hazard model",
+    "Ship roster, dimensions and compartment limits",
+    "Propulsion, movement, collision and ice-navigation model",
+    "Interior persistence and cross-region movement technique",
+    "Construction, maintenance, damage and recovery policy",
+    "Offline progression and measured performance budgets",
+    "First-playable inclusion"
+  ]
+}
