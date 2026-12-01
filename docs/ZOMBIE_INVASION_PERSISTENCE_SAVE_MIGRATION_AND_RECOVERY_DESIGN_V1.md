@@ -347,3 +347,12 @@ The current official-documentation review and isolated prototype sequence are re
 Candidate direction: Java 26.3 uses Minecraft Saved Data (NBT + Codec + dirty tracking) as the initial world-level store; Fabric persistent Data Attachments are reserved for entity/block/level/chunk-owned state only where lifecycle proof supports them. Bedrock 26.60 uses stable `@minecraft/server` 2.11.0 World Dynamic Properties as a candidate world-level store, with bounded versioned records. A staged-generation/manifest-pointer protocol is only a test hypothesis because the API documentation does not promise atomic multi-property writes or crash-flush ordering.
 
 The reviewed documentation establishes API availability and ordinary save/reload intent, not crash consistency, atomicity, numeric capacity or recovery. Java and Bedrock prototype gates remain `not_run`; no physical storage layout or numeric budget is approved. DEC-016 remains open.
+
+
+## 14. World simulation integration boundary
+
+The companion proposal `docs/ZOMBIE_INVASION_WORLD_SIMULATION_OFFLINE_REGION_PROGRESSION_DESIGN_V1.md` defines how the persistence contract is consumed by world-clock, region, horde, NPC, settlement and resource-cycle simulation. Its machine-readable record is `schemas/zombie-invasion-world-simulation.v1.json`.
+
+Simulation intervals are durable logical transactions. Each interval must read a consistent revision, compute a proposed transition, validate domain invariants, commit through the persistence/event-ledger contract, and publish presentation events only after commit. Region cursors advance only after the corresponding interval is fully committed. Catch-up must be bounded and resumable; replaying an interval must not repeat movement, consumption, production, loot or rewards.
+
+This integration does not resolve DEC-016. If target storage cannot prove required atomicity/recovery, affected offline simulation remains blocked. Offline wall-clock policy, interval size, calendar parameters and performance budgets remain open under DEC-024/DEC-018.
