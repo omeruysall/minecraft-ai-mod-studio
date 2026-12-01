@@ -288,3 +288,10 @@ This is a design sequence, not authorization to implement. It must be reconciled
 - Prototype gates WS-01..WS-10: not_run.
 - Java/Bedrock implementation: none claimed.
 - Runtime, performance and parity evidence: none.
+
+
+## 17. Environmental succession and whole-tree forestry
+
+Time-dependent building weathering/collapse, moss/lichen and vegetation succession, large species-specific trees, dense forests and one-action whole-tree felling are specified in `docs/ZOMBIE_INVASION_ENVIRONMENTAL_SUCCESSION_BUILDING_AGING_AND_WHOLE_TREE_FORESTRY_DESIGN_V1.md`, with machine-readable contract `schemas/zombie-invasion-environmental-succession.v1.json`.
+
+These processes consume the shared logical World Clock and region cursors. They use sparse object records, region summaries, deterministic interval transitions and active-region batched materialization; they must not introduce per-tick world-wide block scans or per-leaf/per-moss entities. Ten environmental/forestry prototype gates ES-01..ES-10 are proposed and remain `not_run`. DEC-025 records the detailed design closure requirements. No first-slice scope, manifest or implementation status is changed.
