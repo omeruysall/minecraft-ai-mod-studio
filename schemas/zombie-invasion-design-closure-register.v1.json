@@ -290,6 +290,21 @@
         "docs/ZOMBIE_INVASION_ENVIRONMENTAL_SUCCESSION_BUILDING_AGING_AND_WHOLE_TREE_FORESTRY_DESIGN_V1.md",
         "schemas/zombie-invasion-environmental-succession.v1.json"
       ]
+    },
+    {
+      "decision_id": "DEC-026",
+      "title": "Polar climate, glacier survival and living ships",
+      "status": "design_resolution_required",
+      "gate": "World climate, survival and maritime transport",
+      "required_action": "Review the proposed climate-band distinction between cold snow biomes and extreme glacier/polar regions; resolve exposure, weather, ice-route and seasonal behavior; review persistent multi-compartment living ships and finite onboard life-support systems. Resolve numeric tuning, interior movement/persistence architecture, target feasibility and first-playable boundary.",
+      "closure_evidence": "Approved versioned polar/ship contract; POL-01..POL-05, SHIP-01..SHIP-05 and PAR-01 target-specific evidence; cold exposure and hazard fairness; deterministic seasonal state; ship compartment and player-modification persistence across movement/save/reload; cargo/occupant/fuel/water/power conservation; bounded active/distant simulation; Java/Bedrock canonical outcome comparison.",
+      "blocks": "Polar climate and living-ship contract freeze and dependent implementation",
+      "related_artifacts": [
+        "docs/ZOMBIE_INVASION_POLAR_CLIMATE_SNOW_GLACIERS_AND_LIVING_SHIPS_DESIGN_V1.md",
+        "schemas/zombie-invasion-polar-ships.v1.json",
+        "docs/ZOMBIE_INVASION_WORLD_MAP_BIOMES_AND_EXPLORATION_DESIGN_V1.md",
+        "docs/ZOMBIE_INVASION_EXPANDED_TRANSPORT_NETWORK_DESIGN_V1.md"
+      ]
     }
   ]
 }
