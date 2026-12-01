@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZI-WORLD-SIM-001",
+  "status": "proposal_not_approved_not_implemented",
+  "targets": {
+    "java": "Minecraft 26.3 + Fabric",
+    "bedrock": "Minecraft 26.60 + stable @minecraft/server 2.11.0",
+    "experimental_apis": false
+  },
+  "governance": {
+    "user_approved": false,
+    "manifest_changed": false,
+    "implementation_authorized": false,
+    "decision_id": "DEC-024",
+    "persistence_dependency": "DEC-016",
+    "performance_dependency": "DEC-018",
+    "scope_dependency": "DEC-023"
+  },
+  "principles": [
+    "single_logical_world_clock",
+    "region_state_transition_simulation",
+    "aggregate_first_for_unloaded_regions",
+    "stable_ids_and_seed_lineage",
+    "bounded_resumable_catch_up",
+    "owner_only_canonical_mutation",
+    "transactional_persistence",
+    "no_unearned_resource_creation",
+    "semantic_cross_edition_parity"
+  ],
+  "offline_progression": {
+    "status": "user_decision_required",
+    "options": [
+      "logical_only",
+      "capped_offline",
+      "explicit_sleep_or_skip"
+    ],
+    "selected": null,
+    "wall_clock_is_not_authoritative": true
+  },
+  "clock_calendar": {
+    "logical_time_unit": "unresolved",
+    "ticks_per_game_minute": null,
+    "day_length": null,
+    "season_length": null,
+    "starting_calendar": null,
+    "weather_model": "unresolved"
+  },
+  "region_profiles": [
+    {
+      "id": "tier_0_active",
+      "mode": "full_runtime",
+      "description": "Player-nearby region; normal target runtime actors and interactions."
+    },
+    {
+      "id": "tier_1_nearby_unloaded",
+      "mode": "coarse_interval",
+      "description": "Preserve nearby causal effects without maintaining all live entities."
+    },
+    {
+      "id": "tier_2_distant",
+      "mode": "aggregate",
+      "description": "Population, resource and settlement summaries; no per-actor tick simulation."
+    },
+    {
+      "id": "tier_3_dormant",
+      "mode": "deferred_catch_up",
+      "description": "No routine work; bounded catch-up on reactivation."
+    }
+  ],
+  "region_cursor_fields": [
+    "region_id",
+    "last_fully_simulated_logical_time",
+    "last_committed_event_sequence",
+    "ruleset_revision",
+    "pending_event_ids",
+    "state_revision",
+    "checkpoint_id",
+    "catch_up_status"
+  ],
+  "aggregate_horde_fields": [
+    "group_id",
+    "source_region_id",
+    "current_region_or_route_segment",
+    "archetype_composition",
+    "population_count",
+    "threat_state",
+    "last_update_logical_time",
+    "target_reference",
+    "seed_lineage",
+    "revision"
+  ],
+  "npc_simulation": {
+    "unique_npcs": "individual_durable_records",
+    "routine_npcs": "stable_identity_with_schedule_transitions",
+    "abstract_population": "aggregate_only_without_individual_player_promise",
+    "dialogue_requires_committed_authoritative_facts": true
+  },
+  "resource_domains": [
+    "food_and_drinks",
+    "water",
+    "electricity",
+    "fuel",
+    "crops_and_farming",
+    "disease_fire_and_ecology",
+    "vehicle_and_convoy_travel",
+    "npc_needs"
+  ],
+  "transaction_invariants": [
+    "no_negative_stock",
+    "no_capacity_overflow",
+    "no_duplicate_interval_commit",
+    "no_duplicate_loot_or_reward",
+    "no_population_duplication",
+    "no_teleportation_without_explicit_rule",
+    "no_free_production",
+    "no_stale_revision_write"
+  ],
+  "event_order": [
+    "logical_timestamp",
+    "causal_parent_or_sequence",
+    "versioned_domain_priority",
+    "canonical_event_id"
+  ],
+  "deterministic_seed_inputs": [
+    "world_id",
+    "region_id",
+    "interval_id",
+    "domain_id",
+    "stable_event_id"
+  ],
+  "catch_up": {
+    "bounded": true,
+    "resumable": true,
+    "interval_id_fields": [
+      "world_id",
+      "region_id",
+      "start_logical_time",
+      "end_logical_time",
+      "ruleset_revision"
+    ],
+    "scheduler_priority": [
+      "recovery_and_integrity",
+      "active_region_threat",
+      "approaching_horde_or_npc_events",
+      "settlement_survival_and_utilities",
+      "resource_decay_and_production",
+      "ambient_ecology"
+    ]
+  },
+  "prototype_gates": [
+    {
+      "gate_id": "WS-01",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "WS-02",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "WS-03",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "WS-04",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "WS-05",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "WS-06",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "WS-07",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "WS-08",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "WS-09",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "WS-10",
+      "status": "not_run"
+    }
+  ],
+  "unresolved": [
+    "offline_progression_policy",
+    "calendar_parameters",
+    "region_geometry_and_loading_thresholds",
+    "horde_composition_speed_and_budgets",
+    "npc_need_rates_and_population_abstraction",
+    "resource_units_precision_and_rates",
+    "performance_budgets",
+    "first_slice_domain_scope",
+    "target_lifecycle_feasibility",
+    "atomic_interval_recovery_proof"
+  ]
+}
