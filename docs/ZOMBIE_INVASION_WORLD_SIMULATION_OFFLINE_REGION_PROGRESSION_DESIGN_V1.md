@@ -6,6 +6,7 @@
 **Status:** DESIGN PROPOSAL — NOT APPROVED, NOT IMPLEMENTED  
 **Targets:** Java Edition 26.3 + Fabric; Bedrock 26.60 + stable `@minecraft/server` 2.11.0; experimental APIs disabled  
 **Machine-readable design record:** `schemas/zombie-invasion-world-simulation.v1.json`  
+**Prototype protocol:** `docs/ZOMBIE_INVASION_WORLD_SIMULATION_PROTOTYPE_EXECUTION_PROTOCOL_V1.md` and `schemas/zombie-invasion-world-simulation-prototype-protocol.v1.json`  
 **Related decisions:** DEC-016 (persistence), DEC-018 (performance budgets), DEC-023 (long-term scope), DEC-024 (world simulation contract)
 
 > This document defines a proposed shared simulation contract. It does not claim that either target currently supports the proposed workload, that offline simulation has been implemented, or that performance/capacity limits have been measured.
