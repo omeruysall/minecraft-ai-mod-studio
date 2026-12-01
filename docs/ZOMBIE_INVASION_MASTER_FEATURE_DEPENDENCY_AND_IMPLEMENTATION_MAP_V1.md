@@ -428,3 +428,10 @@ The detailed proposal is defined in `docs/ZOMBIE_INVASION_WORLD_SIMULATION_OFFLI
 The proposed model separates active-region runtime actors from coarse nearby, aggregate distant and dormant region simulation. A single logical World Clock drives versioned interval transitions; unloaded regions store resumable simulation cursors. Distant zombies use aggregate horde groups until deterministic encounter materialization is required. Named NPCs retain individual durable identity; abstract populations use aggregate settlement state only where no individual player-facing promise exists. Food, water, power, fuel, crops, hazards and travel advance through owner-controlled transactional transitions.
 
 Offline progression policy, calendar values, region thresholds, horde/NPC/resource rates, performance budgets and first-slice inclusion remain unresolved. The 10 proposed WS gates are all `not_run`. This proposal does not change the feature catalog, candidate tiers, manifest or implementation authorization.
+
+
+## 12. Environmental succession and whole-tree forestry dependency
+
+The environmental succession subsystem is specified in `docs/ZOMBIE_INVASION_ENVIRONMENTAL_SUCCESSION_BUILDING_AGING_AND_WHOLE_TREE_FORESTRY_DESIGN_V1.md`, with machine-readable contract `schemas/zombie-invasion-environmental-succession.v1.json`.
+
+Dependencies: shared logical World Clock and region cursors; persistence transactions and stable structure/tree IDs; biome/climate/moisture/soil/light summaries; deterministic procedural generation; item/resource ledger for salvage and tree yields; navigation/collision updates for collapse and felling; Java/Bedrock adapters and performance evidence. It must not run per-tick global block scans, per-leaf/per-moss entities or unbounded tree physics. ES-01..ES-10 are proposed proof gates, all `not_run`. The detailed requirements do not alter first-playable scope or candidate feature tiers.
