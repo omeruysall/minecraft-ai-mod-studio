@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZI-WORLD-SIM-TEST-001",
+  "status": "proposal_not_approved_not_executed",
+  "parent_design": "docs/ZOMBIE_INVASION_WORLD_SIMULATION_OFFLINE_REGION_PROGRESSION_DESIGN_V1.md",
+  "targets": {
+    "java": "Minecraft 26.3 + Fabric",
+    "bedrock": "Minecraft 26.60 + stable @minecraft/server 2.11.0",
+    "experimental_apis": false
+  },
+  "safety": [
+    "disposable_worlds_only",
+    "no_user_world_destructive_tests",
+    "pinned_runtime_and_fixture",
+    "immutable_attempt_evidence",
+    "no_missing_evidence_pass",
+    "separate_java_bedrock_runs"
+  ],
+  "result_states": [
+    "not_run",
+    "passed",
+    "failed",
+    "blocked",
+    "skipped"
+  ],
+  "cases": [
+    {
+      "case_id": "WS-01",
+      "title": "Logical World Clock persistence",
+      "status": "not_run",
+      "assertions": [
+        "monotonic_cursor",
+        "exactly_once_advance",
+        "calendar_revision_consistent",
+        "save_reopen_preserves_world_id"
+      ],
+      "dependencies": [
+        "DEC-016"
+      ]
+    },
+    {
+      "case_id": "WS-02",
+      "title": "Day/night and calendar derivation parity",
+      "status": "not_run",
+      "assertions": [
+        "fixture_boundary_before_at_after",
+        "no_wall_clock_dependency",
+        "canonical_phase_matches"
+      ],
+      "dependencies": [
+        "DEC-024"
+      ]
+    },
+    {
+      "case_id": "WS-03",
+      "title": "Region unload/reload preservation",
+      "status": "not_run",
+      "assertions": [
+        "stable_ids_preserved",
+        "player_edits_preserved",
+        "loot_depletion_preserved",
+        "claims_preserved",
+        "no_regeneration"
+      ],
+      "dependencies": [
+        "DEC-016"
+      ]
+    },
+    {
+      "case_id": "WS-04",
+      "title": "Interrupted catch-up idempotency",
+      "status": "not_run",
+      "assertions": [
+        "precommit_recovery",
+        "postcommit_replay_noop",
+        "exactly_once_mutations",
+        "cursor_after_commit"
+      ],
+      "dependencies": [
+        "DEC-016"
+      ]
+    },
+    {
+      "case_id": "WS-05",
+      "title": "Aggregate horde movement and materialization",
+      "status": "not_run",
+      "assertions": [
+        "population_conservation",
+        "single_group_location",
+        "stable_actor_mapping",
+        "no_duplicate_encounter_or_loot"
+      ],
+      "dependencies": [
+        "DEC-024"
+      ]
+    },
+    {
+      "case_id": "WS-06",
+      "title": "Unloaded NPC and settlement progression",
+      "status": "not_run",
+      "assertions": [
+        "named_identity_preserved",
+        "task_reward_once",
+        "stock_conservation",
+        "dialogue_uses_committed_facts"
+      ],
+      "dependencies": [
+        "DEC-024"
+      ]
+    },
+    {
+      "case_id": "WS-07",
+      "title": "Resource-cycle conservation",
+      "status": "not_run",
+      "assertions": [
+        "no_negative_stock",
+        "capacity_respected",
+        "explicit_conversion_losses",
+        "idempotent_spoilage_and_harvest"
+      ],
+      "dependencies": [
+        "DEC-024"
+      ]
+    },
+    {
+      "case_id": "WS-08",
+      "title": "Bounded and resumable catch-up",
+      "status": "not_run",
+      "assertions": [
+        "approved_budget_respected",
+        "no_event_drop",
+        "no_false_current_cursor",
+        "resumable_backlog"
+      ],
+      "dependencies": [
+        "DEC-018",
+        "DEC-024"
+      ]
+    },
+    {
+      "case_id": "WS-09",
+      "title": "Cross-edition semantic outcome comparison",
+      "status": "not_run",
+      "assertions": [
+        "independent_target_evidence",
+        "exact_authoritative_fields_match",
+        "only_approved_tolerances"
+      ],
+      "dependencies": [
+        "DEC-021",
+        "DEC-024"
+      ]
+    },
+    {
+      "case_id": "WS-10",
+      "title": "Offline elapsed-time policy and clock manipulation",
+      "status": "not_run",
+      "assertions": [
+        "policy_matches_approved_choice",
+        "clock_jump_guard",
+        "no_unearned_progress",
+        "idempotent_reopen"
+      ],
+      "dependencies": [
+        "DEC-024"
+      ]
+    }
+  ],
+  "evidence_required": [
+    "run_id",
+    "attempt",
+    "target_runtime",
+    "project_revision",
+    "manifest_revision_and_digest",
+    "fixture_revision",
+    "seed_lineage",
+    "world_region_ids",
+    "logical_interval",
+    "initial_state",
+    "action_event_trace",
+    "final_state",
+    "transaction_checkpoint_refs",
+    "logs",
+    "artifact_hashes",
+    "assertion_results"
+  ],
+  "gate_rules": {
+    "both_targets_required_for_parity": true,
+    "blocked_is_not_pass": true,
+    "retry_preserves_prior_attempt": true,
+    "performance_thresholds_must_come_from_DEC_018": true,
+    "offline_policy_must_be_approved": true
+  },
+  "summary": {
+    "total_cases": 10,
+    "not_run": 10,
+    "passed": 0,
+    "failed": 0,
+    "blocked": 0,
+    "java_evidence": 0,
+    "bedrock_evidence": 0,
+    "parity_proven": false
+  }
+}
