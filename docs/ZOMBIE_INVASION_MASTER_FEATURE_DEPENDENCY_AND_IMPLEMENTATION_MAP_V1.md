@@ -419,3 +419,12 @@ The partition preserves the 84-ID candidate set without adding or dropping IDs. 
 The remaining first-playable design work is consolidated in `docs/ZOMBIE_INVASION_MASTER_DESIGN_CLOSURE_REGISTER_V1.md` and `schemas/zombie-invasion-design-closure-register.v1.json`. The register contains 23 open decisions, including the 25 incoming dependency edges outside the 84 candidate IDs, per-platform proof obligations, minimum fixture values, persistence/parity contracts and manifest governance.
 
 Dependency sequencing must follow that register. A proposed implementation wave cannot begin while an upstream scope, stable-API, toolchain, runtime or data-contract blocker is unresolved. The existing L0–L12 map remains a logical dependency model; this closure register adds decision gates and does not claim implementation readiness.
+
+
+## 11. World simulation and offline region progression
+
+The detailed proposal is defined in `docs/ZOMBIE_INVASION_WORLD_SIMULATION_OFFLINE_REGION_PROGRESSION_DESIGN_V1.md`, with its machine-readable contract in `schemas/zombie-invasion-world-simulation.v1.json`.
+
+The proposed model separates active-region runtime actors from coarse nearby, aggregate distant and dormant region simulation. A single logical World Clock drives versioned interval transitions; unloaded regions store resumable simulation cursors. Distant zombies use aggregate horde groups until deterministic encounter materialization is required. Named NPCs retain individual durable identity; abstract populations use aggregate settlement state only where no individual player-facing promise exists. Food, water, power, fuel, crops, hazards and travel advance through owner-controlled transactional transitions.
+
+Offline progression policy, calendar values, region thresholds, horde/NPC/resource rates, performance budgets and first-slice inclusion remain unresolved. The 10 proposed WS gates are all `not_run`. This proposal does not change the feature catalog, candidate tiers, manifest or implementation authorization.
