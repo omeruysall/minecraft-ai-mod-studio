@@ -322,3 +322,10 @@ The following decisions remain open:
 ## 18. Implementation boundary
 
 This is a design specification only. It does not generate terrain, structures, worlds, scripts, mods, maps or playable files. No implementation or runtime test is claimed. The first playable coding gate remains governed by the master design baseline and first-slice decision register.
+
+
+## 19. Polar climate, snow and glacier expansion
+
+The dedicated specification `docs/ZOMBIE_INVASION_POLAR_CLIMATE_SNOW_GLACIERS_AND_LIVING_SHIPS_DESIGN_V1.md` defines distinct cool, snow, alpine, glacier/polar and subglacial climate bands. Snow biomes are cold; glacier/polar regions are substantially harsher. Exposure considers ambient climate, season, wind, wetness, clothing and shelter. Snow cover and freeze/thaw use region summaries and active-area materialization, not global per-tick block scans. POL-01..POL-05 remain not_run. Numeric temperatures, exposure rates, seasonal curves and first-playable scope remain open.
+
+Glacier geography includes validated routes, marked ice hazards, scarce shelter and recoverable exploration paths. The region must communicate danger before critical exposure or route failure.
