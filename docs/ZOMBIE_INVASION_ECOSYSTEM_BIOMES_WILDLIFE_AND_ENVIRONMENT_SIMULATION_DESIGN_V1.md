@@ -502,3 +502,10 @@ These are not blockers to documenting the architecture; they are data/balance wo
 ## 24. Implementation boundary
 
 Design specification only. No animals, crops, biomes, ecological simulation, scripts, mods, worlds or playable artifacts have been generated or runtime-tested by this document.
+
+
+## 14. Time-based environmental succession and whole-tree forestry
+
+The cross-domain environmental aging and forestry behavior is specified in `docs/ZOMBIE_INVASION_ENVIRONMENTAL_SUCCESSION_BUILDING_AGING_AND_WHOLE_TREE_FORESTRY_DESIGN_V1.md` and `schemas/zombie-invasion-environmental-succession.v1.json`.
+
+The design adds weathering and structural aging for buildings, climate-dependent moss/lichen and overgrowth, species-specific tree growth including large mature forms, dense forest composition, and one-action whole-tree felling. It uses region-level forest summaries and sparse stable tree/structure identities. Detailed block changes are materialized in bounded batches only when needed. Tree growth and building aging use the shared logical clock; unloaded regions use deterministic catch-up. The ten ES prototype gates remain `not_run`; this long-term ecology addition does not expand the first playable map or authorize implementation.
