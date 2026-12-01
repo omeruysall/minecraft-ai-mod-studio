@@ -273,7 +273,9 @@
         "docs/ZOMBIE_INVASION_WORLD_SIMULATION_OFFLINE_REGION_PROGRESSION_DESIGN_V1.md",
         "schemas/zombie-invasion-world-simulation.v1.json",
         "docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md",
-        "docs/ZOMBIE_INVASION_PERSISTENCE_ADAPTER_PROTOTYPE_EXECUTION_PROTOCOL_V1.md"
+        "docs/ZOMBIE_INVASION_PERSISTENCE_ADAPTER_PROTOTYPE_EXECUTION_PROTOCOL_V1.md",
+        "docs/ZOMBIE_INVASION_WORLD_SIMULATION_PROTOTYPE_EXECUTION_PROTOCOL_V1.md",
+        "schemas/zombie-invasion-world-simulation-prototype-protocol.v1.json"
       ]
     }
   ]
