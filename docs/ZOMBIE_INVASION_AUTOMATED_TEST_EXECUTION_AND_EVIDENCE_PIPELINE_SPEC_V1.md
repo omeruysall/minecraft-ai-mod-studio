@@ -348,3 +348,8 @@ Nine prototype gates JP-01..JP-04, BP-01..BP-04 and X-01 are currently `not_run`
 ## 16. Persistence prototype evidence contract
 
 The detailed JP-01..JP-04, BP-01..BP-04 and X-01 execution protocol is in `docs/ZOMBIE_INVASION_PERSISTENCE_ADAPTER_PROTOTYPE_EXECUTION_PROTOCOL_V1.md` and `schemas/zombie-invasion-persistence-prototype-protocol.v1.json`. It defines disposable-world preconditions, exact steps, normalized-state checks, failure injection boundaries and evidence bundles. All nine gates remain `not_run`; do not claim pass from ordinary close/reopen alone.
+
+
+## 10. World simulation prototype suite
+
+The world simulation suite adds ten proposed cases, WS-01 through WS-10, covering logical clock persistence, calendar parity, region lifecycle, interrupted catch-up, aggregate hordes, unloaded NPC/settlement progression, resource conservation, bounded scheduling, cross-edition semantic comparison and offline clock manipulation. The detailed procedures and required evidence are defined in `docs/ZOMBIE_INVASION_WORLD_SIMULATION_PROTOTYPE_EXECUTION_PROTOCOL_V1.md` and `schemas/zombie-invasion-world-simulation-prototype-protocol.v1.json`. All cases remain `not_run`; they do not alter the existing 62-case first-playable suite or imply implementation.
