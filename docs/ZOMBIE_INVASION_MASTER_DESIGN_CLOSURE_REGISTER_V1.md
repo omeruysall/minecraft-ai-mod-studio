@@ -15,10 +15,10 @@ The register does not narrow the overall game vision. It only identifies what mu
 
 | Type | Count |
 |---|---:|
-| Total open decisions | 23 |
+| Total open decisions | 24 |
 | User decision required | 12 |
 | Technical proof required | 7 |
-| Design resolution required | 4 |
+| Design resolution required | 5 |
 | Closed | 0 |
 
 ## 3. Decision register
@@ -294,3 +294,15 @@ Nine prototype gates are defined (JP-01..JP-04, BP-01..BP-04, X-01); all remain 
 ## 69. DEC-016 — Persistence prototype execution protocol
 
 The nine target-specific persistence prototype gates have exact preconditions, steps, pass/fail/blocked rules and evidence requirements in `docs/ZOMBIE_INVASION_PERSISTENCE_ADAPTER_PROTOTYPE_EXECUTION_PROTOCOL_V1.md` and `schemas/zombie-invasion-persistence-prototype-protocol.v1.json`. Every gate remains `not_run`. Normal close/reopen is explicitly not treated as crash-consistency proof; no user world may be used for destructive corruption testing. DEC-016 remains open.
+
+| DEC-024 | World clock, offline progression and unloaded-region simulation contract | `design_resolution_required` | World simulation and persistence |
+
+### DEC-024 — World clock, offline progression and unloaded-region simulation contract
+
+**Required action:** Review the proposed logical clock/calendar, region simulation tiers, offline progression policy, aggregate horde movement, NPC/settlement catch-up, resource interval transitions, deterministic event ordering and bounded resumable scheduler. Select an explicit offline progression policy and resolve exact calendar/region/rate/performance parameters only when supported by target prototypes. Preserve the user-requested broad systems; do not silently move long-term features into the first playable slice.
+
+**Closure evidence:** Approved versioned world-simulation contract; target-specific WS-01..WS-10 prototype evidence; interrupted interval replay without duplicate mutations; region unload/reload preservation; aggregate population and resource conservation; bounded catch-up performance on named hardware; Java/Bedrock canonical outcome comparison. Offline policy and first-slice applicability explicitly approved.
+
+**Design artifacts:** `docs/ZOMBIE_INVASION_WORLD_SIMULATION_OFFLINE_REGION_PROGRESSION_DESIGN_V1.md`; `schemas/zombie-invasion-world-simulation.v1.json`.
+
+**Blocks:** World simulation contract freeze and dependent implementation.
