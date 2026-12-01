@@ -48,6 +48,7 @@ The register does not narrow the overall game vision. It only identifies what mu
 | DEC-021 | Java/Bedrock semantic parity acceptance thresholds | `design_resolution_required` | All gates |
 | DEC-022 | Runner isolation, CI hosting and evidence retention | `user_decision_required` | Automation pipeline |
 | DEC-023 | Long-term systems excluded from first playable | `user_decision_required` | Scope boundary |
+| DEC-024 | World clock, offline progression and unloaded-region simulation contract | `design_resolution_required` | World simulation and persistence |
 
 ## 4. Closure requirements
 
@@ -295,7 +296,6 @@ Nine prototype gates are defined (JP-01..JP-04, BP-01..BP-04, X-01); all remain 
 
 The nine target-specific persistence prototype gates have exact preconditions, steps, pass/fail/blocked rules and evidence requirements in `docs/ZOMBIE_INVASION_PERSISTENCE_ADAPTER_PROTOTYPE_EXECUTION_PROTOCOL_V1.md` and `schemas/zombie-invasion-persistence-prototype-protocol.v1.json`. Every gate remains `not_run`. Normal close/reopen is explicitly not treated as crash-consistency proof; no user world may be used for destructive corruption testing. DEC-016 remains open.
 
-| DEC-024 | World clock, offline progression and unloaded-region simulation contract | `design_resolution_required` | World simulation and persistence |
 
 ### DEC-024 — World clock, offline progression and unloaded-region simulation contract
 
