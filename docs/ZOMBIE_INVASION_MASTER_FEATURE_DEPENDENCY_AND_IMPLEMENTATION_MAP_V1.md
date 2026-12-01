@@ -444,3 +444,5 @@ Dependencies: shared logical World Clock and region cursors; persistence transac
 `Water Route Graph + Ship Registry + Stable Ship/Compartment IDs + Persistence → Ship Movement / Docking / Interior State → Cargo, Occupants, Power, Water, Sanitation, Heating, Workshop and Crew Services`
 
 `Ship Systems → Shared Item/Power/Water/Sanitation Authorities`; ship subsystems must not own duplicate resource ledgers. Polar travel consumes finite fuel, food and potable water. Large moving interiors and ice navigation are high-risk proof gates, not assumed engine capabilities.
+
+Polar climate and living-ship subsystem detail is specified in `docs/ZOMBIE_INVASION_POLAR_CLIMATE_SNOW_GLACIERS_AND_LIVING_SHIPS_DESIGN_V1.md` and `schemas/zombie-invasion-polar-ships.v1.json`. Treat the snow/glacier exposure and ship-interior/persistence proof gates as prerequisites before implementation; all remain not_run.
