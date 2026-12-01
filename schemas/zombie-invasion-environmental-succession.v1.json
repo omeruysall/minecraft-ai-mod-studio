@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZI-ENV-SUCCESSION-001",
+  "status": "proposal_not_approved_not_implemented",
+  "targets": {
+    "java": "Minecraft 26.3 + Fabric",
+    "bedrock": "Minecraft 26.60 + stable @minecraft/server 2.11.0",
+    "experimental_apis": false
+  },
+  "user_confirmed_requirements": [
+    "world_time_passes_and_environment_changes",
+    "buildings_visibly_age_weather_and_may_collapse",
+    "moss_lichen_damp_and_overgrowth",
+    "large_mature_trees",
+    "oak_can_grow_to_exceptional_large_mature_forms",
+    "all_supported_tree_species_have_growth_profiles",
+    "dense_forests",
+    "one_action_whole_tree_felling_instead_of_individual_trunk_block_breaking"
+  ],
+  "design_principles": [
+    "sparse_persistent_records",
+    "region_level_summaries",
+    "logical_world_clock_only",
+    "interval_based_transitions",
+    "deterministic_seed_lineage",
+    "active_region_materialization",
+    "bounded_batch_updates",
+    "no_per_tick_world_scans",
+    "idempotent_resource_accounting",
+    "preserve_player_edits"
+  ],
+  "building_condition_stages": [
+    "maintained",
+    "weathered",
+    "neglected",
+    "overgrown_damp",
+    "structurally_unsafe",
+    "collapsed_ruined"
+  ],
+  "building_record_fields": [
+    "structure_id",
+    "generation_revision",
+    "material_profile",
+    "structural_class",
+    "construction_or_repair_time",
+    "condition_stage",
+    "moisture_band",
+    "weather_exposure_band",
+    "vegetation_pressure_band",
+    "support_integrity",
+    "occupancy_claim_maintenance_state",
+    "last_evaluation_cursor",
+    "player_modification_revision"
+  ],
+  "building_collapse_rules": {
+    "random_total_deletion": false,
+    "deterministic_affected_section": true,
+    "requires_support_model": true,
+    "salvage_ledger_once": true,
+    "update_navigation_and_poi": true,
+    "protect_player_builds_by_default": true,
+    "critical_story_sites_can_be_protected": true
+  },
+  "moss_and_lichen": {
+    "entity_per_patch": false,
+    "conditions": [
+      "biome_climate",
+      "moisture",
+      "shade",
+      "surface_material",
+      "orientation",
+      "elapsed_logical_time",
+      "fire_or_disturbance"
+    ],
+    "materialization": "sparse_batched_visual_updates",
+    "gameplay_effects": "cosmetic_by_default"
+  },
+  "tree_model": {
+    "logical_tree_id": true,
+    "geometry_seeded": true,
+    "tree_fields": [
+      "tree_id",
+      "species_id",
+      "root_anchor",
+      "trunk_geometry",
+      "canopy_descriptor",
+      "age_stage",
+      "health",
+      "environment_inputs",
+      "seed_lineage",
+      "player_override_revision"
+    ],
+    "species_profile_fields": [
+      "mature_height_range",
+      "canopy_width_range",
+      "trunk_taper",
+      "branch_pattern",
+      "root_spread",
+      "growth_rate",
+      "soil_water_light_temperature_preferences",
+      "regeneration_rules",
+      "resource_yields",
+      "storm_resistance"
+    ]
+  },
+  "forest_types": [
+    "sparse_grove",
+    "mixed_woodland",
+    "dense_forest",
+    "old_growth_forest",
+    "regenerating_forest",
+    "burnt_or_damaged_forest"
+  ],
+  "growth": {
+    "stage_based": true,
+    "per_tick_block_scans": false,
+    "unloaded_region_aggregate_updates": true,
+    "geometry_materialized_on_region_activation": true,
+    "exact_growth_rates": null
+  },
+  "whole_tree_felling": {
+    "one_logical_action": true,
+    "identify_tree_by_stable_id": true,
+    "fall_direction_deterministic": true,
+    "one_bounded_falling_proxy": true,
+    "per_log_or_leaf_physics_entities": false,
+    "resource_yield_committed_once": true,
+    "player_built_structures_excluded": true,
+    "platform_specific_visuals_allowed": true,
+    "canonical_outcome_parity_required": true
+  },
+  "performance_controls": [
+    "no_worldwide_per_tick_block_scan",
+    "no_per_leaf_entities",
+    "no_per_moss_entities",
+    "no_unbounded_rigid_body_physics",
+    "sparse_structure_and_tree_records",
+    "region_summary_for_distant_stands",
+    "deterministic_generation",
+    "threshold_triggered_updates",
+    "batched_materialization",
+    "bounded_catch_up",
+    "telemetry_and_budget_gates"
+  ],
+  "prototype_gates": [
+    {
+      "gate_id": "ES-01",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "ES-02",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "ES-03",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "ES-04",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "ES-05",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "ES-06",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "ES-07",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "ES-08",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "ES-09",
+      "status": "not_run"
+    },
+    {
+      "gate_id": "ES-10",
+      "status": "not_run"
+    }
+  ],
+  "unresolved": [
+    "environmental_time_interval",
+    "building_decay_and_collapse_rates",
+    "repair_material_costs",
+    "moss_spread_rates",
+    "supported_species_and_size_envelopes",
+    "tree_mature_growth_time",
+    "falling_tree_visual_and_physics",
+    "resource_yield_caps",
+    "first_playable_scope",
+    "java_bedrock_target_proof",
+    "performance_budgets"
+  ]
+}
