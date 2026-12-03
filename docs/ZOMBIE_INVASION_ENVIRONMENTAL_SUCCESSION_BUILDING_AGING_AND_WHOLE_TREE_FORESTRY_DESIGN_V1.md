@@ -230,3 +230,7 @@ All gates are proposed and `not_run`. Numeric growth/decay rates, tree dimension
 - Unresolved: exact time scale, decay rates, collapse probability/eligibility, repair costs, moss spread rates, tree species list and size envelopes, mature growth time, tree fall visuals/physics, yield caps, first-playable inclusion, per-target technical feasibility and performance budgets.
 - No manifest, feature catalog or first-slice tier changed.
 - No code, assets, runtime tests or performance measurements are claimed.
+
+## 13. Forest-floor ecology integration
+
+The ground-layer ecology is specified in `docs/ZOMBIE_INVASION_FOREST_FLOOR_ECOLOGY_SOIL_DEADWOOD_AND_UNDERSTORY_DESIGN_V1.md` and `schemas/zombie-invasion-forest-floor-ecology.v1.json`. Whole-tree felling, storms and eligible structural events may create one persistent deadwood record linked to the source tree/event; timber and other yields must be granted once through the canonical harvest ledger. Leaf litter, needles, shrubs, grasses, ferns, moss, fungi and soil condition use biome/region summaries and bounded active-area materialization. The forest-floor subsystem reuses the World Clock, tree identity, climate/moisture context, hazard service and persistence owner. It must not create per-leaf/per-root entities or duplicate the tree's resource ledger. FF-01..FF-10 remain not_run; no first-playable scope change is implied.
