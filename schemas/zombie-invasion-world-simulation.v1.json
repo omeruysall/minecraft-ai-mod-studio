@@ -190,15 +190,26 @@
     }
   ],
   "unresolved": [
-    "offline_progression_policy",
+    "atomic_interval_recovery_proof",
     "calendar_parameters",
-    "region_geometry_and_loading_thresholds",
+    "configuration_parameter_registry_and_ownership",
+    "configuration_snapshot_persistence_and_migration",
+    "first_playable_configuration_profile",
+    "first_slice_domain_scope",
     "horde_composition_speed_and_budgets",
     "npc_need_rates_and_population_abstraction",
-    "resource_units_precision_and_rates",
+    "offline_progression_policy",
     "performance_budgets",
-    "first_slice_domain_scope",
-    "target_lifecycle_feasibility",
-    "atomic_interval_recovery_proof"
-  ]
+    "region_geometry_and_loading_thresholds",
+    "resource_units_precision_and_rates",
+    "target_lifecycle_feasibility"
+  ],
+  "configuration_registry": {
+    "document": "docs/ZOMBIE_INVASION_WORLD_SIMULATION_CONFIGURATION_AND_BALANCE_REGISTRY_V1.md",
+    "schema": "schemas/zombie-invasion-world-configuration.v1.json",
+    "interval_snapshot_required": true,
+    "canonical_digest_required": true,
+    "replay_must_reuse_same_snapshot": true,
+    "status": "proposal_not_approved"
+  }
 }
