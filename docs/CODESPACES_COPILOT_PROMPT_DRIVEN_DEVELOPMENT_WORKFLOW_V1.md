@@ -2,7 +2,7 @@
 
 **Status:** Draft operating specification — not an implementation authorization  
 **Owner:** Product owner / project maintainer  
-**Repository:** `omeruysuysall/minecraft-ai-mod-studio`  
+**Repository:** `omeruysall/minecraft-ai-mod-studio`  
 **Execution environment:** GitHub Codespaces  
 **Implementation agent:** GitHub Copilot Chat / coding agent, when explicitly enabled  
 **Date:** 2026-12-03
