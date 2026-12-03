@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZI-FOREST-FLOOR-001",
+  "status": "design_proposal_not_approved_not_implemented",
+  "targets": [
+    "java_26_3_fabric",
+    "bedrock_26_60_stable_script_api_2_11_0"
+  ],
+  "layers": [
+    "canopy_subcanopy",
+    "shrubs_saplings",
+    "grasses_herbs_ferns",
+    "moss_lichen",
+    "leaf_litter_needles",
+    "fallen_logs_deadwood",
+    "soil_root_zone",
+    "fungi_mycelium_abstract"
+  ],
+  "habitat_profiles": [
+    "temperate_mixed_forest",
+    "dense_dark_forest",
+    "old_growth_forest",
+    "regenerating_burnt_forest",
+    "boreal_snow_forest",
+    "alpine_high_mountain",
+    "wetland_river_forest",
+    "grassland_woodland_edge",
+    "urban_abandoned_lot",
+    "desert_arid_scrub"
+  ],
+  "soil_dimensions": [
+    "soil_family",
+    "moisture_band",
+    "drainage_band",
+    "organic_matter_fertility_band",
+    "compaction_disturbance",
+    "contamination_fire_impact",
+    "root_habitat_suitability"
+  ],
+  "deadwood_stages": [
+    "fresh",
+    "drying",
+    "decaying",
+    "soft_fragmented",
+    "decomposed"
+  ],
+  "transition_model": [
+    "shared_world_clock",
+    "interval_based",
+    "deterministic_region_seed",
+    "event_driven_disturbance",
+    "bounded_active_materialization",
+    "resumable_unloaded_region_catchup"
+  ],
+  "authoritative_owners": {
+    "climate_weather": "world_time_weather_service",
+    "habitat_population_and_plant_patches": "regional_ecology_service",
+    "fire_spread_and_damage": "environmental_hazard_service",
+    "item_creation_and_harvest": "item_harvest_ledger",
+    "persistence": "world_persistence_service"
+  },
+  "performance_invariants": [
+    "no_per_tick_global_scans",
+    "no_entity_per_leaf_root_grass_moss_or_mycelium_segment",
+    "bounded_visual_materialization",
+    "aggregate_distant_ecology",
+    "idempotent_harvest_events",
+    "no_unbounded_block_edits_or_physics",
+    "player_override_protection"
+  ],
+  "proof_gates": [
+    {
+      "id": "FF-01",
+      "status": "not_run",
+      "description": "Biome habitat profile validity"
+    },
+    {
+      "id": "FF-02",
+      "status": "not_run",
+      "description": "Climate, canopy, soil and moisture affect vegetation"
+    },
+    {
+      "id": "FF-03",
+      "status": "not_run",
+      "description": "Litter, moss and deadwood transitions are deterministic"
+    },
+    {
+      "id": "FF-04",
+      "status": "not_run",
+      "description": "Fallen-log origin and timber yield conservation"
+    },
+    {
+      "id": "FF-05",
+      "status": "not_run",
+      "description": "Harvest idempotency and save/reload conservation"
+    },
+    {
+      "id": "FF-06",
+      "status": "not_run",
+      "description": "Hazard-service disturbance integration"
+    },
+    {
+      "id": "FF-07",
+      "status": "not_run",
+      "description": "Player construction and landscape override protection"
+    },
+    {
+      "id": "FF-08",
+      "status": "not_run",
+      "description": "Bounded distant-region simulation"
+    },
+    {
+      "id": "FF-09",
+      "status": "not_run",
+      "description": "Dense forest performance budgets"
+    },
+    {
+      "id": "FF-10",
+      "status": "not_run",
+      "description": "Java/Bedrock semantic ecology parity"
+    }
+  ],
+  "open_decisions": [
+    "exact_species_and_plant_roster",
+    "patch_dimensions_and_density",
+    "soil_and_moisture_thresholds",
+    "growth_and_decomposition_intervals",
+    "harvest_yields_and_regrowth",
+    "seasonal_curves",
+    "fire_fuel_contribution",
+    "pollination_depth",
+    "first_playable_boundary",
+    "target_api_feasibility",
+    "performance_budgets"
+  ]
+}
