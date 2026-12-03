@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "ZI-WORLD-CONFIG-001",
+  "status": "design_proposal_not_approved_not_implemented",
+  "targets": [
+    "java_26_3_fabric",
+    "bedrock_26_60_stable_script_api_2_11_0"
+  ],
+  "config_layers": [
+    "engine_safe_constraints",
+    "global_product_defaults",
+    "world_preset",
+    "region_biome_profile",
+    "scenario_event_modifier",
+    "player_world_owner_override"
+  ],
+  "parameter_record_required_fields": [
+    "parameter_id",
+    "owner",
+    "description",
+    "type",
+    "canonical_unit",
+    "minimum",
+    "maximum",
+    "step",
+    "default_value_or_null",
+    "approval_status",
+    "allowed_override_layers",
+    "first_playable_applicability",
+    "dependencies",
+    "evidence_reference",
+    "revision"
+  ],
+  "authoritative_domains": {
+    "world_time_calendar": "world_clock_service",
+    "climate_weather": "region_climate_weather_service",
+    "survival_exposure": "survival_service",
+    "plants_wildlife_habitats": "regional_ecology_service",
+    "building_aging_forestry": "environmental_succession_service",
+    "forest_floor_soil_deadwood": "forest_floor_ecology_service",
+    "fire_flood_drought_storm": "environmental_hazard_service",
+    "water_quality_distribution": "water_service",
+    "ship_vehicle_parameters": "transport_ship_service",
+    "performance_budgets": "runtime_scheduler_telemetry"
+  },
+  "required_domains": [
+    "world_clock_calendar",
+    "climate_weather",
+    "ecology_plants_forest_floor",
+    "environmental_succession_structures",
+    "water_soil_resources",
+    "hazards_hostile_populations",
+    "ships_vehicles",
+    "performance_budgets"
+  ],
+  "interval_snapshot_rules": [
+    "resolve_layers_before_interval",
+    "validate_all_constraints",
+    "freeze_immutable_snapshot",
+    "canonical_digest",
+    "commit_state_and_cursor_transactionally",
+    "publish_events_after_commit",
+    "retry_same_interval_same_snapshot",
+    "apply_new_revision_at_next_safe_boundary"
+  ],
+  "invariants": [
+    "no_duplicate_authoritative_clocks",
+    "no_unapproved_numeric_defaults",
+    "no_unitless_rates_without_justification",
+    "difficulty_cannot_override_safety_or_conservation",
+    "first_playable_profile_manifest_derived",
+    "per_target_measured_performance_budgets"
+  ],
+  "proof_gates": [
+    {
+      "id": "CFG-01",
+      "status": "not_run",
+      "description": "Unique typed owned parameter registry"
+    },
+    {
+      "id": "CFG-02",
+      "status": "not_run",
+      "description": "Deterministic precedence and override rejection"
+    },
+    {
+      "id": "CFG-03",
+      "status": "not_run",
+      "description": "Fail-closed validation and diagnostics"
+    },
+    {
+      "id": "CFG-04",
+      "status": "not_run",
+      "description": "Immutable configuration snapshot per interval"
+    },
+    {
+      "id": "CFG-05",
+      "status": "not_run",
+      "description": "Idempotent replay with same digest"
+    },
+    {
+      "id": "CFG-06",
+      "status": "not_run",
+      "description": "Migration and rollback preserve persistent state"
+    },
+    {
+      "id": "CFG-07",
+      "status": "not_run",
+      "description": "Difficulty modifiers preserve invariants"
+    },
+    {
+      "id": "CFG-08",
+      "status": "not_run",
+      "description": "First-playable profile is manifest-derived"
+    },
+    {
+      "id": "CFG-09",
+      "status": "not_run",
+      "description": "Java/Bedrock shared gameplay parameters and parity"
+    },
+    {
+      "id": "CFG-10",
+      "status": "not_run",
+      "description": "Measured per-target performance budgets"
+    }
+  ],
+  "unresolved": [
+    "calendar_and_offline_policy",
+    "world_preset_and_difficulty_roster",
+    "climate_season_numeric_curves",
+    "ecology_growth_and_resource_rates",
+    "hazard_and_hostile_population_parameters",
+    "ship_capacity_and_consumption",
+    "first_playable_profile",
+    "hardware_baseline",
+    "target_scheduler_limits",
+    "configuration_migration_strategy"
+  ]
+}
