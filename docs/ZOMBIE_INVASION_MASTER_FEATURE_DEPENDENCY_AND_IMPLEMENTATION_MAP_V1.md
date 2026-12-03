@@ -456,3 +456,11 @@ Polar climate and living-ship subsystem detail is specified in `docs/ZOMBIE_INVA
 `Environmental Hazard Service → Fire/Flood/Drought/Storm Disturbance Events → Regional Ecology Update`; ecology must not create a competing fire or water authority. Player landscape/build/farm overrides and stable patch revisions prevent wild regrowth from overwriting deliberate construction.
 
 The detailed design and machine-readable contract are `docs/ZOMBIE_INVASION_FOREST_FLOOR_ECOLOGY_SOIL_DEADWOOD_AND_UNDERSTORY_DESIGN_V1.md` and `schemas/zombie-invasion-forest-floor-ecology.v1.json`. FF-01..FF-10 remain not_run. Required dependencies include persistence cursors, deterministic region seeds, bounded materialization, idempotent harvest accounting and Java/Bedrock semantic proof. This is long-term scope and does not authorize implementation or expand the first playable slice.
+
+## 14. World configuration and balance dependencies
+
+`World Clock + Config Registry + Region/Biome Profile → Immutable Interval Snapshot + Canonical Digest → Climate, Ecology, Succession, Hazards, Water, Transport and NPC Simulation`
+
+`Parameter Owner + Typed Unit + Allowed Override Layers + Approval State → Validated Effective Value`; missing, conflicting or unauthorized values fail closed. A committed interval stores the configuration revision/digest used, and retries must use the same snapshot. Difficulty and scenario modifiers cannot override persistence, safety, conservation or protected player-state invariants. First-playable configuration must be derived from the approved manifest, not from a separate feature list.
+
+The configuration architecture is specified in `docs/ZOMBIE_INVASION_WORLD_SIMULATION_CONFIGURATION_AND_BALANCE_REGISTRY_V1.md` and `schemas/zombie-invasion-world-configuration.v1.json`. It is a governance/contract layer, not an implementation or numeric balance approval. CFG-01..CFG-10 remain not_run; DEC-028 remains open.
