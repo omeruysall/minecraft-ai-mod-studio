@@ -584,3 +584,12 @@ Phase 0 now has a complete recommendation pass over all 84 existing first-slice 
 ## World simulation design dependency
 
 Before implementation of distant-region progression, horde travel, NPC settlement catch-up or offline resource cycles, close DEC-024 and its proposal `docs/ZOMBIE_INVASION_WORLD_SIMULATION_OFFLINE_REGION_PROGRESSION_DESIGN_V1.md`. The shared logical clock, region cursor, deterministic interval and transactional persistence contracts depend on DEC-016. Offline elapsed-time policy, seasonal scope and performance budgets remain explicit decisions; this roadmap does not authorize implementation or expand the first playable scope.
+
+
+## 47. Codespaces + Copilot prompt-driven implementation protocol
+
+The implementation handoff is governed by `docs/CODESPACES_COPILOT_PROMPT_DRIVEN_DEVELOPMENT_WORKFLOW_V1.md`. The assistant prepares a bounded, self-contained engineering prompt; the user runs it in GitHub Codespaces with Copilot Chat; Copilot inspects, implements and verifies; the assistant reviews the evidence before issuing the next task.
+
+This changes the execution method, not the design-first authorization gate. The current master baseline and first coding scope remain unapproved. No source-code changes are authorized until the product owner explicitly approves the baseline and exact first task. Each Copilot report must distinguish passed checks from `NOT_RUN` runtime/gameplay checks. No destructive Git operations, unrelated cleanup, unapproved dependency upgrades, commits or pushes are permitted by default.
+
+The proposed initial coding sequence is repository reconnaissance, reproducible environment proof, schema/contract validation, durable revisioned project state, revision-bound approval, Project Architect planning, conversation integration, isolated workers, then separate Java and Bedrock vertical-slice implementations. This sequence remains proposed and is subject to the approved baseline.
