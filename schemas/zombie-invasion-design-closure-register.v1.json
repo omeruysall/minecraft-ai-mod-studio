@@ -18,10 +18,10 @@
     "Long-term systems remain in product requirements even if excluded from the first playable slice."
   ],
   "summary": {
-    "total_decisions": 27,
+    "total_decisions": 28,
     "user_decision_required": 12,
     "technical_proof_required": 7,
-    "design_resolution_required": 8,
+    "design_resolution_required": 9,
     "closed": 0,
     "manifest_approved": false,
     "production_code_authorized": false
@@ -319,6 +319,22 @@
         "schemas/zombie-invasion-forest-floor-ecology.v1.json",
         "docs/ZOMBIE_INVASION_ECOSYSTEM_BIOMES_WILDLIFE_AND_ENVIRONMENT_SIMULATION_DESIGN_V1.md",
         "docs/ZOMBIE_INVASION_ENVIRONMENTAL_SUCCESSION_BUILDING_AGING_AND_WHOLE_TREE_FORESTRY_DESIGN_V1.md"
+      ]
+    },
+    {
+      "decision_id": "DEC-028",
+      "title": "World simulation configuration ownership and balance registry",
+      "status": "design_resolution_required",
+      "gate": "Cross-domain configuration governance and deterministic simulation",
+      "required_action": "Review the proposed shared configuration registry, authoritative parameter ownership, typed units, layer precedence, difficulty/scenario override rules, immutable interval snapshots, canonical digests and fail-closed validation. Resolve the world preset/difficulty roster, parameter approval workflow, first-playable profile derivation, migration policy and exact target/performance constraints without inventing unresolved numeric values.",
+      "closure_evidence": "Approved versioned configuration contract; CFG-01..CFG-10 target-specific evidence; deterministic layer precedence; rejected invalid/unauthorized overrides; immutable interval snapshot and digest persisted with committed state; replay idempotency; safe configuration migration/rollback; manifest-derived first-playable profile; Java/Bedrock canonical outcome parity; measured target budgets.",
+      "blocks": "Shared world configuration freeze and dependent balance/implementation",
+      "related_artifacts": [
+        "docs/ZOMBIE_INVASION_WORLD_SIMULATION_CONFIGURATION_AND_BALANCE_REGISTRY_V1.md",
+        "schemas/zombie-invasion-world-configuration.v1.json",
+        "docs/ZOMBIE_INVASION_WORLD_SIMULATION_OFFLINE_REGION_PROGRESSION_DESIGN_V1.md",
+        "docs/ZOMBIE_INVASION_PERSISTENCE_SAVE_MIGRATION_AND_RECOVERY_DESIGN_V1.md",
+        "docs/ZOMBIE_INVASION_CROSS_EDITION_SEMANTIC_PARITY_POLICY_V1.md"
       ]
     }
   ]
