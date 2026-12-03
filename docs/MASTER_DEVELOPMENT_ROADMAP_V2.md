@@ -593,3 +593,17 @@ The implementation handoff is governed by `docs/CODESPACES_COPILOT_PROMPT_DRIVEN
 This changes the execution method, not the design-first authorization gate. The current master baseline and first coding scope remain unapproved. No source-code changes are authorized until the product owner explicitly approves the baseline and exact first task. Each Copilot report must distinguish passed checks from `NOT_RUN` runtime/gameplay checks. No destructive Git operations, unrelated cleanup, unapproved dependency upgrades, commits or pushes are permitted by default.
 
 The proposed initial coding sequence is repository reconnaissance, reproducible environment proof, schema/contract validation, durable revisioned project state, revision-bound approval, Project Architect planning, conversation integration, isolated workers, then separate Java and Bedrock vertical-slice implementations. This sequence remains proposed and is subject to the approved baseline.
+
+
+## 48. Codespaces and target-runtime test environment strategy (2026-12-03)
+
+Added `docs/CODESPACES_MINECRAFT_TARGET_TEST_ENVIRONMENT_STRATEGY_V1.md` to distinguish repository/build verification from actual Minecraft runtime evidence.
+
+The execution model now has three explicit environments:
+- GitHub Codespaces for repository work, static checks, schema/contract validation, deterministic unit tests and pinned artifact builds;
+- a licensed Java 26.3 + Fabric runtime for Java import/load and in-game acceptance;
+- a licensed Bedrock 26.60 runtime for BP/RP/world import/load and in-game acceptance, with experimental APIs disabled.
+
+A Codespaces build cannot prove client import, world load, rendering, controls or gameplay. Java and Bedrock require separate runtime evidence. Exact installed runtime versions, devices, log collection and clean-install procedures remain unconfirmed.
+
+The next safe Copilot task is CP-00 read-only repository reconnaissance. It must inspect branch, worktree, instructions, tool versions and existing tests without editing. CP-01 prepares an environment proof plan. Source-changing tasks remain gated by explicit approval of the baseline and exact task scope. No build, import or gameplay test is claimed by this roadmap entry.
