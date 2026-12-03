@@ -356,3 +356,7 @@ The companion proposal `docs/ZOMBIE_INVASION_WORLD_SIMULATION_OFFLINE_REGION_PRO
 Simulation intervals are durable logical transactions. Each interval must read a consistent revision, compute a proposed transition, validate domain invariants, commit through the persistence/event-ledger contract, and publish presentation events only after commit. Region cursors advance only after the corresponding interval is fully committed. Catch-up must be bounded and resumable; replaying an interval must not repeat movement, consumption, production, loot or rewards.
 
 This integration does not resolve DEC-016. If target storage cannot prove required atomicity/recovery, affected offline simulation remains blocked. Offline wall-clock policy, interval size, calendar parameters and performance budgets remain open under DEC-024/DEC-018.
+
+## 15. Configuration snapshot persistence integration
+
+The world configuration registry `docs/ZOMBIE_INVASION_WORLD_SIMULATION_CONFIGURATION_AND_BALANCE_REGISTRY_V1.md` requires each committed simulation interval to retain the effective configuration revision and canonical digest used for its evaluation. This metadata is part of the interval's consistency boundary: the state transition and cursor cannot commit while losing the snapshot identity. Replaying an interval must use the same snapshot; a later balance revision applies only at an approved safe boundary. This requirement does not prove atomic storage on either target and does not close DEC-016 or DEC-028.
