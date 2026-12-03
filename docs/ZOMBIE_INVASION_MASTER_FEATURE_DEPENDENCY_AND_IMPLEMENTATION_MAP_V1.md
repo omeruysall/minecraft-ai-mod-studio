@@ -446,3 +446,13 @@ Dependencies: shared logical World Clock and region cursors; persistence transac
 `Ship Systems → Shared Item/Power/Water/Sanitation Authorities`; ship subsystems must not own duplicate resource ledgers. Polar travel consumes finite fuel, food and potable water. Large moving interiors and ice navigation are high-risk proof gates, not assumed engine capabilities.
 
 Polar climate and living-ship subsystem detail is specified in `docs/ZOMBIE_INVASION_POLAR_CLIMATE_SNOW_GLACIERS_AND_LIVING_SHIPS_DESIGN_V1.md` and `schemas/zombie-invasion-polar-ships.v1.json`. Treat the snow/glacier exposure and ship-interior/persistence proof gates as prerequisites before implementation; all remain not_run.
+
+## 13. Forest-floor ecology dependencies
+
+`World Clock + Region/Biome/Climate + Water + Soil/Habitat Summaries → Understory/Shrub/Grass/Fern/Moss/Fungi/Litter/Deadwood Patches → Gathering, Habitat Quality, Regeneration and Wildlife Support`
+
+`Tree Identity + Whole-Tree Felling/Storm Event → One Deadwood Record + Canonical Harvest Ledger → Timber/Resource Yield Once + Decomposition and Habitat State`
+
+`Environmental Hazard Service → Fire/Flood/Drought/Storm Disturbance Events → Regional Ecology Update`; ecology must not create a competing fire or water authority. Player landscape/build/farm overrides and stable patch revisions prevent wild regrowth from overwriting deliberate construction.
+
+The detailed design and machine-readable contract are `docs/ZOMBIE_INVASION_FOREST_FLOOR_ECOLOGY_SOIL_DEADWOOD_AND_UNDERSTORY_DESIGN_V1.md` and `schemas/zombie-invasion-forest-floor-ecology.v1.json`. FF-01..FF-10 remain not_run. Required dependencies include persistence cursors, deterministic region seeds, bounded materialization, idempotent harvest accounting and Java/Bedrock semantic proof. This is long-term scope and does not authorize implementation or expand the first playable slice.
